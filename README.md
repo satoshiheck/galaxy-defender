@@ -16,3 +16,12 @@ To change the game, edit `index.html`.
 - Be on camera and talk to viewers. Don't leave the game running on its own.
 - Don't put gift instructions in your stream title or description.
 - Use `?bg=clear` so your camera shows behind the game.
+
+## Boys vs Girls
+
+Team battle game. Viewers type BOYS or GIRLS to join, taps push the bar, ⚡ power-ups give push, freeze, turbo and mega push. Rounds are 90 seconds.
+
+- **Link:** https://satoshiheck.github.io/galaxy-defender/bvg/
+- **Test mode:** https://satoshiheck.github.io/galaxy-defender/bvg/?test
+- Options: `?time=60` for shorter rounds, `?bg=clear` for a see-through background, `?legend=always` or `?legend=off`.
+- No single power-up can win a round by itself (max push is capped).

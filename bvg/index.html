@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boys vs Girls</title>
+<meta name="claude:search" content="Boys vs Girls is a portrait team battle game for a TikTok LIVE stream. Viewers type BOYS or GIRLS in chat to join a team, taps push the power bar toward their side and lightning power-ups give pushes, freezes and turbo boosts. Rounds last 90 seconds with a running score and team MVPs. A tug of war style live stream overlay with a test panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d0a24;overflow:hidden}
+body{display:grid;place-items:center;font:16px/1.4 Rubik,system-ui,sans-serif;color:#fff}
+body.clear{background:transparent}
+#wrap{position:relative;aspect-ratio:9/16;height:100vh;max-width:100vw}
+canvas{display:block;width:100%;height:100%}
+#status{position:absolute;top:1%;right:2%;font:700 clamp(10px,1.3vh,15px) Rubik,sans-serif;padding:.4em .8em;border-radius:99px;background:#0009;transition:opacity 1s}
+#status.on{color:#5dffb0}#status.off{color:#ffb35d}#status.hide{opacity:0}
+#panel{position:absolute;left:2%;right:2%;bottom:1.2%;display:none;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;border-radius:14px;background:#120a2ecc;border:1px solid #ffffff22}
+#panel.show{display:flex}
+#panel b{width:100%;text-align:center;font-size:12px;color:#c9b8ff;font-weight:700}
+#panel button{font:700 13px Rubik,sans-serif;color:#fff;background:#2b1a63;border:1px solid #6d4cff;border-radius:10px;padding:8px 10px;min-height:40px;cursor:pointer}
+#panel button:hover{background:#3d2690}
+#panel button:focus-visible{outline:2px solid #5dffb0}
+#panel button.on{background:#0f7a4f;border-color:#5dffb0}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="status" class="off">Connecting…</div>
+  <div id="panel">
+    <b>Test mode (press T to hide/show)</b>
+    <button data-t="jb">💙 Join boys</button>
+    <button data-t="jg">💗 Join girls</button>
+    <button data-t="lb">❤️ Taps boys</button>
+    <button data-t="lg">❤️ Taps girls</button>
+    <button data-t="g1">⚡ 1</button>
+    <button data-t="g10">⚡ 10</button>
+    <button data-t="g100">⚡ 100</button>
+    <button data-t="g1000">⚡ 1000</button>
+    <button data-t="auto" id="autoBtn">🤖 Fake viewers: off</button>
+  </div>
+</div>
+<script>
+{
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const P=new URLSearchParams(location.search);
+const CLEAR=P.get('bg')==='clear';if(CLEAR)document.body.classList.add('clear');
+const ROUND=Number(P.get('time'))||90;
+const T={b:{name:'BOYS',col:'#3fa9ff',dark:'#0b3d73',emoji:'💙'},g:{name:'GIRLS',col:'#ff5fae',dark:'#7a1450',emoji:'💗'}};
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const MAXPUSH=22; // no single power-up can move the bar more than this (keeps it fair, no instant wins)
+
+// ---------- state ----------
+const team=new Map(),names=new Map(),wins={b:0,g:0};
+let R;
+function newRound(){R={pos:0,shown:0,t:ROUND,score:new Map(),freeze:{b:0,g:0},turbo:{b:0,g:0},over:0,winner:null,pops:[],banners:R?R.banners:[],start:3}}
+newRound();
+function otherOf(t){return t==='b'?'g':'b'}
+function count(t){let n=0;for(const v of team.values())if(v===t)n++;return n}
+function banner(text,col){R.banners.push({text,col:col||'#fff',t:3.2});if(R.banners.length>3)R.banners.shift()}
+function join(u,t,quiet){
+  const had=team.get(u.id);names.set(u.id,u.name);
+  if(had===t)return;team.set(u.id,t);
+  if(!quiet)banner(`${T[t].emoji} ${u.name} joined ${T[t].name}!`,T[t].col);
+}
+function teamOf(u){ // anyone who taps or powers up without picking goes to the smaller team
+  names.set(u.id,u.name);
+  if(!team.has(u.id)){const t=count('b')<=count('g')?'b':'g';join(u,t)}
+  return team.get(u.id);
+}
+function push(t,amt,u){
+  if(R.over||R.start>0)return;
+  if(R.freeze[t]>0)return;
+  if(R.turbo[t]>0)amt*=2;
+  R.pos=clamp(R.pos+(t==='b'?-amt:amt),-100,100);
+  if(u)R.score.set(u.id,(R.score.get(u.id)||0)+amt);
+  if(R.pos<=-100)endRound('b');else if(R.pos>=100)endRound('g');
+}
+function pop(t,text){if(R.pops.length<40)R.pops.push({t,text,x:t==='b'?rand(120,460):rand(620,960),y:rand(1060,1140),life:1.4})}
+
+// ---------- events ----------
+const JOIN_B=/\b(boys?|b|1|team ?b(oys?)?|guys?|men|bro)\b|💙|👦|🙋‍♂️/i,JOIN_G=/\b(girls?|g|2|team ?g(irls?)?|gals?|ladies|sis)\b|💗|👧|🙋‍♀️/i;
+function onChat(u,text){
+  const b=JOIN_B.test(text),g=JOIN_G.test(text);
+  if(b&&!g)join(u,'b');else if(g&&!b)join(u,'g');
+  else if(team.has(u.id)){push(team.get(u.id),.6,u)}
+}
+function onLike(u,n){const t=teamOf(u);push(t,Math.min(n,60)*.18,u);pop(t,`+${Math.min(n,60)}`)}
+function onPower(u,coins,count){
+  const t=teamOf(u),o=otherOf(t),total=coins*count,c=T[t];
+  if(total>=1000){
+    R.turbo[t]=Math.max(R.turbo[t],15);push(t,MAXPUSH,u);
+    banner(`⚡ ${u.name}: MEGA PUSH + TURBO for ${c.name}!`,c.col);
+  }else if(total>=100){
+    R.turbo[t]=Math.max(R.turbo[t],15);push(t,8,u);
+    banner(`⚡ ${u.name}: TURBO for ${c.name}! (taps x2)`,c.col);
+  }else if(total>=10){
+    R.freeze[o]=Math.max(R.freeze[o],5);push(t,4,u);
+    banner(`⚡ ${u.name} FROZE ${T[o].name} for 5s!`,'#bfefff');
+  }else{
+    push(t,Math.min(MAXPUSH,2*total),u);
+    banner(`⚡ ${u.name}: PUSH for ${c.name}!`,c.col);
+  }
+  pop(t,'⚡');
+}
+function endRound(w){
+  if(R.over)return;
+  R.winner=w;R.over=8;if(w)wins[w]++;
+}
+
+// ---------- connection (same as Galaxy Defender) ----------
+const FROM_HELPER=/^(localhost|127\.0\.0\.1)(:|$)/.test(location.host)&&location.protocol==='http:';
+const TARGETS=P.get('ws')?[[P.get('ws'),'Custom']]:FROM_HELPER?[['ws://'+location.host+'/','Helper']]:[['ws://localhost:21214/','Helper'],['ws://localhost:21213/','TikFinity']];
+let ti=0,SRC=TARGETS[0][1],ws,connected=false,retry=1000,hideT;
+const st=document.getElementById('status'),panel=document.getElementById('panel');
+function showStatus(text,ok){st.textContent=text;st.className=ok?'on':'off';clearTimeout(hideT);if(ok)hideT=setTimeout(()=>st.classList.add('hide'),5000)}
+function connect(){
+  SRC=TARGETS[ti][1];
+  try{ws=new WebSocket(TARGETS[ti][0])}catch(e){return later()}
+  ws.onopen=()=>{connected=true;retry=1000;if(SRC!=='Helper')showStatus(SRC+' connected ✓',true);if(!P.has('test'))panel.classList.remove('show')};
+  ws.onclose=()=>{const was=connected;connected=false;showStatus(TARGETS.length>1?'Start your helper (START.bat) or TikFinity · test mode':SRC+' not connected (test mode)',false);if(!was)ti=(ti+1)%TARGETS.length;later()};
+  ws.onerror=()=>{};
+  ws.onmessage=e=>{try{handle(JSON.parse(e.data))}catch(err){}};
+}
+function later(){setTimeout(connect,retry);retry=Math.min(retry*1.3,4000)}
+function user(d){
+  const id=String(d.uniqueId||d.userId||d.user?.uniqueId||'viewer');
+  return{id,name:String(d.nickname||d.user?.nickname||id).slice(0,16)};
+}
+function handle(msg){
+  const ev=msg.event,d=msg.data||{};
+  if(ev==='status')return showStatus(String(d.text||''),!!d.live);
+  const u=user(d);
+  if(ev==='chat')onChat(u,String(d.comment||''));
+  else if(ev==='like')onLike(u,Number(d.likeCount)||1);
+  else if(ev==='gift'){
+    if(d.giftType===1&&!d.repeatEnd)return;
+    const coins=Number(d.diamondCount??d.extendedGiftInfo?.diamond_count??d.gift?.diamond_count)||1;
+    onPower(u,coins,clamp(Number(d.repeatCount)||1,1,999));
+  }
+}
+
+// ---------- test panel ----------
+const FAKE_B=['Jayden','Leo','Max','Kai','Rio','Theo'],FAKE_G=['Mia','Zara','Luna','Ava','Nia','Ivy'];
+const pick=a=>a[Math.floor(rand(0,a.length))];
+const fb=()=>{const n=pick(FAKE_B);return{uniqueId:n.toLowerCase(),nickname:n}},fg=()=>{const n=pick(FAKE_G);return{uniqueId:n.toLowerCase(),nickname:n}};
+const fany=()=>Math.random()<.5?fb():fg();
+const TEST={
+  jb:()=>handle({event:'chat',data:{...fb(),comment:'boys'}}),
+  jg:()=>handle({event:'chat',data:{...fg(),comment:'girls'}}),
+  lb:()=>handle({event:'like',data:{...fb(),likeCount:15}}),
+  lg:()=>handle({event:'like',data:{...fg(),likeCount:15}}),
+  g1:()=>handle({event:'gift',data:{...fany(),diamondCount:1,repeatCount:5,repeatEnd:true,giftType:1}}),
+  g10:()=>handle({event:'gift',data:{...fany(),diamondCount:10,repeatCount:1,giftType:2}}),
+  g100:()=>handle({event:'gift',data:{...fany(),diamondCount:100,repeatCount:1,giftType:2}}),
+  g1000:()=>handle({event:'gift',data:{...fany(),diamondCount:1000,repeatCount:1,giftType:2}}),
+};
+let auto=false,autoT=0;const autoBtn=document.getElementById('autoBtn');
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t==='auto'){auto=!auto;autoBtn.textContent='🤖 Fake viewers: '+(auto?'on':'off');autoBtn.classList.toggle('on',auto)}
+  else TEST[b.dataset.t]()});
+addEventListener('keydown',e=>{if(e.key==='t'||e.key==='T')panel.classList.toggle('show')});
+if(P.get('test')!=='0')setTimeout(()=>{if(!connected||P.has('test'))panel.classList.add('show')},2500);
+function autoTick(dt){
+  if(!auto)return;autoT-=dt;if(autoT>0)return;autoT=rand(.2,.7);
+  const r=Math.random();
+  if(r<.2)(Math.random()<.5?TEST.jb:TEST.jg)();else if(r<.9)(Math.random()<.5?TEST.lb:TEST.lg)();else if(r<.97)TEST.g1();else TEST.g10();
+}
+
+// ---------- update ----------
+const hearts=Array.from({length:50},()=>({x:rand(0,W),y:rand(0,H),s:rand(.4,1),side:Math.random()<.5}));
+function update(dt){
+  autoTick(dt);
+  for(const h of hearts){h.y-=dt*40*h.s;if(h.y<-20){h.y=H+20;h.x=rand(0,W)}}
+  R.shown+=(R.pos-R.shown)*Math.min(1,dt*8);
+  for(const p of R.pops){p.y-=dt*90;p.life-=dt}R.pops=R.pops.filter(p=>p.life>0);
+  for(const b of R.banners)b.t-=dt;R.banners=R.banners.filter(b=>b.t>0);
+  if(R.over){R.over-=dt;if(R.over<=0)newRound();return}
+  if(R.start>0){R.start-=dt;return}
+  for(const k of ['b','g']){R.freeze[k]=Math.max(0,R.freeze[k]-dt);R.turbo[k]=Math.max(0,R.turbo[k]-dt)}
+  R.t-=dt;if(R.t<=0){R.t=0;endRound(R.pos<0?'b':R.pos>0?'g':null)}
+}
+
+// ---------- draw ----------
+function txt(t,x,y,size,col,align='center',font='Rubik',weight=800){
+  ctx.font=`${weight} ${size}px ${font},Rubik,sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.lineWidth=size/5;ctx.strokeStyle='#000b';ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function top(t){return[...R.score.entries()].filter(([id])=>team.get(id)===t).sort((a,b)=>b[1]-a[1]).slice(0,5)}
+function draw(){
+  if(CLEAR)ctx.clearRect(0,0,W,H);
+  else{
+    const split=W/2-R.shown/100*W/2*0.9;
+    let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b3d73');g.addColorStop(1,'#061a33');ctx.fillStyle=g;ctx.fillRect(0,0,split,H);
+    g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7a1450');g.addColorStop(1,'#33061f');ctx.fillStyle=g;ctx.fillRect(split,0,W-split,H);
+    for(const h of hearts){ctx.globalAlpha=.18*h.s;txt(h.side?'💙':'💗',h.x,h.y,40*h.s,'#fff');}ctx.globalAlpha=1;
+  }
+  // title
+  txt('BOYS',W/2-36,92,60,T.b.col,'right','Bungee',400);txt('vs',W/2,96,36,'#fff','center','Bungee',400);txt('GIRLS',W/2+36,92,60,T.g.col,'left','Bungee',400);
+  txt(`${wins.b}`,110,90,72,'#fff','center','Bungee',400);txt(`${wins.g}`,W-110,90,72,'#fff','center','Bungee',400);
+  txt('wins',110,145,24,'#ffffffbb','center','Rubik',700);txt('wins',W-110,145,24,'#ffffffbb','center','Rubik',700);
+  // how to play
+  ctx.fillStyle='#000a';rr(50,190,W-100,96,26);ctx.fill();
+  txt('Type BOYS or GIRLS to join   ❤️ Tap = push   ⚡ = power-ups',W/2,238,30,'#fff','center','Rubik',700);
+  // timer
+  const m=Math.floor(R.t/60),s=String(Math.floor(R.t%60)).padStart(2,'0');
+  txt(R.start>0?'GET READY':`${m}:${s}`,W/2,360,R.start>0?60:84,R.t<10&&!R.start?'#ffd25d':'#fff','center','Bungee',400);
+  // team counts
+  txt(`${T.b.emoji} ${count('b')} players`,70,470,32,'#fff','left');txt(`${count('g')} players ${T.g.emoji}`,W-70,470,32,'#fff','right');
+  // power bar
+  const bx=60,bw=W-120,by=540,bh=120,mid=bx+bw/2-R.shown/100*bw/2;
+  ctx.fillStyle='#000a';rr(bx-8,by-8,bw+16,bh+16,40);ctx.fill();
+  ctx.save();rr(bx,by,bw,bh,32);ctx.clip();
+  ctx.fillStyle=T.b.col;ctx.fillRect(bx,by,mid-bx,bh);ctx.fillStyle=T.g.col;ctx.fillRect(mid,by,bx+bw-mid,bh);
+  ctx.fillStyle='#ffffff30';ctx.fillRect(bx,by,bw,bh/2.6);
+  if(R.freeze.b>0){ctx.fillStyle='#d8f6ffaa';ctx.fillRect(bx,by,mid-bx,bh)}
+  if(R.freeze.g>0){ctx.fillStyle='#d8f6ffaa';ctx.fillRect(mid,by,bx+bw-mid,bh)}
+  ctx.restore();
+  ctx.fillStyle='#fff';rr(mid-10,by-24,20,bh+48,10);ctx.fill();
+  txt('⚡',mid,by+bh/2,64,'#ffd25d');
+  const pb=Math.round(50-R.shown/2);txt(`${pb}%`,bx+40,by+bh/2,46,'#fff','left','Bungee',400);txt(`${100-pb}%`,bx+bw-40,by+bh/2,46,'#fff','right','Bungee',400);
+  // status chips
+  const chips=[];
+  for(const k of ['b','g']){if(R.turbo[k]>0)chips.push([k,`🔥 ${T[k].name} TURBO ${Math.ceil(R.turbo[k])}s`]);if(R.freeze[k]>0)chips.push([k,`🧊 ${T[k].name} FROZEN ${Math.ceil(R.freeze[k])}s`])}
+  chips.forEach(([k,t],i)=>txt(t,k==='b'?bx:bx+bw,by+bh+50+i*44,32,k==='b'?T.b.col:T.g.col,k==='b'?'left':'right'));
+  // pops
+  for(const p of R.pops){ctx.globalAlpha=clamp(p.life,0,1);txt(p.text,p.x,p.y-300,40,T[p.t].col);}ctx.globalAlpha=1;
+  // banners
+  R.banners.forEach((b,i)=>{const y=930+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000b';rr(60,y-32,W-120,64,32);ctx.fill();txt(b.text,W/2,y,31,b.col);ctx.globalAlpha=1});
+  // top players
+  for(const k of ['b','g']){
+    const x=k==='b'?60:W/2+15,w=W/2-75,list=top(k);
+    ctx.fillStyle='#000a';rr(x,1180,w,330,28);ctx.fill();
+    txt(`🏆 TOP ${T[k].name}`,x+w/2,1225,32,T[k].col);
+    if(!list.length)txt(`Type ${T[k].name} to join!`,x+w/2,1340,28,'#ffffffaa','center','Rubik',700);
+    list.forEach(([id,sc],i)=>{txt(`${i+1}. ${names.get(id)||id}`,x+24,1285+i*48,28,'#fff','left','Rubik',700);txt(String(Math.round(sc)),x+w-24,1285+i*48,28,'#ffd25d','right')});
+  }
+  // power-up legend: readable, shows 10s every 40s (or ?legend=always / off)
+  const lt=(performance.now()/1000)%40,la=P.get('legend')==='always'?1:P.get('legend')==='off'?0:clamp(Math.min(lt,10-lt)*2,0,1);
+  if(la>0){ctx.globalAlpha=la;ctx.fillStyle='#000c';rr(60,1540,W-120,230,28);ctx.fill();
+    txt('⚡ POWER-UPS',W/2,1580,32,'#ffd25d');
+    [['⚡ 1+','PUSH','your team moves forward'],['⚡ 10+','FREEZE','other team frozen 5s'],['⚡ 100+','TURBO','your taps count x2'],['⚡ 1000+','MEGA PUSH','big push + turbo']]
+      .forEach(([a,b,c],i)=>{const y=1630+i*36;txt(a,100,y,28,'#ffd25d','left');txt(b,290,y,28,'#fff','left');txt(c,W-100,y,24,'#ffffffcc','right','Rubik',700)});
+    ctx.globalAlpha=1}
+  // round over
+  if(R.over){ctx.fillStyle='#000c';ctx.fillRect(0,760,W,420);
+    if(R.winner){const w=T[R.winner];txt(`${w.name} WIN!`,W/2,860,110,w.col,'center','Bungee',400);
+      const mvp=top(R.winner)[0];if(mvp)txt(`MVP: ${names.get(mvp[0])}`,W/2,980,50,'#ffd25d')}
+    else txt("IT'S A TIE!",W/2,880,100,'#fff','center','Bungee',400);
+    txt(`Next round in ${Math.ceil(R.over)}…`,W/2,1080,34,'#fff','center','Rubik',700)}
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)}
+connect();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
