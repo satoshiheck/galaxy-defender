@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boys vs Girls</title>
+<script src="../sfx.js"></script>
 <meta name="claude:search" content="Boys vs Girls is a portrait team battle game for a TikTok LIVE stream. Viewers type BOYS or GIRLS in chat to join a team, taps push the power bar toward their side and lightning power-ups give pushes, freezes and turbo boosts. Rounds last 90 seconds with a running score and team MVPs. A tug of war style live stream overlay with a test panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
@@ -51,8 +52,19 @@ const CLEAR=P.get('bg')==='clear';if(CLEAR)document.body.classList.add('clear');
 const ROUND=Number(P.get('time'))||90;
 const T={b:{name:'BOYS',col:'#3fa9ff',dark:'#0b3d73',emoji:'💙'},g:{name:'GIRLS',col:'#ff5fae',dark:'#7a1450',emoji:'💗'}};
 const rand=(a,b)=>a+Math.random()*(b-a);
+const sfx=n=>window.SFX&&SFX.play(n);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MAXPUSH=22; // no single power-up can move the bar more than this (keeps it fair, no instant wins)
+
+
+// ---------- CPU players (attract mode) ----------
+// When nobody has chatted, tapped or powered up for 45 seconds, clearly labelled 🤖 CPU players keep the game moving.
+// They never send power-ups, never show on the leaderboard, and step aside as soon as a real viewer plays. Add ?bots=off to turn them off.
+const BOTS=P.get('bots')!=='off';
+let lastReal=-1e9,botT=0,curPhase=-1;
+const botMode=()=>BOTS&&performance.now()-lastReal>45000;
+const isBot=id=>String(id).startsWith('cpu:');
+function setPhase(n){if(n!==curPhase){curPhase=n;window.SFX&&SFX.phase(n)}}
 
 // ---------- state ----------
 const team=new Map(),names=new Map(),wins={b:0,g:0};
@@ -64,7 +76,7 @@ function count(t){let n=0;for(const v of team.values())if(v===t)n++;return n}
 function banner(text,col){R.banners.push({text,col:col||'#fff',t:3.2});if(R.banners.length>3)R.banners.shift()}
 function join(u,t,quiet){
   const had=team.get(u.id);names.set(u.id,u.name);
-  if(had===t)return;team.set(u.id,t);
+  if(had===t)return;team.set(u.id,t);sfx('join');
   if(!quiet)banner(`${T[t].emoji} ${u.name} joined ${T[t].name}!`,T[t].col);
 }
 function teamOf(u){ // anyone who taps or powers up without picking goes to the smaller team
@@ -89,9 +101,10 @@ function onChat(u,text){
   if(b&&!g)join(u,'b');else if(g&&!b)join(u,'g');
   else if(team.has(u.id)){push(team.get(u.id),.6,u)}
 }
-function onLike(u,n){const t=teamOf(u);push(t,Math.min(n,60)*.18,u);pop(t,`+${Math.min(n,60)}`)}
+function onLike(u,n){const t=teamOf(u);sfx('tick');push(t,Math.min(n,60)*.18,u);pop(t,`+${Math.min(n,60)}`)}
 function onPower(u,coins,count){
   const t=teamOf(u),o=otherOf(t),total=coins*count,c=T[t];
+  sfx(total>=1000?'big':total>=100?'power':total>=10?'freeze':'power');
   if(total>=1000){
     R.turbo[t]=Math.max(R.turbo[t],15);push(t,MAXPUSH,u);
     banner(`⚡ ${u.name}: MEGA PUSH + TURBO for ${c.name}!`,c.col);
@@ -109,7 +122,7 @@ function onPower(u,coins,count){
 }
 function endRound(w){
   if(R.over)return;
-  R.winner=w;R.over=8;if(w)wins[w]++;
+  R.winner=w;R.over=8;if(w&&!botMode())wins[w]++;sfx('win');
 }
 
 // ---------- connection (same as Galaxy Defender) ----------
@@ -134,6 +147,7 @@ function user(d){
 function handle(msg){
   const ev=msg.event,d=msg.data||{};
   if(ev==='status')return showStatus(String(d.text||''),!!d.live);
+  if(/^(chat|like|gift|follow|share)$/.test(ev))lastReal=performance.now();
   const u=user(d);
   if(ev==='chat')onChat(u,String(d.comment||''));
   else if(ev==='like')onLike(u,Number(d.likeCount)||1);
@@ -173,8 +187,14 @@ function autoTick(dt){
 
 // ---------- update ----------
 const hearts=Array.from({length:50},()=>({x:rand(0,W),y:rand(0,H),s:rand(.4,1),side:Math.random()<.5}));
+function botTick(dt){
+  if(!botMode()||R.over||R.start>0)return;botT-=dt;if(botT>0)return;botT=rand(.25,.7);
+  if(performance.now()>(botTick.sw||0)){botTick.lead=Math.random()<.5?'b':'g';botTick.sw=performance.now()+rand(3000,6000)}
+  const t=Math.random()<.7?botTick.lead:otherOf(botTick.lead);push(t,rand(1,2.4));pop(t,'🤖');
+}
 function update(dt){
-  autoTick(dt);
+  autoTick(dt);botTick(dt);
+  setPhase(R.over||R.start>0?0:(R.t<15||Math.abs(R.pos)>70)?2:1);
   for(const h of hearts){h.y-=dt*40*h.s;if(h.y<-20){h.y=H+20;h.x=rand(0,W)}}
   R.shown+=(R.pos-R.shown)*Math.min(1,dt*8);
   for(const p of R.pops){p.y-=dt*90;p.life-=dt}R.pops=R.pops.filter(p=>p.life>0);
@@ -230,6 +250,7 @@ function draw(){
   chips.forEach(([k,t],i)=>txt(t,k==='b'?bx:bx+bw,by+bh+50+i*44,32,k==='b'?T.b.col:T.g.col,k==='b'?'left':'right'));
   // pops
   for(const p of R.pops){ctx.globalAlpha=clamp(p.life,0,1);txt(p.text,p.x,p.y-300,40,T[p.t].col);}ctx.globalAlpha=1;
+  if(botMode()&&!R.over)txt('🤖 CPU is playing · type BOYS or GIRLS to take over!',W/2,850,28,'#e6e0ff','center','Rubik',700);
   // banners
   R.banners.forEach((b,i)=>{const y=930+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000b';rr(60,y-32,W-120,64,32);ctx.fill();txt(b.text,W/2,y,31,b.col);ctx.globalAlpha=1});
   // top players
@@ -257,7 +278,7 @@ function draw(){
 
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)}
-connect();requestAnimationFrame(loop);
+connect();requestAnimationFrame(loop);window.SFX&&SFX.music('battle');
 }
 </script>
 </body>

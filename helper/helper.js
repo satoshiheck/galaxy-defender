@@ -30,9 +30,9 @@ async function askUsername() {
 
 // ---------- game page + websocket ----------
 const server = http.createServer((req, res) => {
-  const file = req.url === '/' || req.url.startsWith('/?') ? 'game.html' : null;
+  const file = req.url === '/' || req.url.startsWith('/?') ? 'game.html' : req.url === '/sfx.js' ? 'sfx.js' : null;
   if (!file) { res.writeHead(404); return res.end('Not found'); }
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(200, { 'Content-Type': file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(fs.readFileSync(path.join(DIR, file)));
 });
 const wss = new WebSocketServer({ server });

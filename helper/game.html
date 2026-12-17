@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Galaxy Defender</title>
+<script src="sfx.js"></script>
 <meta name="claude:search" content="Galaxy Defender is a portrait arcade game for a TikTok LIVE stream where viewers protect a planet from falling meteors. Chatting adds a named ship, taps fire lasers and lightning boosts trigger power-ups like shields and mega bombs. It has a top defenders leaderboard and a test panel to try it offline. A space shooter overlay in the style of interactive live stream games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
@@ -59,7 +60,18 @@ let ti=0,SRC=TARGETS[0][1];
 const PX=W/2,PY=1430,PR=150,MY=980; // planet, mothership height
 const COLORS=['#ff5d8f','#5dd5ff','#ffd25d','#9b7bff','#5dffb0','#ff8c42','#ff5df0','#7bff5d','#42c6ff','#ffa8d9'];
 const rand=(a,b)=>a+Math.random()*(b-a);
+const sfx=n=>window.SFX&&SFX.play(n);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+
+// ---------- CPU players (attract mode) ----------
+// When nobody has chatted, tapped or powered up for 45 seconds, clearly labelled 🤖 CPU players keep the game moving.
+// They never send power-ups, never show on the leaderboard, and step aside as soon as a real viewer plays. Add ?bots=off to turn them off.
+const BOTS=P.get('bots')!=='off';
+let lastReal=-1e9,botT=0,curPhase=-1;
+const botMode=()=>BOTS&&performance.now()-lastReal>45000;
+const isBot=id=>String(id).startsWith('cpu:');
+function setPhase(n){if(n!==curPhase){curPhase=n;window.SFX&&SFX.phase(n)}}
 
 // ---------- state ----------
 let S;
@@ -99,10 +111,10 @@ function ship(u){
       S.ships.delete(old.id);
     }
     const n=S.ships.size;
-    s={id,name:u.name,col:COLORS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length],
+    s={id,name:u.name,col:isBot(id)?'#9aa3b5':COLORS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length],
        orbit:PR+70+(n%3)*55,ang:rand(0,6.28),spd:rand(.35,.6)*(Math.random()<.5?-1:1),
        cd:rand(0,1),rapid:0,ammo:0,last:0,img:avatar(u.pic),pop:1};
-    S.ships.set(id,s);
+    S.ships.set(id,s);if(!isBot(id))sfx('join');
   }
   s.name=u.name||s.name;s.last=performance.now();
   if(u.pic&&!s.img)s.img=avatar(u.pic);
@@ -120,6 +132,7 @@ function onShare(u){ship(u);S.shield=Math.max(S.shield,6);banner(`↗️ ${u.nam
 function onGift(u,gift,coins,count){
   const s=ship(u);const total=coins*count;
   addScore(u.id,total);
+  sfx(total>=100?'big':'power');
   if(total>=1000){
     S.mother=Math.max(S.mother,20);S.hp=S.maxHp;S.shield=Math.max(S.shield,20);megaBomb(u.id);
     banner(`⚡ ${u.name} called the MOTHERSHIP!`,'#ffd25d');
@@ -146,7 +159,7 @@ function megaBomb(by){
   S.meteors=S.meteors.filter(m=>m.hp>0);
 }
 function killMeteor(m,by){
-  boom(m.x,m.y,m.boss?80:Math.round(m.r/2),m.boss?'#ffd25d':'#ff9a5d');
+  boom(m.x,m.y,m.boss?80:Math.round(m.r/2),m.boss?'#ffd25d':'#ff9a5d');sfx(m.boss?'win':'boom');
   if(by)addScore(by,m.boss?500:Math.round(m.r));
   S.kills++;
   if(m.boss)banner('👑 BOSS METEOR DESTROYED!','#ffd25d');
@@ -179,6 +192,7 @@ function user(d){
 function handle(msg){
   const ev=msg.event,d=msg.data||{};
   if(ev==='status')return showStatus(String(d.text||''),!!d.live);
+  if(/^(chat|like|gift|follow|share)$/.test(ev))lastReal=performance.now();
   if(!ev||S.over)return;
   const u=user(d);
   if(ev==='chat')onChat(u);
@@ -221,8 +235,14 @@ function autoTick(dt){
 const stars=Array.from({length:160},()=>({x:rand(0,W),y:rand(0,H),z:rand(.2,1)}));
 
 // ---------- update ----------
+function botTick(dt){
+  if(botMode()){botT-=dt;if(botT>0)return;botT=rand(.5,1.1);
+    const i=1+Math.floor(rand(0,4));const s=ship({id:'cpu:'+i,name:'🤖 CPU '+i});s.ammo+=Math.round(rand(2,6));}
+  else for(const s of S.ships.values())if(isBot(s.id)&&performance.now()-s.last>8000)S.ships.delete(s.id);
+}
 function update(dt){
-  autoTick(dt);
+  autoTick(dt);botTick(dt);
+  setPhase(S.over?0:(S.meteors.some(m=>m.boss)||S.hp<30||S.mother>0)?2:(S.meteors.length>=4||S.wave>=3)?1:0);
   for(const s of stars){s.y+=dt*30*s.z;if(s.y>H)s.y=0}
   if(S.over){S.over-=dt;if(S.over<=0){newGame()}upParts(dt);return}
   S.waveBanner=Math.max(0,S.waveBanner-dt);S.shield=Math.max(0,S.shield-dt);S.flash=Math.max(0,S.flash-dt*2);S.shake=Math.max(0,S.shake-dt);
@@ -236,7 +256,7 @@ function update(dt){
     const lim=PR+m.r*.6+(S.shield>0?60:0);
     if(d<lim){
       if(S.shield>0){m.hp-=m.boss?m.max*.25:9999;const a=Math.atan2(m.y-PY,m.x-PX);m.x=PX+Math.cos(a)*(lim+4);m.y=PY+Math.sin(a)*(lim+4);m.vx=Math.cos(a)*80;m.vy=Math.sin(a)*80;boom(m.x,m.y,10,'#5dd5ff');if(m.hp<=0)killMeteor(m)}
-      else{S.hp-=m.boss?35:Math.round(m.r/6);m.hp=0;boom(m.x,m.y,30,'#ff5d5d');S.shake=.4}
+      else{sfx('boom');S.hp-=m.boss?35:Math.round(m.r/6);m.hp=0;boom(m.x,m.y,30,'#ff5d5d');S.shake=.4}
     }
   }
   S.meteors=S.meteors.filter(m=>m.hp>0&&m.y<H+200);
@@ -248,7 +268,7 @@ function update(dt){
       s.cd=rate;if(s.ammo>0&&s.rapid<=0)s.ammo--;
       const [x,y]=shipPos(s);let t=null,bd=1e9;
       for(const m of S.meteors){const dd=Math.hypot(m.x-x,m.y-y)-(m.y>PY-200?400:0);if(dd<bd){bd=dd;t=m}}
-      if(t){const a=Math.atan2(t.y-y,t.x-x);S.shots.push({x,y,vx:Math.cos(a)*1500,vy:Math.sin(a)*1500,col:s.col,by:s.id,t:1,dmg:1})}
+      if(t){sfx('shoot');const a=Math.atan2(t.y-y,t.x-x);S.shots.push({x,y,vx:Math.cos(a)*1500,vy:Math.sin(a)*1500,col:s.col,by:s.id,t:1,dmg:1})}
     }
   }
   // mothership
@@ -263,7 +283,7 @@ function update(dt){
   S.meteors=S.meteors.filter(m=>m.hp>0);
   upParts(dt);
   for(const b of S.banners)b.t-=dt;S.banners=S.banners.filter(b=>b.t>0);
-  if(S.hp<=0){S.hp=0;S.over=7;boom(PX,PY,200,'#ff8c42');S.shake=1}
+  if(S.hp<=0){S.hp=0;S.over=7;sfx('lose');boom(PX,PY,200,'#ff8c42');S.shake=1}
 }
 function upParts(dt){for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt}S.parts=S.parts.filter(p=>p.t>0)}
 
@@ -273,7 +293,7 @@ function txt(t,x,y,size,col,align='center',font='Rubik',weight=800){
   ctx.lineWidth=size/5;ctx.strokeStyle='#000a';ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);
 }
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
-function topList(){return[...S.score.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)}
+function topList(){return[...S.score.entries()].filter(([id])=>!isBot(id)).sort((a,b)=>b[1]-a[1]).slice(0,5)}
 function nameOf(id){return S.ships.get(id)?.name||id}
 function draw(){
   ctx.save();
@@ -351,6 +371,7 @@ function hud(){
   // banners
   S.banners.forEach((b,i)=>{const y=650+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000a';rr(70,y-32,W-140,64,32);ctx.fill();
     txt(b.text,W/2,y,32,b.col,'center','Rubik',800);ctx.globalAlpha=1});
+  if(botMode())txt('🤖 CPU players are defending · chat to take over!',W/2,1655,28,'#c9d2e6','center','Rubik',700);
   // planet HP
   const bw=560,bx=W/2-bw/2,by=1700;
   ctx.fillStyle='#000a';rr(bx-6,by-6,bw+12,52,26);ctx.fill();
@@ -365,7 +386,7 @@ function hud(){
 }
 
 // ---------- loop ----------
-newGame();connect();
+newGame();connect();window.SFX&&SFX.music('space');
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
