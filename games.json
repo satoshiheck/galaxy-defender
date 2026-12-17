@@ -222,5 +222,45 @@
   "tag": "Co-op · Explore",
   "path": "../games/treasure-dig/",
   "art": "<rect width=\"100\" height=\"100\" fill=\"#e0b46a\"/><g stroke=\"#b88a40\" stroke-width=\"1\"><line x1=\"25\" y1=\"0\" x2=\"25\" y2=\"100\"/><line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"100\"/><line x1=\"75\" y1=\"0\" x2=\"75\" y2=\"100\"/><line x1=\"0\" y1=\"25\" x2=\"100\" y2=\"25\"/><line x1=\"0\" y1=\"50\" x2=\"100\" y2=\"50\"/><line x1=\"0\" y1=\"75\" x2=\"100\" y2=\"75\"/></g><rect x=\"52\" y=\"54\" width=\"20\" height=\"16\" rx=\"2\" fill=\"#a0522d\"/><rect x=\"52\" y=\"54\" width=\"20\" height=\"5\" fill=\"#ffd25d\"/><text x=\"12\" y=\"20\" font-size=\"12\" font-family=\"Bungee\" fill=\"#fff\">2</text>"
+ },
+ {
+  "id": "emoji-riddle",
+  "name": "Emoji Riddle",
+  "about": "Guess the word from the emojis",
+  "tag": "Word game",
+  "path": "../games/emoji-riddle/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ff7a59\"/><text x=\"30\" y=\"52\" font-size=\"24\" text-anchor=\"middle\">🌞</text><text x=\"50\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">+</text><text x=\"70\" y=\"52\" font-size=\"24\" text-anchor=\"middle\">🌻</text><rect x=\"20\" y=\"66\" width=\"60\" height=\"16\" rx=\"5\" fill=\"#fff\"/><text x=\"50\" y=\"78\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ff7a59\" font-family=\"Bungee\">?????</text>"
+ },
+ {
+  "id": "hoop-duel",
+  "name": "Hoop Duel",
+  "about": "Team SUN vs team MOON, taps shoot hoops",
+  "tag": "Team battle · Sports",
+  "path": "../games/hoop-duel/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#c96f2a\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"30\" fill=\"#2a1a40\"/><rect x=\"18\" y=\"22\" width=\"20\" height=\"3\" fill=\"#ff5d2e\"/><rect x=\"62\" y=\"22\" width=\"20\" height=\"3\" fill=\"#ff5d2e\"/><circle cx=\"50\" cy=\"60\" r=\"13\" fill=\"#ff8c2e\"/><path d=\"M37 60 H63 M50 47 V73\" stroke=\"#222\" stroke-width=\"1.5\"/>"
+ },
+ {
+  "id": "sumo-ring",
+  "name": "Sumo Ring",
+  "about": "Join as a ball, bump others out of the ring",
+  "tag": "Battle royale",
+  "path": "../games/sumo-ring/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d1d\"/><circle cx=\"50\" cy=\"55\" r=\"38\" fill=\"#e8d2a6\" stroke=\"#b03a2e\" stroke-width=\"4\"/><circle cx=\"38\" cy=\"50\" r=\"9\" fill=\"#3fa9ff\"/><circle cx=\"60\" cy=\"60\" r=\"9\" fill=\"#ff5d8f\"/><circle cx=\"55\" cy=\"40\" r=\"9\" fill=\"#ffd25d\"/>"
+ },
+ {
+  "id": "fishing-frenzy",
+  "name": "Fishing Frenzy",
+  "about": "Type CAST to fish, catch rare fish for points",
+  "tag": "Chill · Collect",
+  "path": "../games/fishing-frenzy/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffcf8a\"/><rect x=\"0\" y=\"40\" width=\"100\" height=\"60\" fill=\"#1d6fa3\"/><path d=\"M0 40 Q12 36 25 40 T50 40 T75 40 T100 40\" stroke=\"#bfe6ff\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"8\" x2=\"60\" y2=\"70\" stroke=\"#333\" stroke-width=\"1\"/><ellipse cx=\"42\" cy=\"72\" rx=\"12\" ry=\"6\" fill=\"#ff8c42\"/><polygon points=\"30,72 24,66 24,78\" fill=\"#ff8c42\"/><circle cx=\"47\" cy=\"70\" r=\"1.5\" fill=\"#222\"/>"
+ },
+ {
+  "id": "count-up",
+  "name": "Count Up",
+  "about": "Count to 100 as a chat, one number each, no mistakes",
+  "tag": "Co-op · Chat",
+  "path": "../games/count-up/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d3a5e\"/><text x=\"50\" y=\"58\" font-size=\"30\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">42</text><text x=\"50\" y=\"80\" font-size=\"9\" text-anchor=\"middle\" fill=\"#5dffb0\" font-family=\"Rubik\">next: 43</text><circle cx=\"50\" cy=\"48\" r=\"30\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"3\"/>"
  }
 ]
