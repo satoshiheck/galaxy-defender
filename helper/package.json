@@ -1,0 +1,13 @@
+{
+  "name": "galaxy-defender",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Galaxy Defender game + TikTok LIVE helper",
+  "main": "helper.js",
+  "scripts": { "start": "node helper.js" },
+  "dependencies": {
+    "tiktok-live-connector": "2.6.0",
+    "ws": "^8.18.0"
+  }
+}

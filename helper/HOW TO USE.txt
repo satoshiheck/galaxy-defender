@@ -1,0 +1,36 @@
+GALAXY DEFENDER - your own TikTok LIVE game
+===========================================
+
+FIRST TIME ONLY
+1. Unzip this folder somewhere easy, like your Desktop.
+2. Double-click START.bat.
+   - If it says Node.js is missing, it opens the download page.
+     Install the "LTS" version (just click Next), then double-click START.bat again.
+   - The first start downloads some parts (about a minute).
+
+EVERY TIME YOU GO LIVE
+1. Double-click START.bat.
+2. Type your TikTok username and press Enter.
+   (Next time just press Enter, it remembers.)
+3. Keep that black window open while you are LIVE.
+4. In TikTok LIVE Studio add a "Link" source with this link:
+      http://localhost:21214/
+   Size: 1080 x 1920.  You only need to add it once.
+5. Go LIVE. The helper connects by itself within about 30 seconds.
+   The game shows "Connected" at the top right when it is working.
+
+TRY IT WITHOUT BEING LIVE
+Open this in Chrome while START.bat is running:
+      http://localhost:21214/?test
+Use the buttons, or turn on "Fake viewers". Press T to hide/show the buttons.
+
+OPTIONS (add to the end of the link)
+   ?bg=clear     see-through background, so your camera shows behind the game
+
+TIKFINITY STILL WORKS
+If you'd rather use TikFinity, skip START.bat and open game.html directly.
+It listens to TikFinity automatically.
+
+WANT TO CHANGE THE GAME?
+Everything is in game.html (the game) and helper.js (the TikTok connection).
+Edit them anytime, then refresh the Link source in LIVE Studio.

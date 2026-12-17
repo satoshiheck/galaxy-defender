@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxy Defender</title>
+<meta name="claude:search" content="Galaxy Defender is a portrait arcade game for a TikTok LIVE stream where viewers protect a planet from falling meteors. Chatting adds a named ship, taps fire lasers and gifts trigger power-ups like shields and mega bombs. It has a top defenders leaderboard and a test panel to try it offline. A space shooter overlay in the style of interactive live stream games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05030f;overflow:hidden}
+body{display:grid;place-items:center;font:16px/1.4 Rubik,system-ui,sans-serif;color:#fff}
+body.clear{background:transparent}
+#wrap{position:relative;aspect-ratio:9/16;height:100vh;max-width:100vw}
+@supports not (aspect-ratio:1){#wrap{width:56.25vh}}
+canvas{display:block;width:100%;height:100%}
+#status{position:absolute;top:1%;right:2%;font:700 clamp(10px,1.3vh,15px) Rubik,sans-serif;padding:.4em .8em;border-radius:99px;background:#0009;transition:opacity 1s}
+#status.on{color:#5dffb0}#status.off{color:#ffb35d}#status.hide{opacity:0}
+#panel{position:absolute;left:2%;right:2%;bottom:1.2%;display:none;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;border-radius:14px;background:#120a2ecc;border:1px solid #ffffff22}
+#panel.show{display:flex}
+#panel b{width:100%;text-align:center;font-size:12px;color:#c9b8ff;font-weight:700}
+#panel button{font:700 13px Rubik,sans-serif;color:#fff;background:#2b1a63;border:1px solid #6d4cff;border-radius:10px;padding:8px 10px;min-height:40px;cursor:pointer}
+#panel button:hover{background:#3d2690}
+#panel button:focus-visible{outline:2px solid #5dffb0}
+#panel button.on{background:#0f7a4f;border-color:#5dffb0}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="status" class="off">Connecting…</div>
+  <div id="panel">
+    <b>Test mode (press T to hide/show)</b>
+    <button data-t="chat">💬 Chat</button>
+    <button data-t="like">❤️ 15 taps</button>
+    <button data-t="g1">🌹 Rose (1)</button>
+    <button data-t="g10">🍩 10 coins</button>
+    <button data-t="g100">🎩 100 coins</button>
+    <button data-t="g1000">🦁 1000 coins</button>
+    <button data-t="follow">➕ Follow</button>
+    <button data-t="share">↗️ Share</button>
+    <button data-t="auto" id="autoBtn">🤖 Fake viewers: off</button>
+  </div>
+</div>
+<script>
+{
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const P=new URLSearchParams(location.search);
+if(P.get('bg')==='clear')document.body.classList.add('clear');
+const CLEAR=P.get('bg')==='clear';
+// Our own helper serves this page at http://localhost:21214 and sends events on the same address.
+// Opened any other way, it listens to TikFinity (ws://localhost:21213) as a backup.
+const FROM_HELPER=/^(localhost|127\.0\.0\.1)(:|$)/.test(location.host)&&location.protocol==='http:';
+// From a normal web link it tries your helper first (port 21214), then TikFinity (port 21213), and keeps switching until one answers.
+const TARGETS=P.get('ws')?[[P.get('ws'),'Custom']]:FROM_HELPER?[['ws://'+location.host+'/','Helper']]:[['ws://localhost:21214/','Helper'],['ws://localhost:21213/','TikFinity']];
+let ti=0,SRC=TARGETS[0][1];
+const PX=W/2,PY=1430,PR=150,MY=980; // planet, mothership height
+const COLORS=['#ff5d8f','#5dd5ff','#ffd25d','#9b7bff','#5dffb0','#ff8c42','#ff5df0','#7bff5d','#42c6ff','#ffa8d9'];
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ---------- state ----------
+let S;
+function newGame(){
+  S={hp:100,maxHp:100,shield:0,wave:1,toSpawn:0,spawnT:0,meteors:[],shots:[],parts:[],ships:new Map(),banners:[],
+     score:new Map(),waveBanner:3,over:0,mother:0,motherX:W/2,flash:0,shake:0,kills:0,bestWave:S?S.bestWave:1};
+  startWave();
+}
+function startWave(){
+  S.toSpawn=6+S.wave*3; S.spawnT=1.5; S.waveBanner=2.5;
+  if(S.wave%5===0){S.meteors.push(makeMeteor(true))}
+}
+function makeMeteor(boss){
+  const r=boss?110:rand(28,62)*(1+Math.min(S.wave,20)*0.015);
+  const hp=boss?60+S.wave*14:Math.round(r/12+S.wave*0.6);
+  const x=rand(80,W-80),y=-r-20;
+  const ang=Math.atan2(PY-y,PX-x);
+  const sp=boss?45:rand(55,95)+S.wave*4;
+  const pts=[];for(let i=0;i<11;i++)pts.push(rand(.78,1.08));
+  return{x,y,r,hp,max:hp,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,rot:rand(0,6),vr:rand(-1,1),pts,boss,hit:0};
+}
+
+// ---------- viewers / ships ----------
+const avatars=new Map();
+function avatar(url){
+  if(!url)return null;
+  if(avatars.has(url))return avatars.get(url);
+  const im=new Image();im.crossOrigin='anonymous';im.ok=false;
+  im.onload=()=>im.ok=true;im.src=url;avatars.set(url,im);return im;
+}
+function ship(u){
+  const id=u.id;
+  let s=S.ships.get(id);
+  if(!s){
+    if(S.ships.size>=28){ // drop the quietest
+      let old=null;for(const x of S.ships.values())if(!old||x.last<old.last)old=x;
+      S.ships.delete(old.id);
+    }
+    const n=S.ships.size;
+    s={id,name:u.name,col:COLORS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length],
+       orbit:PR+70+(n%3)*55,ang:rand(0,6.28),spd:rand(.35,.6)*(Math.random()<.5?-1:1),
+       cd:rand(0,1),rapid:0,ammo:0,last:0,img:avatar(u.pic),pop:1};
+    S.ships.set(id,s);
+  }
+  s.name=u.name||s.name;s.last=performance.now();
+  if(u.pic&&!s.img)s.img=avatar(u.pic);
+  return s;
+}
+function shipPos(s){return[PX+Math.cos(s.ang)*s.orbit,PY+Math.sin(s.ang)*s.orbit*0.62-40]}
+function addScore(id,n){S.score.set(id,(S.score.get(id)||0)+n)}
+
+// ---------- events ----------
+function banner(text,col){S.banners.push({text,col:col||'#fff',t:3.2});if(S.banners.length>4)S.banners.shift()}
+function onChat(u){const s=ship(u);s.ammo+=3}
+function onLike(u,n){const s=ship(u);s.ammo+=Math.min(n,40)}
+function onFollow(u){const s=ship(u);s.ammo+=10;banner(`➕ ${u.name} joined the fleet!`,'#5dffb0')}
+function onShare(u){ship(u);S.shield=Math.max(S.shield,6);banner(`↗️ ${u.name} shared → shield!`,'#5dd5ff')}
+function onGift(u,gift,coins,count){
+  const s=ship(u);const total=coins*count;
+  addScore(u.id,total);
+  const g=gift?`${gift}${count>1?' x'+count:''}`:'a gift';
+  if(total>=1000){
+    S.mother=Math.max(S.mother,20);S.hp=S.maxHp;S.shield=Math.max(S.shield,20);megaBomb(u.id);
+    banner(`🦁 ${u.name} sent ${g} → MOTHERSHIP!`,'#ffd25d');
+  }else if(total>=100){
+    megaBomb(u.id);heal(25);S.shield=Math.max(S.shield,10);
+    banner(`💥 ${u.name} sent ${g} → MEGA BOMB!`,'#ff8c42');
+  }else if(total>=10){
+    S.shield=Math.max(S.shield,15);s.rapid=Math.max(s.rapid,15);nuke(3+Math.floor(total/20),u.id);heal(5);
+    banner(`🛡️ ${u.name} sent ${g} → SHIELD!`,'#5dd5ff');
+  }else{
+    s.rapid=Math.max(s.rapid,8+total*2);heal(total);
+    banner(`⚡ ${u.name} sent ${g} → RAPID FIRE!`,'#ff5d8f');
+  }
+}
+function heal(n){S.hp=Math.min(S.maxHp,S.hp+n)}
+function nuke(n,by){
+  const ms=S.meteors.filter(m=>!m.boss).sort((a,b)=>b.y-a.y).slice(0,n);
+  for(const m of ms){m.hp=0;killMeteor(m,by)}
+  S.meteors=S.meteors.filter(m=>m.hp>0);
+}
+function megaBomb(by){
+  S.flash=1;S.shake=0.6;
+  for(const m of S.meteors){m.hp-=m.boss?m.max*0.35:9999;if(m.hp<=0)killMeteor(m,by)}
+  S.meteors=S.meteors.filter(m=>m.hp>0);
+}
+function killMeteor(m,by){
+  boom(m.x,m.y,m.boss?80:Math.round(m.r/2),m.boss?'#ffd25d':'#ff9a5d');
+  if(by)addScore(by,m.boss?500:Math.round(m.r));
+  S.kills++;
+  if(m.boss)banner('👑 BOSS METEOR DESTROYED!','#ffd25d');
+}
+function boom(x,y,n,col){
+  for(let i=0;i<n&&S.parts.length<900;i++){const a=rand(0,6.28),v=rand(60,420);
+    S.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:rand(.4,1.1),col:Math.random()<.4?'#fff':col,s:rand(3,9)})}
+}
+
+// ---------- TikFinity connection ----------
+const st=document.getElementById('status'),panel=document.getElementById('panel');
+let ws,connected=false,retry=1000;
+function connect(){
+  SRC=TARGETS[ti][1];
+  try{ws=new WebSocket(TARGETS[ti][0])}catch(e){return later()}
+  ws.onopen=()=>{connected=true;retry=1000;if(SRC!=='Helper')showStatus(SRC+' connected ✓',true);if(!P.has('test'))panel.classList.remove('show')};
+  ws.onclose=()=>{const was=connected;connected=false;showStatus(TARGETS.length>1?'Start your helper (START.bat) or TikFinity · test mode':SRC+' not connected (test mode)',false);if(!was)ti=(ti+1)%TARGETS.length;later()};
+  ws.onerror=()=>{};
+  ws.onmessage=e=>{try{handle(JSON.parse(e.data))}catch(err){}};
+}
+let hideT;
+function showStatus(text,ok){st.textContent=text;st.className=ok?'on':'off';clearTimeout(hideT);if(ok)hideT=setTimeout(()=>st.classList.add('hide'),5000)}
+function later(){setTimeout(connect,retry);retry=Math.min(retry*1.3,4000)}
+function user(d){
+  const id=String(d.uniqueId||d.userId||d.user?.uniqueId||'viewer');
+  const name=String(d.nickname||d.user?.nickname||id).slice(0,16);
+  const pic=d.profilePictureUrl||d.user?.profilePictureUrl||d.profilePicture?.urls?.[0]||'';
+  return{id,name,pic};
+}
+function handle(msg){
+  const ev=msg.event,d=msg.data||{};
+  if(ev==='status')return showStatus(String(d.text||''),!!d.live);
+  if(!ev||S.over)return;
+  const u=user(d);
+  if(ev==='chat')onChat(u);
+  else if(ev==='like')onLike(u,Number(d.likeCount)||1);
+  else if(ev==='follow')onFollow(u);
+  else if(ev==='share')onShare(u);
+  else if(ev==='gift'){
+    if(d.giftType===1&&!d.repeatEnd)return; // wait for streak to finish
+    const coins=Number(d.diamondCount??d.extendedGiftInfo?.diamond_count??d.gift?.diamond_count)||1;
+    onGift(u,String(d.giftName||d.extendedGiftInfo?.name||''),coins,clamp(Number(d.repeatCount)||1,1,999));
+  }
+}
+
+// ---------- test panel ----------
+const FAKE=['NovaKid','StarLily','CosmoJay','LunaBee','RocketRay','PixelMia','AstroLeo','ZaraZoom','MoonMax','GalaxyGus','OrbitOli','CometCat'];
+const fakeU=()=>{const n=FAKE[Math.floor(rand(0,FAKE.length))];return{uniqueId:n.toLowerCase(),nickname:n}};
+const TEST={
+  chat:()=>handle({event:'chat',data:{...fakeU(),comment:'lets go'}}),
+  like:()=>handle({event:'like',data:{...fakeU(),likeCount:15}}),
+  g1:()=>handle({event:'gift',data:{...fakeU(),giftName:'Rose',diamondCount:1,repeatCount:1,repeatEnd:true,giftType:1}}),
+  g10:()=>handle({event:'gift',data:{...fakeU(),giftName:'Doughnut',diamondCount:30,repeatCount:1,giftType:2}}),
+  g100:()=>handle({event:'gift',data:{...fakeU(),giftName:'Hat',diamondCount:99,repeatCount:2,giftType:2}}),
+  g1000:()=>handle({event:'gift',data:{...fakeU(),giftName:'Lion',diamondCount:29999,repeatCount:1,giftType:2}}),
+  follow:()=>handle({event:'follow',data:fakeU()}),
+  share:()=>handle({event:'share',data:fakeU()}),
+};
+let auto=false,autoT=0;const autoBtn=document.getElementById('autoBtn');
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t==='auto'){auto=!auto;autoBtn.textContent='🤖 Fake viewers: '+(auto?'on':'off');autoBtn.classList.toggle('on',auto)}
+  else TEST[b.dataset.t]()});
+addEventListener('keydown',e=>{if(e.key==='t'||e.key==='T')panel.classList.toggle('show')});
+if(P.get('test')!=='0')setTimeout(()=>{if(!connected||P.has('test'))panel.classList.add('show')},2500);
+function autoTick(dt){
+  if(!auto)return;autoT-=dt;if(autoT>0)return;autoT=rand(.25,.9);
+  const r=Math.random();
+  if(r<.35)TEST.chat();else if(r<.85)TEST.like();else if(r<.95)TEST.g1();else if(r<.985)TEST.g10();else TEST.g100();
+}
+
+// ---------- stars ----------
+const stars=Array.from({length:160},()=>({x:rand(0,W),y:rand(0,H),z:rand(.2,1)}));
+
+// ---------- update ----------
+function update(dt){
+  autoTick(dt);
+  for(const s of stars){s.y+=dt*30*s.z;if(s.y>H)s.y=0}
+  if(S.over){S.over-=dt;if(S.over<=0){newGame()}upParts(dt);return}
+  S.waveBanner=Math.max(0,S.waveBanner-dt);S.shield=Math.max(0,S.shield-dt);S.flash=Math.max(0,S.flash-dt*2);S.shake=Math.max(0,S.shake-dt);
+  // spawn
+  if(S.toSpawn>0){S.spawnT-=dt;if(S.spawnT<=0){S.meteors.push(makeMeteor(false));S.toSpawn--;S.spawnT=Math.max(.35,1.6-S.wave*.07)*rand(.6,1.3)}}
+  else if(!S.meteors.length){S.wave++;S.bestWave=Math.max(S.bestWave,S.wave);heal(8);startWave()}
+  // meteors
+  for(const m of S.meteors){
+    m.x+=m.vx*dt;m.y+=m.vy*dt;m.rot+=m.vr*dt;m.hit=Math.max(0,m.hit-dt*6);
+    const d=Math.hypot(m.x-PX,m.y-PY);
+    const lim=PR+m.r*.6+(S.shield>0?60:0);
+    if(d<lim){
+      if(S.shield>0){m.hp-=m.boss?m.max*.25:9999;const a=Math.atan2(m.y-PY,m.x-PX);m.x=PX+Math.cos(a)*(lim+4);m.y=PY+Math.sin(a)*(lim+4);m.vx=Math.cos(a)*80;m.vy=Math.sin(a)*80;boom(m.x,m.y,10,'#5dd5ff');if(m.hp<=0)killMeteor(m)}
+      else{S.hp-=m.boss?35:Math.round(m.r/6);m.hp=0;boom(m.x,m.y,30,'#ff5d5d');S.shake=.4}
+    }
+  }
+  S.meteors=S.meteors.filter(m=>m.hp>0&&m.y<H+200);
+  // ships
+  for(const s of S.ships.values()){
+    s.ang+=s.spd*dt;s.rapid=Math.max(0,s.rapid-dt);s.cd-=dt;s.pop=Math.max(0,s.pop-dt*2);
+    const rate=s.rapid>0?.09:(s.ammo>0?.12:1.6);
+    if(s.cd<=0&&S.meteors.length){
+      s.cd=rate;if(s.ammo>0&&s.rapid<=0)s.ammo--;
+      const [x,y]=shipPos(s);let t=null,bd=1e9;
+      for(const m of S.meteors){const dd=Math.hypot(m.x-x,m.y-y)-(m.y>PY-200?400:0);if(dd<bd){bd=dd;t=m}}
+      if(t){const a=Math.atan2(t.y-y,t.x-x);S.shots.push({x,y,vx:Math.cos(a)*1500,vy:Math.sin(a)*1500,col:s.col,by:s.id,t:1,dmg:1})}
+    }
+  }
+  // mothership
+  if(S.mother>0){S.mother-=dt;S.motherX=W/2+Math.sin(performance.now()/900)*320;
+    if(Math.random()<dt*14&&S.meteors.length){const m=S.meteors[Math.floor(rand(0,S.meteors.length))];
+      const a=Math.atan2(m.y-MY,m.x-S.motherX);S.shots.push({x:S.motherX,y:MY,vx:Math.cos(a)*1800,vy:Math.sin(a)*1800,col:'#ffd25d',t:1,dmg:4,big:1})}}
+  // shots
+  for(const b of S.shots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t-=dt;
+    for(const m of S.meteors){if(m.hp>0&&Math.hypot(b.x-m.x,b.y-m.y)<m.r){m.hp-=b.dmg;m.hit=1;b.t=0;
+      if(b.by)addScore(b.by,b.dmg);boom(b.x,b.y,3,b.col);if(m.hp<=0)killMeteor(m,b.by);break}}}
+  S.shots=S.shots.filter(b=>b.t>0&&b.x>-50&&b.x<W+50&&b.y>-50&&b.y<H+50);
+  S.meteors=S.meteors.filter(m=>m.hp>0);
+  upParts(dt);
+  for(const b of S.banners)b.t-=dt;S.banners=S.banners.filter(b=>b.t>0);
+  if(S.hp<=0){S.hp=0;S.over=7;boom(PX,PY,200,'#ff8c42');S.shake=1}
+}
+function upParts(dt){for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt}S.parts=S.parts.filter(p=>p.t>0)}
+
+// ---------- draw ----------
+function txt(t,x,y,size,col,align='center',font='Rubik',weight=800){
+  ctx.font=`${weight} ${size}px ${font},Rubik,sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.lineWidth=size/5;ctx.strokeStyle='#000a';ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function topList(){return[...S.score.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)}
+function nameOf(id){return S.ships.get(id)?.name||id}
+function draw(){
+  ctx.save();
+  if(S.shake>0)ctx.translate(rand(-1,1)*S.shake*22,rand(-1,1)*S.shake*22);
+  if(CLEAR)ctx.clearRect(-40,-40,W+80,H+80);
+  else{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0628');g.addColorStop(.6,'#1a0b45');g.addColorStop(1,'#2a0d4f');ctx.fillStyle=g;ctx.fillRect(-40,-40,W+80,H+80);
+    const n=ctx.createRadialGradient(260,620,0,260,620,520);n.addColorStop(0,'#ff5df033');n.addColorStop(1,'#ff5df000');ctx.fillStyle=n;ctx.fillRect(0,0,W,H);
+    const n2=ctx.createRadialGradient(860,1000,0,860,1000,480);n2.addColorStop(0,'#42c6ff2a');n2.addColorStop(1,'#42c6ff00');ctx.fillStyle=n2;ctx.fillRect(0,0,W,H);
+    for(const s of stars){ctx.fillStyle=`rgba(255,255,255,${s.z*.9})`;ctx.fillRect(s.x,s.y,s.z*4,s.z*4)}}
+  // planet
+  if(!S.over||S.over>6.5){
+    const pg=ctx.createRadialGradient(PX-50,PY-60,20,PX,PY,PR);pg.addColorStop(0,'#7bffcf');pg.addColorStop(.5,'#1fb38a');pg.addColorStop(1,'#0b4f5c');
+    ctx.fillStyle=pg;ctx.beginPath();ctx.arc(PX,PY,PR,0,7);ctx.fill();
+    ctx.fillStyle='#ffffff22';for(const [a,b,r] of [[-50,-30,38],[40,50,26],[60,-60,18],[-70,60,22]]){ctx.beginPath();ctx.arc(PX+a,PY+b,r,0,7);ctx.fill()}
+    ctx.strokeStyle='#ffd25d88';ctx.lineWidth=10;ctx.beginPath();ctx.ellipse(PX,PY,PR+45,38,-.15,0,7);ctx.stroke();
+    if(S.shield>0){ctx.strokeStyle=`rgba(93,213,255,${.5+.3*Math.sin(performance.now()/120)})`;ctx.lineWidth=14;ctx.beginPath();ctx.arc(PX,PY,PR+60,0,7);ctx.stroke();
+      ctx.fillStyle='#5dd5ff18';ctx.fill()}
+  }
+  // ships
+  for(const s of S.ships.values()){
+    const [x,y]=shipPos(s);const sc=1+s.pop*.6;
+    ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);
+    if(s.rapid>0){ctx.fillStyle=s.col+'55';ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.fill()}
+    ctx.fillStyle=s.col;ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(26,22);ctx.lineTo(0,12);ctx.lineTo(-26,22);ctx.closePath();ctx.fill();
+    ctx.save();ctx.beginPath();ctx.arc(0,2,15,0,7);ctx.clip();
+    if(s.img&&s.img.ok){try{ctx.drawImage(s.img,-15,-13,30,30)}catch(e){s.img=null}}
+    else{ctx.fillStyle='#120a2e';ctx.fill();txt(s.name[0]?.toUpperCase()||'?',0,3,20,'#fff','center','Rubik',800)}
+    ctx.restore();ctx.restore();
+    txt(s.name,x,y+48,24,'#fff');
+  }
+  // meteors
+  for(const m of S.meteors){
+    ctx.save();ctx.translate(m.x,m.y);
+    ctx.fillStyle='#ff8c4233';ctx.beginPath();ctx.ellipse(-m.vx*.35,-m.vy*.35,m.r*.7,m.r*1.6,Math.atan2(m.vy,m.vx)+Math.PI/2,0,7);ctx.fill();
+    ctx.rotate(m.rot);ctx.beginPath();
+    m.pts.forEach((p,i)=>{const a=i/m.pts.length*6.283;ctx[i?'lineTo':'moveTo'](Math.cos(a)*m.r*p,Math.sin(a)*m.r*p)});ctx.closePath();
+    ctx.fillStyle=m.hit>0?'#fff':(m.boss?'#a33a2a':'#7a4a3a');ctx.fill();ctx.lineWidth=6;ctx.strokeStyle=m.boss?'#ffd25d':'#c97b5a';ctx.stroke();
+    ctx.fillStyle='#00000033';ctx.beginPath();ctx.arc(m.r*.25,-m.r*.2,m.r*.22,0,7);ctx.arc(-m.r*.3,m.r*.3,m.r*.15,0,7);ctx.fill();
+    ctx.restore();
+    if(m.boss||m.max>4){const w=m.boss?220:m.r*1.6;ctx.fillStyle='#0009';ctx.fillRect(m.x-w/2,m.y-m.r-26,w,12);ctx.fillStyle=m.boss?'#ffd25d':'#ff5d5d';ctx.fillRect(m.x-w/2,m.y-m.r-26,w*m.hp/m.max,12)}
+    if(m.boss)txt('BOSS',m.x,m.y,40,'#ffd25d','center','Bungee',400);
+  }
+  // mothership
+  if(S.mother>0){const x=S.motherX;ctx.fillStyle='#ffd25d';ctx.beginPath();ctx.ellipse(x,MY,170,46,0,0,7);ctx.fill();
+    ctx.fillStyle='#5dd5ff';ctx.beginPath();ctx.ellipse(x,MY-24,70,42,0,Math.PI,0);ctx.fill();
+    for(let i=-2;i<=2;i++){ctx.fillStyle=(Math.floor(performance.now()/150)+i)%2?'#fff':'#ff5d8f';ctx.beginPath();ctx.arc(x+i*60,MY+10,9,0,7);ctx.fill()}
+    txt(`MOTHERSHIP ${Math.ceil(S.mother)}s`,x,MY+70,30,'#ffd25d','center','Bungee',400)}
+  // shots
+  for(const b of S.shots){ctx.strokeStyle=b.col;ctx.lineWidth=b.big?12:7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.025,b.y-b.vy*.025);ctx.stroke()}
+  for(const p of S.parts){ctx.globalAlpha=clamp(p.t,0,1);ctx.fillStyle=p.col;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.globalAlpha=1;
+  ctx.restore();
+  if(S.flash>0){ctx.fillStyle=`rgba(255,255,255,${S.flash*.8})`;ctx.fillRect(0,0,W,H)}
+  hud();
+}
+function hud(){
+  // title + wave
+  txt('GALAXY DEFENDER',W/2,92,62,'#ffd25d','center','Bungee',400);
+  txt(`WAVE ${S.wave}`,W/2,160,40,'#fff','center','Bungee',400);
+  // how to play
+  ctx.fillStyle='#120a2ecc';rr(60,200,W-120,92,24);ctx.fill();
+  txt('💬 Chat = get a ship   ❤️ Tap = shoot   🎁 Gift = power-up',W/2,246,31,'#fff','center','Rubik',700);
+  // leaderboard
+  const top=topList();
+  if(top.length){ctx.fillStyle='#120a2ecc';rr(60,316,440,62+top.length*50,24);ctx.fill();
+    txt('🏆 TOP DEFENDERS',84,352,28,'#ffd25d','left','Rubik',800);
+    top.forEach(([id,sc],i)=>{txt(`${i+1}. ${nameOf(id)}`,84,402+i*50,28,i?'#fff':'#ffd25d','left','Rubik',700);txt(String(sc),476,402+i*50,28,'#5dffb0','right','Rubik',800)})}
+  // gift legend
+  ctx.fillStyle='#120a2ecc';rr(580,316,440,262,24);ctx.fill();
+  txt('🎁 GIFT POWERS',604,352,28,'#ffd25d','left','Rubik',800);
+  [['1+ coin','Rapid fire','#ff5d8f'],['10+','Shield','#5dd5ff'],['100+','Mega bomb','#ff8c42'],['1000+','Mothership','#ffd25d']]
+    .forEach(([c,p,col],i)=>{txt(c,604,402+i*46,26,'#fff','left','Rubik',700);txt(p,996,402+i*46,26,col,'right','Rubik',800)});
+  // banners
+  S.banners.forEach((b,i)=>{const y=650+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000a';rr(70,y-32,W-140,64,32);ctx.fill();
+    txt(b.text,W/2,y,32,b.col,'center','Rubik',800);ctx.globalAlpha=1});
+  // planet HP
+  const bw=560,bx=W/2-bw/2,by=1700;
+  ctx.fillStyle='#000a';rr(bx-6,by-6,bw+12,52,26);ctx.fill();
+  const hp=S.hp/S.maxHp;ctx.fillStyle=hp>.5?'#5dffb0':hp>.25?'#ffd25d':'#ff5d5d';rr(bx,by,Math.max(0,bw*hp),40,20);ctx.fill();
+  txt(`PLANET ${Math.ceil(S.hp)}%`,W/2,by+21,28,'#fff','center','Rubik',800);
+  if(S.waveBanner>0&&!S.over){ctx.globalAlpha=clamp(S.waveBanner,0,1);txt(S.wave%5===0?`WAVE ${S.wave}: BOSS!`:`WAVE ${S.wave}`,W/2,1000,100,S.wave%5===0?'#ff5d5d':'#fff','center','Bungee',400);ctx.globalAlpha=1}
+  if(S.over){ctx.fillStyle='#000b';ctx.fillRect(0,820,W,420);
+    txt('PLANET LOST!',W/2,920,96,'#ff5d5d','center','Bungee',400);
+    txt(`You reached wave ${S.wave}`,W/2,1030,46,'#fff');
+    const t=topList()[0];if(t)txt(`MVP: ${nameOf(t[0])}`,W/2,1100,46,'#ffd25d');
+    txt(`New game in ${Math.ceil(S.over)}…`,W/2,1180,34,'#c9b8ff')}
+}
+
+// ---------- loop ----------
+newGame();connect();
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
