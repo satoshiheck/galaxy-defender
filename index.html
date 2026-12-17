@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Galaxy Defender</title>
-<meta name="claude:search" content="Galaxy Defender is a portrait arcade game for a TikTok LIVE stream where viewers protect a planet from falling meteors. Chatting adds a named ship, taps fire lasers and gifts trigger power-ups like shields and mega bombs. It has a top defenders leaderboard and a test panel to try it offline. A space shooter overlay in the style of interactive live stream games.">
+<meta name="claude:search" content="Galaxy Defender is a portrait arcade game for a TikTok LIVE stream where viewers protect a planet from falling meteors. Chatting adds a named ship, taps fire lasers and lightning boosts trigger power-ups like shields and mega bombs. It has a top defenders leaderboard and a test panel to try it offline. A space shooter overlay in the style of interactive live stream games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,10 +35,10 @@ canvas{display:block;width:100%;height:100%}
     <b>Test mode (press T to hide/show)</b>
     <button data-t="chat">💬 Chat</button>
     <button data-t="like">❤️ 15 taps</button>
-    <button data-t="g1">🌹 Rose (1)</button>
-    <button data-t="g10">🍩 10 coins</button>
-    <button data-t="g100">🎩 100 coins</button>
-    <button data-t="g1000">🦁 1000 coins</button>
+    <button data-t="g1">⚡ 1</button>
+    <button data-t="g10">⚡ 10</button>
+    <button data-t="g100">⚡ 100</button>
+    <button data-t="g1000">⚡ 1000</button>
     <button data-t="follow">➕ Follow</button>
     <button data-t="share">↗️ Share</button>
     <button data-t="auto" id="autoBtn">🤖 Fake viewers: off</button>
@@ -120,19 +120,18 @@ function onShare(u){ship(u);S.shield=Math.max(S.shield,6);banner(`↗️ ${u.nam
 function onGift(u,gift,coins,count){
   const s=ship(u);const total=coins*count;
   addScore(u.id,total);
-  const g=gift?`${gift}${count>1?' x'+count:''}`:'a gift';
   if(total>=1000){
     S.mother=Math.max(S.mother,20);S.hp=S.maxHp;S.shield=Math.max(S.shield,20);megaBomb(u.id);
-    banner(`🦁 ${u.name} sent ${g} → MOTHERSHIP!`,'#ffd25d');
+    banner(`⚡ ${u.name} called the MOTHERSHIP!`,'#ffd25d');
   }else if(total>=100){
     megaBomb(u.id);heal(25);S.shield=Math.max(S.shield,10);
-    banner(`💥 ${u.name} sent ${g} → MEGA BOMB!`,'#ff8c42');
+    banner(`⚡ ${u.name} dropped a MEGA BOMB!`,'#ff8c42');
   }else if(total>=10){
     S.shield=Math.max(S.shield,15);s.rapid=Math.max(s.rapid,15);nuke(3+Math.floor(total/20),u.id);heal(5);
-    banner(`🛡️ ${u.name} sent ${g} → SHIELD!`,'#5dd5ff');
+    banner(`⚡ ${u.name} raised the SHIELD!`,'#5dd5ff');
   }else{
     s.rapid=Math.max(s.rapid,8+total*2);heal(total);
-    banner(`⚡ ${u.name} sent ${g} → RAPID FIRE!`,'#ff5d8f');
+    banner(`⚡ ${u.name} got RAPID FIRE!`,'#ff5d8f');
   }
 }
 function heal(n){S.hp=Math.min(S.maxHp,S.hp+n)}
@@ -335,17 +334,20 @@ function hud(){
   txt(`WAVE ${S.wave}`,W/2,160,40,'#fff','center','Bungee',400);
   // how to play
   ctx.fillStyle='#120a2ecc';rr(60,200,W-120,92,24);ctx.fill();
-  txt('💬 Chat = get a ship   ❤️ Tap = shoot   🎁 Gift = power-up',W/2,246,31,'#fff','center','Rubik',700);
+  txt('💬 Chat = get a ship   ❤️ Tap = shoot   ⚡ = power-ups',W/2,246,31,'#fff','center','Rubik',700);
   // leaderboard
   const top=topList();
   if(top.length){ctx.fillStyle='#120a2ecc';rr(60,316,440,62+top.length*50,24);ctx.fill();
     txt('🏆 TOP DEFENDERS',84,352,28,'#ffd25d','left','Rubik',800);
     top.forEach(([id,sc],i)=>{txt(`${i+1}. ${nameOf(id)}`,84,402+i*50,28,i?'#fff':'#ffd25d','left','Rubik',700);txt(String(sc),476,402+i*50,28,'#5dffb0','right','Rubik',800)})}
-  // gift legend
+  // power-up legend: only shows for 8 seconds every 45 seconds (keeps the screen calm), unless ?legend=always
+  const lt=(performance.now()/1000)%45,la=P.get('legend')==='always'?1:P.get('legend')==='off'?0:clamp(Math.min(lt,8-lt)*2,0,1);
+  if(la>0){ctx.globalAlpha=la;
   ctx.fillStyle='#120a2ecc';rr(580,316,440,262,24);ctx.fill();
-  txt('🎁 GIFT POWERS',604,352,28,'#ffd25d','left','Rubik',800);
-  [['1+ coin','Rapid fire','#ff5d8f'],['10+','Shield','#5dd5ff'],['100+','Mega bomb','#ff8c42'],['1000+','Mothership','#ffd25d']]
+  txt('⚡ POWER-UPS',604,352,28,'#ffd25d','left','Rubik',800);
+  [['⚡ 1+','Rapid fire','#ff5d8f'],['⚡ 10+','Shield','#5dd5ff'],['⚡ 100+','Mega bomb','#ff8c42'],['⚡ 1000+','Mothership','#ffd25d']]
     .forEach(([c,p,col],i)=>{txt(c,604,402+i*46,26,'#fff','left','Rubik',700);txt(p,996,402+i*46,26,col,'right','Rubik',800)});
+  ctx.globalAlpha=1}
   // banners
   S.banners.forEach((b,i)=>{const y=650+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000a';rr(70,y-32,W-140,64,32);ctx.fill();
     txt(b.text,W/2,y,32,b.col,'center','Rubik',800);ctx.globalAlpha=1});
