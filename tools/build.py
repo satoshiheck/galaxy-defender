@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Builds every game in src/*.js into games/<id>/index.html and writes games.json for the hub.
+
+Each src file starts with header lines:
+  // title: Game Name
+  // about: one short line for the hub card
+  // tag: Team battle
+  // search: 2-4 sentences describing the game
+  // art: <svg elements on a 100x100 canvas>
+The rest of the file is the game code (it calls Arcade.start).
+Run:  python3 tools/build.py
+"""
+import json, re, pathlib, html
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FIXED = [
+  {"id":"galaxy","name":"Galaxy Defender","about":"Chat for a ship, tap to shoot the meteors","tag":"Co-op · Space","path":"../",
+   "art":'<rect width="100" height="100" fill="#1a0b45"/><circle cx="20" cy="20" r="1" fill="#fff"/><circle cx="70" cy="12" r="1.2" fill="#fff"/><circle cx="85" cy="40" r="1" fill="#fff"/><circle cx="50" cy="78" r="22" fill="#1fb38a"/><ellipse cx="50" cy="78" rx="32" ry="6" fill="none" stroke="#ffd25d" stroke-width="2.5" transform="rotate(-10 50 78)"/><polygon points="30,18 42,22 38,33 27,30" fill="#7a4a3a" stroke="#c97b5a"/><polygon points="68,30 76,33 73,41 65,38" fill="#7a4a3a" stroke="#c97b5a"/><polygon points="22,58 27,68 22,65 17,68" fill="#ff5d8f"/><polygon points="80,56 85,66 80,63 75,66" fill="#5dd5ff"/><line x1="22" y1="56" x2="34" y2="34" stroke="#ff5d8f" stroke-width="1.5"/><line x1="80" y1="54" x2="71" y2="40" stroke="#5dd5ff" stroke-width="1.5"/>'},
+  {"id":"bvg","name":"Boys vs Girls","about":"Pick a team, tap to push the bar to your side","tag":"Team battle","path":"../bvg/",
+   "art":'<rect width="50" height="100" fill="#0b3d73"/><rect x="50" width="50" height="100" fill="#7a1450"/><rect x="8" y="44" width="84" height="14" rx="7" fill="#000" opacity=".5"/><rect x="10" y="46" width="46" height="10" rx="5" fill="#3fa9ff"/><rect x="56" y="46" width="34" height="10" rx="5" fill="#ff5fae"/><rect x="54.5" y="41" width="3" height="20" rx="1.5" fill="#fff"/><text x="25" y="30" font-size="11" text-anchor="middle" fill="#3fa9ff" font-family="Bungee,sans-serif">BOYS</text><text x="75" y="30" font-size="11" text-anchor="middle" fill="#ff5fae" font-family="Bungee,sans-serif">GIRLS</text><text x="50" y="84" font-size="16" text-anchor="middle">⚡</text>'},
+]
+TPL = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="claude:search" content="{search}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="../../sfx.js"></script>
+<script src="../../lib/arcade.js"></script>
+</head>
+<body>
+<!-- Built from src/{id}.js by tools/build.py. Edit the src file, then run the build. -->
+<script>
+{{
+{code}
+}}
+</script>
+</body>
+</html>
+"""
+games = list(FIXED)
+for f in sorted((ROOT/"src").glob("*.js"), key=lambda p: p.stat().st_mtime):
+    src = f.read_text()
+    meta = dict(re.findall(r"^// (\w+): (.*)$", src, re.M))
+    gid = f.stem
+    out = ROOT/"games"/gid
+    out.mkdir(parents=True, exist_ok=True)
+    (out/"index.html").write_text(TPL.format(title=html.escape(meta["title"]), search=html.escape(meta.get("search", meta["about"])), id=gid, code=src))
+    games.append({"id":gid,"name":meta["title"],"about":meta["about"],"tag":meta.get("tag","Game"),"path":f"../games/{gid}/","art":meta.get("art","")})
+(ROOT/"games.json").write_text(json.dumps(games, ensure_ascii=False, indent=1))
+print(len(games), "games")
