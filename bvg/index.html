@@ -58,7 +58,7 @@ const MAXPUSH=22; // no single power-up can move the bar more than this (keeps i
 
 
 // ---------- CPU players (attract mode) ----------
-// When nobody has chatted, tapped or powered up for 45 seconds, clearly labelled 🤖 CPU players keep the game moving.
+// When nobody has chatted, tapped or powered up for 45 seconds, CPU characters keep the game moving, with a WARM-UP ROUND tag on screen.
 // They never send power-ups, never show on the leaderboard, and step aside as soon as a real viewer plays. Add ?bots=off to turn them off.
 const BOTS=P.get('bots')!=='off';
 let lastReal=-1e9,botT=0,curPhase=-1;
@@ -190,7 +190,7 @@ const hearts=Array.from({length:50},()=>({x:rand(0,W),y:rand(0,H),s:rand(.4,1),s
 function botTick(dt){
   if(!botMode()||R.over||R.start>0)return;botT-=dt;if(botT>0)return;botT=rand(.25,.7);
   if(performance.now()>(botTick.sw||0)){botTick.lead=Math.random()<.5?'b':'g';botTick.sw=performance.now()+rand(3000,6000)}
-  const t=Math.random()<.7?botTick.lead:otherOf(botTick.lead);push(t,rand(1,2.4));pop(t,'🤖');
+  const t=Math.random()<.7?botTick.lead:otherOf(botTick.lead);push(t,rand(1,2.4));pop(t,'+1');
 }
 function update(dt){
   autoTick(dt);botTick(dt);
@@ -250,7 +250,7 @@ function draw(){
   chips.forEach(([k,t],i)=>txt(t,k==='b'?bx:bx+bw,by+bh+50+i*44,32,k==='b'?T.b.col:T.g.col,k==='b'?'left':'right'));
   // pops
   for(const p of R.pops){ctx.globalAlpha=clamp(p.life,0,1);txt(p.text,p.x,p.y-300,40,T[p.t].col);}ctx.globalAlpha=1;
-  if(botMode()&&!R.over)txt('🤖 CPU is playing · type BOYS or GIRLS to take over!',W/2,850,28,'#e6e0ff','center','Rubik',700);
+  if(botMode()&&!R.over)txt('WARM-UP ROUND · type BOYS or GIRLS to join!',W/2,850,28,'#e6e0ff','center','Rubik',700);
   // banners
   R.banners.forEach((b,i)=>{const y=930+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000b';rr(60,y-32,W-120,64,32);ctx.fill();txt(b.text,W/2,y,31,b.col);ctx.globalAlpha=1});
   // top players

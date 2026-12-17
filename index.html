@@ -65,12 +65,13 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 
 // ---------- CPU players (attract mode) ----------
-// When nobody has chatted, tapped or powered up for 45 seconds, clearly labelled 🤖 CPU players keep the game moving.
+// When nobody has chatted, tapped or powered up for 45 seconds, CPU characters keep the game moving, with a WARM-UP ROUND tag on screen.
 // They never send power-ups, never show on the leaderboard, and step aside as soon as a real viewer plays. Add ?bots=off to turn them off.
 const BOTS=P.get('bots')!=='off';
 let lastReal=-1e9,botT=0,curPhase=-1;
 const botMode=()=>BOTS&&performance.now()-lastReal>45000;
 const isBot=id=>String(id).startsWith('cpu:');
+const CPU_NAMES=['Blaze','Nova','Vortex','Echo'];
 function setPhase(n){if(n!==curPhase){curPhase=n;window.SFX&&SFX.phase(n)}}
 
 // ---------- state ----------
@@ -237,7 +238,7 @@ const stars=Array.from({length:160},()=>({x:rand(0,W),y:rand(0,H),z:rand(.2,1)})
 // ---------- update ----------
 function botTick(dt){
   if(botMode()){botT-=dt;if(botT>0)return;botT=rand(.5,1.1);
-    const i=1+Math.floor(rand(0,4));const s=ship({id:'cpu:'+i,name:'🤖 CPU '+i});s.ammo+=Math.round(rand(2,6));}
+    const i=1+Math.floor(rand(0,4));const s=ship({id:'cpu:'+i,name:CPU_NAMES[i-1]});s.ammo+=Math.round(rand(2,6));}
   else for(const s of S.ships.values())if(isBot(s.id)&&performance.now()-s.last>8000)S.ships.delete(s.id);
 }
 function update(dt){
@@ -371,7 +372,7 @@ function hud(){
   // banners
   S.banners.forEach((b,i)=>{const y=650+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000a';rr(70,y-32,W-140,64,32);ctx.fill();
     txt(b.text,W/2,y,32,b.col,'center','Rubik',800);ctx.globalAlpha=1});
-  if(botMode())txt('🤖 CPU players are defending · chat to take over!',W/2,1655,28,'#c9d2e6','center','Rubik',700);
+  if(botMode())txt('WARM-UP ROUND · chat to join the fleet!',W/2,1655,28,'#c9d2e6','center','Rubik',700);
   // planet HP
   const bw=560,bx=W/2-bw/2,by=1700;
   ctx.fillStyle='#000a';rr(bx-6,by-6,bw+12,52,26);ctx.fill();
