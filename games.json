@@ -62,5 +62,45 @@
   "tag": "Team battle",
   "path": "../games/color-wars/",
   "art": "<rect width=\"100\" height=\"100\" fill=\"#111\"/><g><rect x=\"6\" y=\"6\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"28\" y=\"6\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"50\" y=\"6\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"72\" y=\"6\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"6\" y=\"28\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"28\" y=\"28\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"50\" y=\"28\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"72\" y=\"28\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"6\" y=\"50\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"28\" y=\"50\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"50\" y=\"50\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"72\" y=\"50\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"6\" y=\"72\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"28\" y=\"72\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"50\" y=\"72\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"72\" y=\"72\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/></g>"
+ },
+ {
+  "id": "math-sprint",
+  "name": "Math Sprint",
+  "about": "Quick sums, first right answer scores",
+  "tag": "Brain",
+  "path": "../games/math-sprint/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3b1d6e\"/><text x=\"50\" y=\"45\" font-size=\"22\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">7×8</text><rect x=\"26\" y=\"56\" width=\"48\" height=\"24\" rx=\"6\" fill=\"#ffd25d\"/><text x=\"50\" y=\"75\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b1d6e\" font-family=\"Bungee\">56</text>"
+ },
+ {
+  "id": "this-or-that",
+  "name": "This or That",
+  "about": "Fun choices, chat 1 or 2 and see the crowd vote",
+  "tag": "Vote",
+  "path": "../games/this-or-that/",
+  "art": "<rect width=\"50\" height=\"100\" fill=\"#ff8c42\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#5d5dff\"/><text x=\"25\" y=\"58\" font-size=\"26\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">1</text><text x=\"75\" y=\"58\" font-size=\"26\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">2</text><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#fff\"/><text x=\"50\" y=\"55\" font-size=\"9\" text-anchor=\"middle\" fill=\"#222\" font-family=\"Bungee\">OR</text>"
+ },
+ {
+  "id": "crown-grab",
+  "name": "Crown Grab",
+  "about": "Type CROWN to steal it, hold it the longest",
+  "tag": "King of the hill",
+  "path": "../games/crown-grab/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#4a2a00\"/><polygon points=\"20,66 24,30 38,48 50,24 62,48 76,30 80,66\" fill=\"#ffd25d\" stroke=\"#b8860b\" stroke-width=\"2\"/><rect x=\"20\" y=\"66\" width=\"60\" height=\"10\" fill=\"#e6b800\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#ff5d8f\"/>"
+ },
+ {
+  "id": "word-rush",
+  "name": "Word Rush",
+  "about": "Unscramble the word, first to type it wins",
+  "tag": "Word game",
+  "path": "../games/word-rush/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0d4a3a\"/><g font-family=\"Bungee\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0d4a3a\"><rect x=\"8\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"17\" y=\"55\">R</text><rect x=\"29\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"38\" y=\"55\">W</text><rect x=\"50\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"59\" y=\"55\">D</text><rect x=\"71\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"80\" y=\"55\">O</text></g>"
+ },
+ {
+  "id": "penalty-kings",
+  "name": "Penalty Kings",
+  "about": "Guess where the shot goes, L C or R",
+  "tag": "Sports",
+  "path": "../games/penalty-kings/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1f7a3a\"/><rect x=\"14\" y=\"20\" width=\"72\" height=\"44\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><g stroke=\"#ffffff55\" stroke-width=\"1\"><line x1=\"26\" y1=\"20\" x2=\"26\" y2=\"64\"/><line x1=\"38\" y1=\"20\" x2=\"38\" y2=\"64\"/><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"64\"/><line x1=\"62\" y1=\"20\" x2=\"62\" y2=\"64\"/><line x1=\"74\" y1=\"20\" x2=\"74\" y2=\"64\"/></g><circle cx=\"50\" cy=\"82\" r=\"8\" fill=\"#fff\"/><circle cx=\"50\" cy=\"82\" r=\"3\" fill=\"#222\"/>"
  }
 ]
