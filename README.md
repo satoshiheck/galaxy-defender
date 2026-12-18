@@ -28,7 +28,7 @@ Team battle game. Viewers type BOYS or GIRLS to join, taps push the bar, ⚡ pow
 
 ## Game hub, sound and CPU players
 
-- **Game hub (50 games, pick one):** https://satoshiheck.github.io/galaxy-defender/menu/  ·  to add a game, put a file in `src/` and run `python3 tools/build.py`.
+- **Game hub (65 games in 5 categories, pick one):** https://satoshiheck.github.io/galaxy-defender/menu/  ·  to add a game, put a file in `src/` and run `python3 tools/build.py`.
 - Streamer chat switch: add `?host=yourusername` to the hub link, then type `!game 1`, `!game 2` or `!game menu` in your LIVE chat.
 - Music and sound effects are made in code (`sfx.js`), original, no copyrighted songs. Press S to mute. Options: `?vol=50`, `?music=off`, `?sfx=off`.
 - 🤖 CPU players play when nobody has played for 45 seconds. They are clearly labelled, never send power-ups, never show on leaderboards and leave when real viewers play. `?bots=off` turns them off.

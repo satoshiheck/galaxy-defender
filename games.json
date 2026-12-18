@@ -5,7 +5,8 @@
   "about": "Chat for a ship, tap to shoot the meteors",
   "tag": "Co-op · Space",
   "path": "../",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a0b45\"/><circle cx=\"20\" cy=\"20\" r=\"1\" fill=\"#fff\"/><circle cx=\"70\" cy=\"12\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"40\" r=\"1\" fill=\"#fff\"/><circle cx=\"50\" cy=\"78\" r=\"22\" fill=\"#1fb38a\"/><ellipse cx=\"50\" cy=\"78\" rx=\"32\" ry=\"6\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"2.5\" transform=\"rotate(-10 50 78)\"/><polygon points=\"30,18 42,22 38,33 27,30\" fill=\"#7a4a3a\" stroke=\"#c97b5a\"/><polygon points=\"68,30 76,33 73,41 65,38\" fill=\"#7a4a3a\" stroke=\"#c97b5a\"/><polygon points=\"22,58 27,68 22,65 17,68\" fill=\"#ff5d8f\"/><polygon points=\"80,56 85,66 80,63 75,66\" fill=\"#5dd5ff\"/><line x1=\"22\" y1=\"56\" x2=\"34\" y2=\"34\" stroke=\"#ff5d8f\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"54\" x2=\"71\" y2=\"40\" stroke=\"#5dd5ff\" stroke-width=\"1.5\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a0b45\"/><circle cx=\"20\" cy=\"20\" r=\"1\" fill=\"#fff\"/><circle cx=\"70\" cy=\"12\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"85\" cy=\"40\" r=\"1\" fill=\"#fff\"/><circle cx=\"50\" cy=\"78\" r=\"22\" fill=\"#1fb38a\"/><ellipse cx=\"50\" cy=\"78\" rx=\"32\" ry=\"6\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"2.5\" transform=\"rotate(-10 50 78)\"/><polygon points=\"30,18 42,22 38,33 27,30\" fill=\"#7a4a3a\" stroke=\"#c97b5a\"/><polygon points=\"68,30 76,33 73,41 65,38\" fill=\"#7a4a3a\" stroke=\"#c97b5a\"/><polygon points=\"22,58 27,68 22,65 17,68\" fill=\"#ff5d8f\"/><polygon points=\"80,56 85,66 80,63 75,66\" fill=\"#5dd5ff\"/><line x1=\"22\" y1=\"56\" x2=\"34\" y2=\"34\" stroke=\"#ff5d8f\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"54\" x2=\"71\" y2=\"40\" stroke=\"#5dd5ff\" stroke-width=\"1.5\"/>",
+  "cat": "chat"
  },
  {
   "id": "bvg",
@@ -13,7 +14,8 @@
   "about": "Pick a team, tap to push the bar to your side",
   "tag": "Team battle",
   "path": "../bvg/",
-  "art": "<rect width=\"50\" height=\"100\" fill=\"#7a1450\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#0b3d73\"/><path d=\"M50 0 L46 30 L54 50 L46 70 L50 100\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><text x=\"50\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" fill=\"#7fd0ff\" stroke=\"#0b0620\" stroke-width=\"3\" paint-order=\"stroke\" font-family=\"Bungee,sans-serif\">BOYS</text><text x=\"50\" y=\"40\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee,sans-serif\">VS</text><text x=\"50\" y=\"56\" font-size=\"13\" text-anchor=\"middle\" fill=\"#ff7ab8\" stroke=\"#0b0620\" stroke-width=\"3\" paint-order=\"stroke\" font-family=\"Bungee,sans-serif\">GIRLS</text><circle cx=\"30\" cy=\"72\" r=\"9\" fill=\"#ffd2b0\"/><circle cx=\"24\" cy=\"63\" r=\"5\" fill=\"#b3471e\"/><circle cx=\"36\" cy=\"63\" r=\"5\" fill=\"#b3471e\"/><rect x=\"22\" y=\"80\" width=\"16\" height=\"14\" rx=\"5\" fill=\"#ff3d8f\"/><circle cx=\"70\" cy=\"72\" r=\"9\" fill=\"#ffd2b0\"/><path d=\"M61 70 L64 60 L68 66 L71 58 L74 66 L79 61 L78 70 Z\" fill=\"#18a6ff\"/><rect x=\"62\" y=\"80\" width=\"16\" height=\"14\" rx=\"5\" fill=\"#1f6dff\"/><rect x=\"36\" y=\"82\" width=\"28\" height=\"5\" rx=\"2.5\" fill=\"#ffd2b0\"/>"
+  "art": "<rect width=\"50\" height=\"100\" fill=\"#7a1450\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#0b3d73\"/><path d=\"M50 0 L46 30 L54 50 L46 70 L50 100\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"/><text x=\"50\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" fill=\"#7fd0ff\" stroke=\"#0b0620\" stroke-width=\"3\" paint-order=\"stroke\" font-family=\"Bungee,sans-serif\">BOYS</text><text x=\"50\" y=\"40\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee,sans-serif\">VS</text><text x=\"50\" y=\"56\" font-size=\"13\" text-anchor=\"middle\" fill=\"#ff7ab8\" stroke=\"#0b0620\" stroke-width=\"3\" paint-order=\"stroke\" font-family=\"Bungee,sans-serif\">GIRLS</text><circle cx=\"30\" cy=\"72\" r=\"9\" fill=\"#ffd2b0\"/><circle cx=\"24\" cy=\"63\" r=\"5\" fill=\"#b3471e\"/><circle cx=\"36\" cy=\"63\" r=\"5\" fill=\"#b3471e\"/><rect x=\"22\" y=\"80\" width=\"16\" height=\"14\" rx=\"5\" fill=\"#ff3d8f\"/><circle cx=\"70\" cy=\"72\" r=\"9\" fill=\"#ffd2b0\"/><path d=\"M61 70 L64 60 L68 66 L71 58 L74 66 L79 61 L78 70 Z\" fill=\"#18a6ff\"/><rect x=\"62\" y=\"80\" width=\"16\" height=\"14\" rx=\"5\" fill=\"#1f6dff\"/><rect x=\"36\" y=\"82\" width=\"28\" height=\"5\" rx=\"2.5\" fill=\"#ffd2b0\"/>",
+  "cat": "team"
  },
  {
   "id": "brain-blitz",
@@ -21,7 +23,8 @@
   "about": "Quiz rounds, answer A B C or D in chat",
   "tag": "Quiz",
   "path": "../games/brain-blitz/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a0d6e\"/><text x=\"50\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee,sans-serif\">?</text><rect x=\"10\" y=\"52\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#ff5d8f\"/><rect x=\"52\" y=\"52\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#3fa9ff\"/><rect x=\"10\" y=\"72\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#ffb02e\"/><rect x=\"52\" y=\"72\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#2bd67b\"/><text x=\"29\" y=\"64\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">A</text><text x=\"71\" y=\"64\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">B</text><text x=\"29\" y=\"84\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">C</text><text x=\"71\" y=\"84\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">D</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a0d6e\"/><text x=\"50\" y=\"40\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee,sans-serif\">?</text><rect x=\"10\" y=\"52\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#ff5d8f\"/><rect x=\"52\" y=\"52\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#3fa9ff\"/><rect x=\"10\" y=\"72\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#ffb02e\"/><rect x=\"52\" y=\"72\" width=\"38\" height=\"16\" rx=\"4\" fill=\"#2bd67b\"/><text x=\"29\" y=\"64\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">A</text><text x=\"71\" y=\"64\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">B</text><text x=\"29\" y=\"84\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">C</text><text x=\"71\" y=\"84\" font-size=\"10\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">D</text>",
+  "cat": "quiz"
  },
  {
   "id": "turbo-lanes",
@@ -29,7 +32,8 @@
   "about": "Chat GO to join the race, tap to boost your car",
   "tag": "Race",
   "path": "../games/turbo-lanes/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#22252e\"/><g stroke=\"#fff\" stroke-dasharray=\"6 5\" stroke-width=\"1.5\"><line x1=\"0\" y1=\"28\" x2=\"100\" y2=\"28\"/><line x1=\"0\" y1=\"52\" x2=\"100\" y2=\"52\"/><line x1=\"0\" y1=\"76\" x2=\"100\" y2=\"76\"/></g><rect x=\"88\" y=\"0\" width=\"6\" height=\"100\" fill=\"#fff\" opacity=\".8\"/><rect x=\"60\" y=\"10\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#ff5d8f\"/><rect x=\"35\" y=\"34\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#3fa9ff\"/><rect x=\"48\" y=\"58\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#ffd25d\"/><rect x=\"20\" y=\"82\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#2bd67b\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#22252e\"/><g stroke=\"#fff\" stroke-dasharray=\"6 5\" stroke-width=\"1.5\"><line x1=\"0\" y1=\"28\" x2=\"100\" y2=\"28\"/><line x1=\"0\" y1=\"52\" x2=\"100\" y2=\"52\"/><line x1=\"0\" y1=\"76\" x2=\"100\" y2=\"76\"/></g><rect x=\"88\" y=\"0\" width=\"6\" height=\"100\" fill=\"#fff\" opacity=\".8\"/><rect x=\"60\" y=\"10\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#ff5d8f\"/><rect x=\"35\" y=\"34\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#3fa9ff\"/><rect x=\"48\" y=\"58\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#ffd25d\"/><rect x=\"20\" y=\"82\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#2bd67b\"/>",
+  "cat": "pvp"
  },
  {
   "id": "titan-raid",
@@ -37,7 +41,8 @@
   "about": "Everyone attacks one giant boss together",
   "tag": "Co-op · Boss",
   "path": "../games/titan-raid/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a0d1e\"/><circle cx=\"50\" cy=\"52\" r=\"30\" fill=\"#7a2a4a\"/><circle cx=\"40\" cy=\"46\" r=\"6\" fill=\"#ffd25d\"/><circle cx=\"60\" cy=\"46\" r=\"6\" fill=\"#ffd25d\"/><path d=\"M36 64 Q50 56 64 64\" stroke=\"#ffd25d\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"28,26 36,10 42,28\" fill=\"#ffd25d\"/><polygon points=\"72,26 64,10 58,28\" fill=\"#ffd25d\"/><rect x=\"15\" y=\"88\" width=\"70\" height=\"6\" rx=\"3\" fill=\"#000\"/><rect x=\"15\" y=\"88\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#ff5d5d\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a0d1e\"/><circle cx=\"50\" cy=\"52\" r=\"30\" fill=\"#7a2a4a\"/><circle cx=\"40\" cy=\"46\" r=\"6\" fill=\"#ffd25d\"/><circle cx=\"60\" cy=\"46\" r=\"6\" fill=\"#ffd25d\"/><path d=\"M36 64 Q50 56 64 64\" stroke=\"#ffd25d\" stroke-width=\"3\" fill=\"none\"/><polygon points=\"28,26 36,10 42,28\" fill=\"#ffd25d\"/><polygon points=\"72,26 64,10 58,28\" fill=\"#ffd25d\"/><rect x=\"15\" y=\"88\" width=\"70\" height=\"6\" rx=\"3\" fill=\"#000\"/><rect x=\"15\" y=\"88\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#ff5d5d\"/>",
+  "cat": "chat"
  },
  {
   "id": "hot-potato",
@@ -45,7 +50,8 @@
   "about": "Pass the bomb before it blows, last one standing wins",
   "tag": "Party",
   "path": "../games/hot-potato/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2b1206\"/><circle cx=\"50\" cy=\"58\" r=\"26\" fill=\"#222\"/><rect x=\"46\" y=\"24\" width=\"8\" height=\"12\" fill=\"#555\"/><path d=\"M50 24 Q58 12 66 14\" stroke=\"#c97b5a\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"67\" cy=\"13\" r=\"5\" fill=\"#ffd25d\"/><circle cx=\"67\" cy=\"13\" r=\"2.5\" fill=\"#ff5d2e\"/><circle cx=\"42\" cy=\"50\" r=\"5\" fill=\"#fff\" opacity=\".3\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2b1206\"/><circle cx=\"50\" cy=\"58\" r=\"26\" fill=\"#222\"/><rect x=\"46\" y=\"24\" width=\"8\" height=\"12\" fill=\"#555\"/><path d=\"M50 24 Q58 12 66 14\" stroke=\"#c97b5a\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"67\" cy=\"13\" r=\"5\" fill=\"#ffd25d\"/><circle cx=\"67\" cy=\"13\" r=\"2.5\" fill=\"#ff5d2e\"/><circle cx=\"42\" cy=\"50\" r=\"5\" fill=\"#fff\" opacity=\".3\"/>",
+  "cat": "pvp"
  },
  {
   "id": "rocket-hype",
@@ -53,7 +59,8 @@
   "about": "Fuel the rocket together, reach new planets",
   "tag": "Community goal",
   "path": "../games/rocket-hype/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0b1a3a\"/><circle cx=\"18\" cy=\"16\" r=\"1\" fill=\"#fff\"/><circle cx=\"80\" cy=\"24\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"70\" cy=\"70\" r=\"1\" fill=\"#fff\"/><path d=\"M50 10 Q64 30 62 60 L38 60 Q36 30 50 10Z\" fill=\"#eee\"/><circle cx=\"50\" cy=\"36\" r=\"7\" fill=\"#3fa9ff\"/><polygon points=\"38,50 26,66 38,62\" fill=\"#ff5d5d\"/><polygon points=\"62,50 74,66 62,62\" fill=\"#ff5d5d\"/><polygon points=\"42,60 50,88 58,60\" fill=\"#ffb02e\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0b1a3a\"/><circle cx=\"18\" cy=\"16\" r=\"1\" fill=\"#fff\"/><circle cx=\"80\" cy=\"24\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"70\" cy=\"70\" r=\"1\" fill=\"#fff\"/><path d=\"M50 10 Q64 30 62 60 L38 60 Q36 30 50 10Z\" fill=\"#eee\"/><circle cx=\"50\" cy=\"36\" r=\"7\" fill=\"#3fa9ff\"/><polygon points=\"38,50 26,66 38,62\" fill=\"#ff5d5d\"/><polygon points=\"62,50 74,66 62,62\" fill=\"#ff5d5d\"/><polygon points=\"42,60 50,88 58,60\" fill=\"#ffb02e\"/>",
+  "cat": "chat"
  },
  {
   "id": "color-wars",
@@ -61,7 +68,8 @@
   "about": "4 teams paint the map, most tiles wins",
   "tag": "Team battle",
   "path": "../games/color-wars/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#111\"/><g><rect x=\"6\" y=\"6\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"28\" y=\"6\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"50\" y=\"6\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"72\" y=\"6\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"6\" y=\"28\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"28\" y=\"28\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"50\" y=\"28\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"72\" y=\"28\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"6\" y=\"50\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"28\" y=\"50\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"50\" y=\"50\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"72\" y=\"50\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"6\" y=\"72\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"28\" y=\"72\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"50\" y=\"72\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"72\" y=\"72\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#111\"/><g><rect x=\"6\" y=\"6\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"28\" y=\"6\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"50\" y=\"6\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"72\" y=\"6\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"6\" y=\"28\" width=\"20\" height=\"20\" fill=\"#ff4d6d\"/><rect x=\"28\" y=\"28\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"50\" y=\"28\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/><rect x=\"72\" y=\"28\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"6\" y=\"50\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"28\" y=\"50\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"50\" y=\"50\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"72\" y=\"50\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"6\" y=\"72\" width=\"20\" height=\"20\" fill=\"#2bd67b\"/><rect x=\"28\" y=\"72\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"50\" y=\"72\" width=\"20\" height=\"20\" fill=\"#ffd23f\"/><rect x=\"72\" y=\"72\" width=\"20\" height=\"20\" fill=\"#3fa9ff\"/></g>",
+  "cat": "team"
  },
  {
   "id": "math-sprint",
@@ -69,7 +77,8 @@
   "about": "Quick sums, first right answer scores",
   "tag": "Brain",
   "path": "../games/math-sprint/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3b1d6e\"/><text x=\"50\" y=\"45\" font-size=\"22\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">7×8</text><rect x=\"26\" y=\"56\" width=\"48\" height=\"24\" rx=\"6\" fill=\"#ffd25d\"/><text x=\"50\" y=\"75\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b1d6e\" font-family=\"Bungee\">56</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3b1d6e\"/><text x=\"50\" y=\"45\" font-size=\"22\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">7×8</text><rect x=\"26\" y=\"56\" width=\"48\" height=\"24\" rx=\"6\" fill=\"#ffd25d\"/><text x=\"50\" y=\"75\" font-size=\"18\" text-anchor=\"middle\" fill=\"#3b1d6e\" font-family=\"Bungee\">56</text>",
+  "cat": "quiz"
  },
  {
   "id": "this-or-that",
@@ -77,7 +86,8 @@
   "about": "Fun choices, chat 1 or 2 and see the crowd vote",
   "tag": "Vote",
   "path": "../games/this-or-that/",
-  "art": "<rect width=\"50\" height=\"100\" fill=\"#ff8c42\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#5d5dff\"/><text x=\"25\" y=\"58\" font-size=\"26\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">1</text><text x=\"75\" y=\"58\" font-size=\"26\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">2</text><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#fff\"/><text x=\"50\" y=\"55\" font-size=\"9\" text-anchor=\"middle\" fill=\"#222\" font-family=\"Bungee\">OR</text>"
+  "art": "<rect width=\"50\" height=\"100\" fill=\"#ff8c42\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#5d5dff\"/><text x=\"25\" y=\"58\" font-size=\"26\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">1</text><text x=\"75\" y=\"58\" font-size=\"26\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">2</text><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#fff\"/><text x=\"50\" y=\"55\" font-size=\"9\" text-anchor=\"middle\" fill=\"#222\" font-family=\"Bungee\">OR</text>",
+  "cat": "fun"
  },
  {
   "id": "crown-grab",
@@ -85,7 +95,8 @@
   "about": "Type CROWN to steal it, hold it the longest",
   "tag": "King of the hill",
   "path": "../games/crown-grab/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#4a2a00\"/><polygon points=\"20,66 24,30 38,48 50,24 62,48 76,30 80,66\" fill=\"#ffd25d\" stroke=\"#b8860b\" stroke-width=\"2\"/><rect x=\"20\" y=\"66\" width=\"60\" height=\"10\" fill=\"#e6b800\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#ff5d8f\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#4a2a00\"/><polygon points=\"20,66 24,30 38,48 50,24 62,48 76,30 80,66\" fill=\"#ffd25d\" stroke=\"#b8860b\" stroke-width=\"2\"/><rect x=\"20\" y=\"66\" width=\"60\" height=\"10\" fill=\"#e6b800\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#ff5d8f\"/>",
+  "cat": "pvp"
  },
  {
   "id": "word-rush",
@@ -93,7 +104,8 @@
   "about": "Unscramble the word, first to type it wins",
   "tag": "Word game",
   "path": "../games/word-rush/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0d4a3a\"/><g font-family=\"Bungee\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0d4a3a\"><rect x=\"8\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"17\" y=\"55\">R</text><rect x=\"29\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"38\" y=\"55\">W</text><rect x=\"50\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"59\" y=\"55\">D</text><rect x=\"71\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"80\" y=\"55\">O</text></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0d4a3a\"/><g font-family=\"Bungee\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0d4a3a\"><rect x=\"8\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"17\" y=\"55\">R</text><rect x=\"29\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"38\" y=\"55\">W</text><rect x=\"50\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"59\" y=\"55\">D</text><rect x=\"71\" y=\"38\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#ffd25d\"/><text x=\"80\" y=\"55\">O</text></g>",
+  "cat": "quiz"
  },
  {
   "id": "penalty-kings",
@@ -101,7 +113,8 @@
   "about": "Guess where the shot goes, L C or R",
   "tag": "Sports",
   "path": "../games/penalty-kings/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1f7a3a\"/><rect x=\"14\" y=\"20\" width=\"72\" height=\"44\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><g stroke=\"#ffffff55\" stroke-width=\"1\"><line x1=\"26\" y1=\"20\" x2=\"26\" y2=\"64\"/><line x1=\"38\" y1=\"20\" x2=\"38\" y2=\"64\"/><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"64\"/><line x1=\"62\" y1=\"20\" x2=\"62\" y2=\"64\"/><line x1=\"74\" y1=\"20\" x2=\"74\" y2=\"64\"/></g><circle cx=\"50\" cy=\"82\" r=\"8\" fill=\"#fff\"/><circle cx=\"50\" cy=\"82\" r=\"3\" fill=\"#222\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1f7a3a\"/><rect x=\"14\" y=\"20\" width=\"72\" height=\"44\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><g stroke=\"#ffffff55\" stroke-width=\"1\"><line x1=\"26\" y1=\"20\" x2=\"26\" y2=\"64\"/><line x1=\"38\" y1=\"20\" x2=\"38\" y2=\"64\"/><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"64\"/><line x1=\"62\" y1=\"20\" x2=\"62\" y2=\"64\"/><line x1=\"74\" y1=\"20\" x2=\"74\" y2=\"64\"/></g><circle cx=\"50\" cy=\"82\" r=\"8\" fill=\"#fff\"/><circle cx=\"50\" cy=\"82\" r=\"3\" fill=\"#222\"/>",
+  "cat": "team"
  },
  {
   "id": "critter-derby",
@@ -109,7 +122,8 @@
   "about": "Cheer for a runner 1 to 6, taps make it faster",
   "tag": "Race",
   "path": "../games/critter-derby/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#6bbf59\"/><g stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".7\"><line x1=\"0\" y1=\"33\" x2=\"100\" y2=\"33\"/><line x1=\"0\" y1=\"66\" x2=\"100\" y2=\"66\"/></g><rect x=\"86\" y=\"0\" width=\"5\" height=\"100\" fill=\"#fff\"/><circle cx=\"62\" cy=\"18\" r=\"9\" fill=\"#ff8c42\"/><circle cx=\"40\" cy=\"50\" r=\"9\" fill=\"#a0a0ff\"/><circle cx=\"70\" cy=\"82\" r=\"9\" fill=\"#ffd25d\"/><circle cx=\"65\" cy=\"15\" r=\"2\" fill=\"#222\"/><circle cx=\"43\" cy=\"47\" r=\"2\" fill=\"#222\"/><circle cx=\"73\" cy=\"79\" r=\"2\" fill=\"#222\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#6bbf59\"/><g stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".7\"><line x1=\"0\" y1=\"33\" x2=\"100\" y2=\"33\"/><line x1=\"0\" y1=\"66\" x2=\"100\" y2=\"66\"/></g><rect x=\"86\" y=\"0\" width=\"5\" height=\"100\" fill=\"#fff\"/><circle cx=\"62\" cy=\"18\" r=\"9\" fill=\"#ff8c42\"/><circle cx=\"40\" cy=\"50\" r=\"9\" fill=\"#a0a0ff\"/><circle cx=\"70\" cy=\"82\" r=\"9\" fill=\"#ffd25d\"/><circle cx=\"65\" cy=\"15\" r=\"2\" fill=\"#222\"/><circle cx=\"43\" cy=\"47\" r=\"2\" fill=\"#222\"/><circle cx=\"73\" cy=\"79\" r=\"2\" fill=\"#222\"/>",
+  "cat": "pvp"
  },
  {
   "id": "zombie-siege",
@@ -117,7 +131,8 @@
   "about": "Join the wall, tap to shoot zombies, survive waves",
   "tag": "Co-op · Survival",
   "path": "../games/zombie-siege/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a3a2a\"/><rect x=\"0\" y=\"76\" width=\"100\" height=\"10\" fill=\"#8a7a6a\"/><circle cx=\"20\" cy=\"30\" r=\"8\" fill=\"#7bbf6a\"/><circle cx=\"55\" cy=\"22\" r=\"8\" fill=\"#7bbf6a\"/><circle cx=\"80\" cy=\"42\" r=\"8\" fill=\"#7bbf6a\"/><circle cx=\"17\" cy=\"28\" r=\"2\" fill=\"#f22\"/><circle cx=\"23\" cy=\"28\" r=\"2\" fill=\"#f22\"/><circle cx=\"52\" cy=\"20\" r=\"2\" fill=\"#f22\"/><circle cx=\"58\" cy=\"20\" r=\"2\" fill=\"#f22\"/><rect x=\"30\" y=\"66\" width=\"10\" height=\"10\" fill=\"#3fa9ff\"/><rect x=\"60\" y=\"66\" width=\"10\" height=\"10\" fill=\"#ff5d8f\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a3a2a\"/><rect x=\"0\" y=\"76\" width=\"100\" height=\"10\" fill=\"#8a7a6a\"/><circle cx=\"20\" cy=\"30\" r=\"8\" fill=\"#7bbf6a\"/><circle cx=\"55\" cy=\"22\" r=\"8\" fill=\"#7bbf6a\"/><circle cx=\"80\" cy=\"42\" r=\"8\" fill=\"#7bbf6a\"/><circle cx=\"17\" cy=\"28\" r=\"2\" fill=\"#f22\"/><circle cx=\"23\" cy=\"28\" r=\"2\" fill=\"#f22\"/><circle cx=\"52\" cy=\"20\" r=\"2\" fill=\"#f22\"/><circle cx=\"58\" cy=\"20\" r=\"2\" fill=\"#f22\"/><rect x=\"30\" y=\"66\" width=\"10\" height=\"10\" fill=\"#3fa9ff\"/><rect x=\"60\" y=\"66\" width=\"10\" height=\"10\" fill=\"#ff5d8f\"/>",
+  "cat": "chat"
  },
  {
   "id": "bubble-pop",
@@ -125,7 +140,8 @@
   "about": "Tap to pop bubbles together, chain combos",
   "tag": "Co-op · Chill",
   "path": "../games/bubble-pop/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d6fa3\"/><circle cx=\"30\" cy=\"60\" r=\"16\" fill=\"#ffffff30\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"40\" r=\"20\" fill=\"#ff9ec430\" stroke=\"#ff9ec4\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"78\" r=\"10\" fill=\"#ffd25d40\" stroke=\"#ffd25d\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"26\" r=\"8\" fill=\"#5dffb030\" stroke=\"#5dffb0\" stroke-width=\"2\"/><circle cx=\"58\" cy=\"32\" r=\"4\" fill=\"#fff\" opacity=\".7\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d6fa3\"/><circle cx=\"30\" cy=\"60\" r=\"16\" fill=\"#ffffff30\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"40\" r=\"20\" fill=\"#ff9ec430\" stroke=\"#ff9ec4\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"78\" r=\"10\" fill=\"#ffd25d40\" stroke=\"#ffd25d\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"26\" r=\"8\" fill=\"#5dffb030\" stroke=\"#5dffb0\" stroke-width=\"2\"/><circle cx=\"58\" cy=\"32\" r=\"4\" fill=\"#fff\" opacity=\".7\"/>",
+  "cat": "chat"
  },
  {
   "id": "lava-rise",
@@ -133,7 +149,8 @@
   "about": "The lava keeps rising, tap together to cool it",
   "tag": "Co-op · Survival",
   "path": "../games/lava-rise/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1030\"/><rect x=\"0\" y=\"60\" width=\"100\" height=\"40\" fill=\"#ff5d1e\"/><path d=\"M0 60 Q12 52 25 60 T50 60 T75 60 T100 60 V66 H0Z\" fill=\"#ffb02e\"/><rect x=\"38\" y=\"28\" width=\"24\" height=\"18\" fill=\"#c9a37a\"/><polygon points=\"34,30 50,16 66,30\" fill=\"#a0522d\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1030\"/><rect x=\"0\" y=\"60\" width=\"100\" height=\"40\" fill=\"#ff5d1e\"/><path d=\"M0 60 Q12 52 25 60 T50 60 T75 60 T100 60 V66 H0Z\" fill=\"#ffb02e\"/><rect x=\"38\" y=\"28\" width=\"24\" height=\"18\" fill=\"#c9a37a\"/><polygon points=\"34,30 50,16 66,30\" fill=\"#a0522d\"/>",
+  "cat": "chat"
  },
  {
   "id": "higher-lower",
@@ -141,7 +158,8 @@
   "about": "Will the next number be higher or lower? H or L",
   "tag": "Guessing",
   "path": "../games/higher-lower/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#14485e\"/><rect x=\"28\" y=\"28\" width=\"44\" height=\"44\" rx=\"8\" fill=\"#fff\"/><text x=\"50\" y=\"59\" font-size=\"22\" text-anchor=\"middle\" fill=\"#14485e\" font-family=\"Bungee\">42</text><polygon points=\"50,6 60,20 40,20\" fill=\"#5dffb0\"/><polygon points=\"50,94 60,80 40,80\" fill=\"#ff5d8f\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#14485e\"/><rect x=\"28\" y=\"28\" width=\"44\" height=\"44\" rx=\"8\" fill=\"#fff\"/><text x=\"50\" y=\"59\" font-size=\"22\" text-anchor=\"middle\" fill=\"#14485e\" font-family=\"Bungee\">42</text><polygon points=\"50,6 60,20 40,20\" fill=\"#5dffb0\"/><polygon points=\"50,94 60,80 40,80\" fill=\"#ff5d8f\"/>",
+  "cat": "quiz"
  },
  {
   "id": "fast-fingers",
@@ -149,7 +167,8 @@
   "about": "A word flashes, first to type it exactly wins",
   "tag": "Typing race",
   "path": "../games/fast-fingers/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#20203a\"/><rect x=\"10\" y=\"56\" width=\"80\" height=\"30\" rx=\"5\" fill=\"#33335a\"/><g fill=\"#5dd5ff\"><rect x=\"15\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"28\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"41\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"54\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"67\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"25\" y=\"73\" width=\"50\" height=\"8\" rx=\"2\"/></g><text x=\"50\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee\">TYPE!</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#20203a\"/><rect x=\"10\" y=\"56\" width=\"80\" height=\"30\" rx=\"5\" fill=\"#33335a\"/><g fill=\"#5dd5ff\"><rect x=\"15\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"28\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"41\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"54\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"67\" y=\"61\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"25\" y=\"73\" width=\"50\" height=\"8\" rx=\"2\"/></g><text x=\"50\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee\">TYPE!</text>",
+  "cat": "pvp"
  },
  {
   "id": "color-trap",
@@ -157,7 +176,8 @@
   "about": "Type the COLOR of the word, not the word",
   "tag": "Brain",
   "path": "../games/color-trap/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#181818\"/><text x=\"50\" y=\"44\" font-size=\"20\" text-anchor=\"middle\" fill=\"#3fa9ff\" font-family=\"Bungee\">RED</text><text x=\"50\" y=\"74\" font-size=\"20\" text-anchor=\"middle\" fill=\"#2bd67b\" font-family=\"Bungee\">BLUE</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#181818\"/><text x=\"50\" y=\"44\" font-size=\"20\" text-anchor=\"middle\" fill=\"#3fa9ff\" font-family=\"Bungee\">RED</text><text x=\"50\" y=\"74\" font-size=\"20\" text-anchor=\"middle\" fill=\"#2bd67b\" font-family=\"Bungee\">BLUE</text>",
+  "cat": "quiz"
  },
  {
   "id": "emoji-memory",
@@ -165,7 +185,8 @@
   "about": "Remember the emoji order, then type the numbers",
   "tag": "Memory",
   "path": "../games/emoji-memory/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d5e\"/><g font-size=\"16\" text-anchor=\"middle\"><rect x=\"8\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><rect x=\"30\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><rect x=\"52\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><rect x=\"74\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><text x=\"17\" y=\"56\">🍕</text><text x=\"39\" y=\"56\" fill=\"#fff\" font-family=\"Bungee\">?</text><text x=\"61\" y=\"56\">⭐</text><text x=\"83\" y=\"56\" fill=\"#fff\" font-family=\"Bungee\">?</text></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d5e\"/><g font-size=\"16\" text-anchor=\"middle\"><rect x=\"8\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><rect x=\"30\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><rect x=\"52\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><rect x=\"74\" y=\"38\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#ffffff22\"/><text x=\"17\" y=\"56\">🍕</text><text x=\"39\" y=\"56\" fill=\"#fff\" font-family=\"Bungee\">?</text><text x=\"61\" y=\"56\">⭐</text><text x=\"83\" y=\"56\" fill=\"#fff\" font-family=\"Bungee\">?</text></g>",
+  "cat": "quiz"
  },
  {
   "id": "odd-one-out",
@@ -173,7 +194,8 @@
   "about": "Find the different emoji in the grid, type its number",
   "tag": "Spot it",
   "path": "../games/odd-one-out/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0d3b4a\"/><g font-size=\"14\" text-anchor=\"middle\"><text x=\"22\" y=\"30\">🐶</text><text x=\"50\" y=\"30\">🐶</text><text x=\"78\" y=\"30\">🐶</text><text x=\"22\" y=\"58\">🐶</text><text x=\"50\" y=\"58\">🐱</text><text x=\"78\" y=\"58\">🐶</text><text x=\"22\" y=\"86\">🐶</text><text x=\"50\" y=\"86\">🐶</text><text x=\"78\" y=\"86\">🐶</text></g><circle cx=\"50\" cy=\"53\" r=\"11\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"2\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0d3b4a\"/><g font-size=\"14\" text-anchor=\"middle\"><text x=\"22\" y=\"30\">🐶</text><text x=\"50\" y=\"30\">🐶</text><text x=\"78\" y=\"30\">🐶</text><text x=\"22\" y=\"58\">🐶</text><text x=\"50\" y=\"58\">🐱</text><text x=\"78\" y=\"58\">🐶</text><text x=\"22\" y=\"86\">🐶</text><text x=\"50\" y=\"86\">🐶</text><text x=\"78\" y=\"86\">🐶</text></g><circle cx=\"50\" cy=\"53\" r=\"11\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"2\"/>",
+  "cat": "quiz"
  },
  {
   "id": "arm-wrestle",
@@ -181,7 +203,8 @@
   "about": "Team LEFT vs team RIGHT, tap to win the arm wrestle",
   "tag": "Team battle",
   "path": "../games/arm-wrestle/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a2410\"/><rect x=\"0\" y=\"62\" width=\"100\" height=\"38\" fill=\"#6a4020\"/><path d=\"M8 70 Q30 40 46 40\" stroke=\"#ffb07a\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M92 70 Q70 40 54 40\" stroke=\"#c98a5a\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"#e09a6a\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a2410\"/><rect x=\"0\" y=\"62\" width=\"100\" height=\"38\" fill=\"#6a4020\"/><path d=\"M8 70 Q30 40 46 40\" stroke=\"#ffb07a\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M92 70 Q70 40 54 40\" stroke=\"#c98a5a\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"#e09a6a\"/>",
+  "cat": "team"
  },
  {
   "id": "tower-stack",
@@ -189,7 +212,8 @@
   "about": "Every tap stacks a block, build the tallest tower",
   "tag": "Co-op · Build",
   "path": "../games/tower-stack/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#87c5ff\"/><rect x=\"0\" y=\"88\" width=\"100\" height=\"12\" fill=\"#5aa84a\"/><rect x=\"30\" y=\"74\" width=\"40\" height=\"14\" fill=\"#ff5d8f\"/><rect x=\"33\" y=\"60\" width=\"36\" height=\"14\" fill=\"#ffd25d\"/><rect x=\"29\" y=\"46\" width=\"38\" height=\"14\" fill=\"#3fa9ff\"/><rect x=\"35\" y=\"32\" width=\"34\" height=\"14\" fill=\"#2bd67b\"/><rect x=\"31\" y=\"18\" width=\"36\" height=\"14\" fill=\"#b07bff\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#87c5ff\"/><rect x=\"0\" y=\"88\" width=\"100\" height=\"12\" fill=\"#5aa84a\"/><rect x=\"30\" y=\"74\" width=\"40\" height=\"14\" fill=\"#ff5d8f\"/><rect x=\"33\" y=\"60\" width=\"36\" height=\"14\" fill=\"#ffd25d\"/><rect x=\"29\" y=\"46\" width=\"38\" height=\"14\" fill=\"#3fa9ff\"/><rect x=\"35\" y=\"32\" width=\"34\" height=\"14\" fill=\"#2bd67b\"/><rect x=\"31\" y=\"18\" width=\"36\" height=\"14\" fill=\"#b07bff\"/>",
+  "cat": "chat"
  },
  {
   "id": "snowball-fight",
@@ -197,7 +221,8 @@
   "about": "Team FROST vs team FLURRY, tap to throw snowballs",
   "tag": "Team battle",
   "path": "../games/snowball-fight/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#cfe8ff\"/><rect x=\"0\" y=\"70\" width=\"100\" height=\"30\" fill=\"#fff\"/><rect x=\"6\" y=\"54\" width=\"26\" height=\"18\" fill=\"#3fa9ff\"/><rect x=\"68\" y=\"54\" width=\"26\" height=\"18\" fill=\"#b07bff\"/><circle cx=\"44\" cy=\"40\" r=\"5\" fill=\"#fff\" stroke=\"#9cc\" /><circle cx=\"58\" cy=\"32\" r=\"5\" fill=\"#fff\" stroke=\"#9cc\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#cfe8ff\"/><rect x=\"0\" y=\"70\" width=\"100\" height=\"30\" fill=\"#fff\"/><rect x=\"6\" y=\"54\" width=\"26\" height=\"18\" fill=\"#3fa9ff\"/><rect x=\"68\" y=\"54\" width=\"26\" height=\"18\" fill=\"#b07bff\"/><circle cx=\"44\" cy=\"40\" r=\"5\" fill=\"#fff\" stroke=\"#9cc\" /><circle cx=\"58\" cy=\"32\" r=\"5\" fill=\"#fff\" stroke=\"#9cc\"/>",
+  "cat": "team"
  },
  {
   "id": "secret-number",
@@ -205,7 +230,8 @@
   "about": "Guess the secret number 1 to 500, the range shrinks",
   "tag": "Guessing",
   "path": "../games/secret-number/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2d1b4e\"/><rect x=\"10\" y=\"44\" width=\"80\" height=\"12\" rx=\"6\" fill=\"#ffffff22\"/><rect x=\"34\" y=\"44\" width=\"30\" height=\"12\" rx=\"6\" fill=\"#ffd25d\"/><text x=\"50\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">???</text><text x=\"50\" y=\"78\" font-size=\"9\" text-anchor=\"middle\" fill=\"#c9b8ff\" font-family=\"Rubik\">1 - 500</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2d1b4e\"/><rect x=\"10\" y=\"44\" width=\"80\" height=\"12\" rx=\"6\" fill=\"#ffffff22\"/><rect x=\"34\" y=\"44\" width=\"30\" height=\"12\" rx=\"6\" fill=\"#ffd25d\"/><text x=\"50\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">???</text><text x=\"50\" y=\"78\" font-size=\"9\" text-anchor=\"middle\" fill=\"#c9b8ff\" font-family=\"Rubik\">1 - 500</text>",
+  "cat": "quiz"
  },
  {
   "id": "pet-pal",
@@ -213,7 +239,8 @@
   "about": "Raise a pet together, feed, play and level up",
   "tag": "Co-op · Cute",
   "path": "../games/pet-pal/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffd6e8\"/><ellipse cx=\"50\" cy=\"60\" rx=\"28\" ry=\"24\" fill=\"#ff9ec4\"/><circle cx=\"40\" cy=\"54\" r=\"4\" fill=\"#222\"/><circle cx=\"60\" cy=\"54\" r=\"4\" fill=\"#222\"/><path d=\"M44 66 Q50 71 56 66\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"30\" cy=\"38\" rx=\"7\" ry=\"12\" fill=\"#ff9ec4\"/><ellipse cx=\"70\" cy=\"38\" rx=\"7\" ry=\"12\" fill=\"#ff9ec4\"/><text x=\"80\" y=\"24\" font-size=\"12\">💖</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffd6e8\"/><ellipse cx=\"50\" cy=\"60\" rx=\"28\" ry=\"24\" fill=\"#ff9ec4\"/><circle cx=\"40\" cy=\"54\" r=\"4\" fill=\"#222\"/><circle cx=\"60\" cy=\"54\" r=\"4\" fill=\"#222\"/><path d=\"M44 66 Q50 71 56 66\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"30\" cy=\"38\" rx=\"7\" ry=\"12\" fill=\"#ff9ec4\"/><ellipse cx=\"70\" cy=\"38\" rx=\"7\" ry=\"12\" fill=\"#ff9ec4\"/><text x=\"80\" y=\"24\" font-size=\"12\">💖</text>",
+  "cat": "fun"
  },
  {
   "id": "treasure-dig",
@@ -221,7 +248,8 @@
   "about": "Dig the map together, type a spot like B4",
   "tag": "Co-op · Explore",
   "path": "../games/treasure-dig/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#e0b46a\"/><g stroke=\"#b88a40\" stroke-width=\"1\"><line x1=\"25\" y1=\"0\" x2=\"25\" y2=\"100\"/><line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"100\"/><line x1=\"75\" y1=\"0\" x2=\"75\" y2=\"100\"/><line x1=\"0\" y1=\"25\" x2=\"100\" y2=\"25\"/><line x1=\"0\" y1=\"50\" x2=\"100\" y2=\"50\"/><line x1=\"0\" y1=\"75\" x2=\"100\" y2=\"75\"/></g><rect x=\"52\" y=\"54\" width=\"20\" height=\"16\" rx=\"2\" fill=\"#a0522d\"/><rect x=\"52\" y=\"54\" width=\"20\" height=\"5\" fill=\"#ffd25d\"/><text x=\"12\" y=\"20\" font-size=\"12\" font-family=\"Bungee\" fill=\"#fff\">2</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#e0b46a\"/><g stroke=\"#b88a40\" stroke-width=\"1\"><line x1=\"25\" y1=\"0\" x2=\"25\" y2=\"100\"/><line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"100\"/><line x1=\"75\" y1=\"0\" x2=\"75\" y2=\"100\"/><line x1=\"0\" y1=\"25\" x2=\"100\" y2=\"25\"/><line x1=\"0\" y1=\"50\" x2=\"100\" y2=\"50\"/><line x1=\"0\" y1=\"75\" x2=\"100\" y2=\"75\"/></g><rect x=\"52\" y=\"54\" width=\"20\" height=\"16\" rx=\"2\" fill=\"#a0522d\"/><rect x=\"52\" y=\"54\" width=\"20\" height=\"5\" fill=\"#ffd25d\"/><text x=\"12\" y=\"20\" font-size=\"12\" font-family=\"Bungee\" fill=\"#fff\">2</text>",
+  "cat": "chat"
  },
  {
   "id": "emoji-riddle",
@@ -229,7 +257,8 @@
   "about": "Guess the word from the emojis",
   "tag": "Word game",
   "path": "../games/emoji-riddle/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#ff7a59\"/><text x=\"30\" y=\"52\" font-size=\"24\" text-anchor=\"middle\">🌞</text><text x=\"50\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">+</text><text x=\"70\" y=\"52\" font-size=\"24\" text-anchor=\"middle\">🌻</text><rect x=\"20\" y=\"66\" width=\"60\" height=\"16\" rx=\"5\" fill=\"#fff\"/><text x=\"50\" y=\"78\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ff7a59\" font-family=\"Bungee\">?????</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ff7a59\"/><text x=\"30\" y=\"52\" font-size=\"24\" text-anchor=\"middle\">🌞</text><text x=\"50\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">+</text><text x=\"70\" y=\"52\" font-size=\"24\" text-anchor=\"middle\">🌻</text><rect x=\"20\" y=\"66\" width=\"60\" height=\"16\" rx=\"5\" fill=\"#fff\"/><text x=\"50\" y=\"78\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ff7a59\" font-family=\"Bungee\">?????</text>",
+  "cat": "quiz"
  },
  {
   "id": "hoop-duel",
@@ -237,7 +266,8 @@
   "about": "Team SUN vs team MOON, taps shoot hoops",
   "tag": "Team battle · Sports",
   "path": "../games/hoop-duel/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#c96f2a\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"30\" fill=\"#2a1a40\"/><rect x=\"18\" y=\"22\" width=\"20\" height=\"3\" fill=\"#ff5d2e\"/><rect x=\"62\" y=\"22\" width=\"20\" height=\"3\" fill=\"#ff5d2e\"/><circle cx=\"50\" cy=\"60\" r=\"13\" fill=\"#ff8c2e\"/><path d=\"M37 60 H63 M50 47 V73\" stroke=\"#222\" stroke-width=\"1.5\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#c96f2a\"/><rect x=\"0\" y=\"0\" width=\"100\" height=\"30\" fill=\"#2a1a40\"/><rect x=\"18\" y=\"22\" width=\"20\" height=\"3\" fill=\"#ff5d2e\"/><rect x=\"62\" y=\"22\" width=\"20\" height=\"3\" fill=\"#ff5d2e\"/><circle cx=\"50\" cy=\"60\" r=\"13\" fill=\"#ff8c2e\"/><path d=\"M37 60 H63 M50 47 V73\" stroke=\"#222\" stroke-width=\"1.5\"/>",
+  "cat": "team"
  },
  {
   "id": "sumo-ring",
@@ -245,7 +275,8 @@
   "about": "Join as a ball, bump others out of the ring",
   "tag": "Battle royale",
   "path": "../games/sumo-ring/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d1d\"/><circle cx=\"50\" cy=\"55\" r=\"38\" fill=\"#e8d2a6\" stroke=\"#b03a2e\" stroke-width=\"4\"/><circle cx=\"38\" cy=\"50\" r=\"9\" fill=\"#3fa9ff\"/><circle cx=\"60\" cy=\"60\" r=\"9\" fill=\"#ff5d8f\"/><circle cx=\"55\" cy=\"40\" r=\"9\" fill=\"#ffd25d\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d1d\"/><circle cx=\"50\" cy=\"55\" r=\"38\" fill=\"#e8d2a6\" stroke=\"#b03a2e\" stroke-width=\"4\"/><circle cx=\"38\" cy=\"50\" r=\"9\" fill=\"#3fa9ff\"/><circle cx=\"60\" cy=\"60\" r=\"9\" fill=\"#ff5d8f\"/><circle cx=\"55\" cy=\"40\" r=\"9\" fill=\"#ffd25d\"/>",
+  "cat": "pvp"
  },
  {
   "id": "fishing-frenzy",
@@ -253,7 +284,8 @@
   "about": "Type CAST to fish, catch rare fish for points",
   "tag": "Chill · Collect",
   "path": "../games/fishing-frenzy/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffcf8a\"/><rect x=\"0\" y=\"40\" width=\"100\" height=\"60\" fill=\"#1d6fa3\"/><path d=\"M0 40 Q12 36 25 40 T50 40 T75 40 T100 40\" stroke=\"#bfe6ff\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"8\" x2=\"60\" y2=\"70\" stroke=\"#333\" stroke-width=\"1\"/><ellipse cx=\"42\" cy=\"72\" rx=\"12\" ry=\"6\" fill=\"#ff8c42\"/><polygon points=\"30,72 24,66 24,78\" fill=\"#ff8c42\"/><circle cx=\"47\" cy=\"70\" r=\"1.5\" fill=\"#222\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffcf8a\"/><rect x=\"0\" y=\"40\" width=\"100\" height=\"60\" fill=\"#1d6fa3\"/><path d=\"M0 40 Q12 36 25 40 T50 40 T75 40 T100 40\" stroke=\"#bfe6ff\" stroke-width=\"2\" fill=\"none\"/><line x1=\"60\" y1=\"8\" x2=\"60\" y2=\"70\" stroke=\"#333\" stroke-width=\"1\"/><ellipse cx=\"42\" cy=\"72\" rx=\"12\" ry=\"6\" fill=\"#ff8c42\"/><polygon points=\"30,72 24,66 24,78\" fill=\"#ff8c42\"/><circle cx=\"47\" cy=\"70\" r=\"1.5\" fill=\"#222\"/>",
+  "cat": "fun"
  },
  {
   "id": "count-up",
@@ -261,7 +293,8 @@
   "about": "Count to 100 as a chat, one number each, no mistakes",
   "tag": "Co-op · Chat",
   "path": "../games/count-up/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d3a5e\"/><text x=\"50\" y=\"58\" font-size=\"30\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">42</text><text x=\"50\" y=\"80\" font-size=\"9\" text-anchor=\"middle\" fill=\"#5dffb0\" font-family=\"Rubik\">next: 43</text><circle cx=\"50\" cy=\"48\" r=\"30\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"3\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d3a5e\"/><text x=\"50\" y=\"58\" font-size=\"30\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">42</text><text x=\"50\" y=\"80\" font-size=\"9\" text-anchor=\"middle\" fill=\"#5dffb0\" font-family=\"Rubik\">next: 43</text><circle cx=\"50\" cy=\"48\" r=\"30\" fill=\"none\" stroke=\"#ffd25d\" stroke-width=\"3\"/>",
+  "cat": "chat"
  },
  {
   "id": "quick-draw",
@@ -269,7 +302,8 @@
   "about": "Wait for GO, then type BANG first. Too early and you're out",
   "tag": "Reaction",
   "path": "../games/quick-draw/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#f2b263\"/><circle cx=\"50\" cy=\"38\" r=\"16\" fill=\"#ffe08a\"/><rect x=\"0\" y=\"70\" width=\"100\" height=\"30\" fill=\"#c97b3a\"/><rect x=\"14\" y=\"44\" width=\"6\" height=\"26\" fill=\"#3a8a3a\"/><rect x=\"10\" y=\"52\" width=\"14\" height=\"4\" fill=\"#3a8a3a\"/><text x=\"50\" y=\"92\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">BANG!</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#f2b263\"/><circle cx=\"50\" cy=\"38\" r=\"16\" fill=\"#ffe08a\"/><rect x=\"0\" y=\"70\" width=\"100\" height=\"30\" fill=\"#c97b3a\"/><rect x=\"14\" y=\"44\" width=\"6\" height=\"26\" fill=\"#3a8a3a\"/><rect x=\"10\" y=\"52\" width=\"14\" height=\"4\" fill=\"#3a8a3a\"/><text x=\"50\" y=\"92\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">BANG!</text>",
+  "cat": "pvp"
  },
  {
   "id": "true-false",
@@ -277,7 +311,8 @@
   "about": "Fun facts, type T or F, keep your streak alive",
   "tag": "Quiz",
   "path": "../games/true-false/",
-  "art": "<rect width=\"50\" height=\"100\" fill=\"#2bd67b\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#ff5d5d\"/><text x=\"25\" y=\"62\" font-size=\"34\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">T</text><text x=\"75\" y=\"62\" font-size=\"34\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">F</text>"
+  "art": "<rect width=\"50\" height=\"100\" fill=\"#2bd67b\"/><rect x=\"50\" width=\"50\" height=\"100\" fill=\"#ff5d5d\"/><text x=\"25\" y=\"62\" font-size=\"34\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">T</text><text x=\"75\" y=\"62\" font-size=\"34\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"Bungee\">F</text>",
+  "cat": "quiz"
  },
  {
   "id": "four-in-a-row",
@@ -285,7 +320,8 @@
   "about": "Team RED vs team GOLD vote columns, connect four to win",
   "tag": "Team battle · Strategy",
   "path": "../games/four-in-a-row/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1b3a8a\"/><g><circle cx=\"20\" cy=\"80\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"36\" cy=\"80\" r=\"7\" fill=\"#ffd23f\"/><circle cx=\"52\" cy=\"80\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"36\" cy=\"64\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"52\" cy=\"64\" r=\"7\" fill=\"#ffd23f\"/><circle cx=\"52\" cy=\"48\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"68\" cy=\"80\" r=\"7\" fill=\"#ffd23f\"/><circle cx=\"68\" cy=\"32\" r=\"7\" fill=\"#0b1a4a\"/><circle cx=\"20\" cy=\"64\" r=\"7\" fill=\"#0b1a4a\"/></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1b3a8a\"/><g><circle cx=\"20\" cy=\"80\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"36\" cy=\"80\" r=\"7\" fill=\"#ffd23f\"/><circle cx=\"52\" cy=\"80\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"36\" cy=\"64\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"52\" cy=\"64\" r=\"7\" fill=\"#ffd23f\"/><circle cx=\"52\" cy=\"48\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"68\" cy=\"80\" r=\"7\" fill=\"#ffd23f\"/><circle cx=\"68\" cy=\"32\" r=\"7\" fill=\"#0b1a4a\"/><circle cx=\"20\" cy=\"64\" r=\"7\" fill=\"#0b1a4a\"/></g>",
+  "cat": "team"
  },
  {
   "id": "maze-run",
@@ -293,7 +329,8 @@
   "about": "Chat steers the hero with U D L R, reach the exit",
   "tag": "Chat controls",
   "path": "../games/maze-run/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a2a1a\"/><g stroke=\"#7bff7b\" stroke-width=\"4\" fill=\"none\"><path d=\"M10 10 H90 V90 H10 Z\"/><path d=\"M30 10 V60 H50\"/><path d=\"M70 30 V90\"/><path d=\"M10 40 H20\"/><path d=\"M50 30 H70\"/></g><circle cx=\"20\" cy=\"80\" r=\"6\" fill=\"#ffd25d\"/><rect x=\"78\" y=\"14\" width=\"8\" height=\"8\" fill=\"#ff5d8f\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a2a1a\"/><g stroke=\"#7bff7b\" stroke-width=\"4\" fill=\"none\"><path d=\"M10 10 H90 V90 H10 Z\"/><path d=\"M30 10 V60 H50\"/><path d=\"M70 30 V90\"/><path d=\"M10 40 H20\"/><path d=\"M50 30 H70\"/></g><circle cx=\"20\" cy=\"80\" r=\"6\" fill=\"#ffd25d\"/><rect x=\"78\" y=\"14\" width=\"8\" height=\"8\" fill=\"#ff5d8f\"/>",
+  "cat": "chat"
  },
  {
   "id": "tic-tac-chat",
@@ -301,7 +338,8 @@
   "about": "The whole chat plays X against the CPU, vote 1 to 9",
   "tag": "Chat vs CPU",
   "path": "../games/tic-tac-chat/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#11314a\"/><g stroke=\"#fff\" stroke-width=\"3\"><line x1=\"37\" y1=\"12\" x2=\"37\" y2=\"88\"/><line x1=\"63\" y1=\"12\" x2=\"63\" y2=\"88\"/><line x1=\"12\" y1=\"37\" x2=\"88\" y2=\"37\"/><line x1=\"12\" y1=\"63\" x2=\"88\" y2=\"63\"/></g><g stroke=\"#ff5d8f\" stroke-width=\"4\"><line x1=\"17\" y1=\"17\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"17\" x2=\"17\" y2=\"32\"/><line x1=\"68\" y1=\"68\" x2=\"83\" y2=\"83\"/><line x1=\"83\" y1=\"68\" x2=\"68\" y2=\"83\"/></g><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"none\" stroke=\"#5dd5ff\" stroke-width=\"4\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#11314a\"/><g stroke=\"#fff\" stroke-width=\"3\"><line x1=\"37\" y1=\"12\" x2=\"37\" y2=\"88\"/><line x1=\"63\" y1=\"12\" x2=\"63\" y2=\"88\"/><line x1=\"12\" y1=\"37\" x2=\"88\" y2=\"37\"/><line x1=\"12\" y1=\"63\" x2=\"88\" y2=\"63\"/></g><g stroke=\"#ff5d8f\" stroke-width=\"4\"><line x1=\"17\" y1=\"17\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"17\" x2=\"17\" y2=\"32\"/><line x1=\"68\" y1=\"68\" x2=\"83\" y2=\"83\"/><line x1=\"83\" y1=\"68\" x2=\"68\" y2=\"83\"/></g><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"none\" stroke=\"#5dd5ff\" stroke-width=\"4\"/>",
+  "cat": "chat"
  },
  {
   "id": "geo-quiz",
@@ -309,7 +347,8 @@
   "about": "World capitals and places, answer A B C or D",
   "tag": "Quiz",
   "path": "../games/geo-quiz/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0e4a6e\"/><circle cx=\"50\" cy=\"46\" r=\"28\" fill=\"#2a8ac0\"/><path d=\"M32 36 Q40 30 46 38 Q50 44 44 50 Q36 52 32 46Z M54 30 Q64 28 70 38 Q66 46 58 44 Q52 40 54 30Z M52 56 Q60 54 64 62 Q58 70 52 66Z\" fill=\"#5dd65d\"/><text x=\"50\" y=\"92\" font-size=\"11\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee\">A B C D</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0e4a6e\"/><circle cx=\"50\" cy=\"46\" r=\"28\" fill=\"#2a8ac0\"/><path d=\"M32 36 Q40 30 46 38 Q50 44 44 50 Q36 52 32 46Z M54 30 Q64 28 70 38 Q66 46 58 44 Q52 40 54 30Z M52 56 Q60 54 64 62 Q58 70 52 66Z\" fill=\"#5dd65d\"/><text x=\"50\" y=\"92\" font-size=\"11\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee\">A B C D</text>",
+  "cat": "quiz"
  },
  {
   "id": "star-catcher",
@@ -317,7 +356,8 @@
   "about": "Stars fall, taps move the basket, catch them all",
   "tag": "Co-op · Arcade",
   "path": "../games/star-catcher/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#14143a\"/><polygon points=\"30,20 33,28 41,28 35,33 37,41 30,36 23,41 25,33 19,28 27,28\" fill=\"#ffd25d\"/><polygon points=\"70,36 72,41 77,41 73,44 75,49 70,46 65,49 67,44 63,41 68,41\" fill=\"#ffd25d\"/><path d=\"M34 78 L66 78 L62 90 L38 90Z\" fill=\"#c97b3a\"/><rect x=\"32\" y=\"74\" width=\"36\" height=\"5\" fill=\"#e09a5a\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#14143a\"/><polygon points=\"30,20 33,28 41,28 35,33 37,41 30,36 23,41 25,33 19,28 27,28\" fill=\"#ffd25d\"/><polygon points=\"70,36 72,41 77,41 73,44 75,49 70,46 65,49 67,44 63,41 68,41\" fill=\"#ffd25d\"/><path d=\"M34 78 L66 78 L62 90 L38 90Z\" fill=\"#c97b3a\"/><rect x=\"32\" y=\"74\" width=\"36\" height=\"5\" fill=\"#e09a5a\"/>",
+  "cat": "chat"
  },
  {
   "id": "ghost-hunt",
@@ -325,7 +365,8 @@
   "about": "Ghosts peek from windows, type the window number to catch",
   "tag": "Reaction",
   "path": "../games/ghost-hunt/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a0f2e\"/><rect x=\"18\" y=\"30\" width=\"64\" height=\"62\" fill=\"#3a2a55\"/><polygon points=\"12,32 50,8 88,32\" fill=\"#2a1a40\"/><rect x=\"26\" y=\"42\" width=\"16\" height=\"16\" fill=\"#ffd25d\"/><rect x=\"58\" y=\"42\" width=\"16\" height=\"16\" fill=\"#0b0618\"/><path d=\"M60 58 Q60 46 66 46 Q72 46 72 58 L70 55 L68 58 L66 55 L64 58 L62 55Z\" fill=\"#fff\"/><rect x=\"42\" y=\"68\" width=\"16\" height=\"24\" fill=\"#0b0618\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a0f2e\"/><rect x=\"18\" y=\"30\" width=\"64\" height=\"62\" fill=\"#3a2a55\"/><polygon points=\"12,32 50,8 88,32\" fill=\"#2a1a40\"/><rect x=\"26\" y=\"42\" width=\"16\" height=\"16\" fill=\"#ffd25d\"/><rect x=\"58\" y=\"42\" width=\"16\" height=\"16\" fill=\"#0b0618\"/><path d=\"M60 58 Q60 46 66 46 Q72 46 72 58 L70 55 L68 58 L66 55 L64 58 L62 55Z\" fill=\"#fff\"/><rect x=\"42\" y=\"68\" width=\"16\" height=\"24\" fill=\"#0b0618\"/>",
+  "cat": "pvp"
  },
  {
   "id": "hype-train",
@@ -333,7 +374,8 @@
   "about": "Keep the train moving with taps, reach every station",
   "tag": "Community goal",
   "path": "../games/hype-train/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffb86b\"/><rect x=\"0\" y=\"74\" width=\"100\" height=\"6\" fill=\"#6a4a2a\"/><rect x=\"14\" y=\"46\" width=\"40\" height=\"24\" rx=\"3\" fill=\"#ff5d5d\"/><rect x=\"40\" y=\"36\" width=\"14\" height=\"14\" fill=\"#ff5d5d\"/><rect x=\"20\" y=\"34\" width=\"8\" height=\"12\" fill=\"#333\"/><circle cx=\"24\" cy=\"72\" r=\"6\" fill=\"#333\"/><circle cx=\"46\" cy=\"72\" r=\"6\" fill=\"#333\"/><rect x=\"58\" y=\"50\" width=\"28\" height=\"20\" rx=\"3\" fill=\"#3fa9ff\"/><circle cx=\"64\" cy=\"72\" r=\"5\" fill=\"#333\"/><circle cx=\"80\" cy=\"72\" r=\"5\" fill=\"#333\"/><circle cx=\"24\" cy=\"26\" r=\"5\" fill=\"#fff\" opacity=\".8\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ffb86b\"/><rect x=\"0\" y=\"74\" width=\"100\" height=\"6\" fill=\"#6a4a2a\"/><rect x=\"14\" y=\"46\" width=\"40\" height=\"24\" rx=\"3\" fill=\"#ff5d5d\"/><rect x=\"40\" y=\"36\" width=\"14\" height=\"14\" fill=\"#ff5d5d\"/><rect x=\"20\" y=\"34\" width=\"8\" height=\"12\" fill=\"#333\"/><circle cx=\"24\" cy=\"72\" r=\"6\" fill=\"#333\"/><circle cx=\"46\" cy=\"72\" r=\"6\" fill=\"#333\"/><rect x=\"58\" y=\"50\" width=\"28\" height=\"20\" rx=\"3\" fill=\"#3fa9ff\"/><circle cx=\"64\" cy=\"72\" r=\"5\" fill=\"#333\"/><circle cx=\"80\" cy=\"72\" r=\"5\" fill=\"#333\"/><circle cx=\"24\" cy=\"26\" r=\"5\" fill=\"#fff\" opacity=\".8\"/>",
+  "cat": "chat"
  },
  {
   "id": "rocket-race",
@@ -341,7 +383,8 @@
   "about": "Team STAR vs team COMET race rockets to the moon",
   "tag": "Team battle · Race",
   "path": "../games/rocket-race/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0b0b2a\"/><circle cx=\"50\" cy=\"12\" r=\"9\" fill=\"#eee\"/><path d=\"M30 80 Q36 60 30 44 Q24 60 30 80Z\" fill=\"#ffd25d\"/><path d=\"M70 66 Q76 46 70 30 Q64 46 70 66Z\" fill=\"#5dd5ff\"/><polygon points=\"27,80 33,80 30,92\" fill=\"#ff8c42\"/><polygon points=\"67,66 73,66 70,78\" fill=\"#ff8c42\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0b0b2a\"/><circle cx=\"50\" cy=\"12\" r=\"9\" fill=\"#eee\"/><path d=\"M30 80 Q36 60 30 44 Q24 60 30 80Z\" fill=\"#ffd25d\"/><path d=\"M70 66 Q76 46 70 30 Q64 46 70 66Z\" fill=\"#5dd5ff\"/><polygon points=\"27,80 33,80 30,92\" fill=\"#ff8c42\"/><polygon points=\"67,66 73,66 70,78\" fill=\"#ff8c42\"/>",
+  "cat": "team"
  },
  {
   "id": "snake-vote",
@@ -349,7 +392,8 @@
   "about": "Chat steers a snake with U D L R, eat fruit, grow long",
   "tag": "Chat controls",
   "path": "../games/snake-vote/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#123a12\"/><g fill=\"#7bff5d\"><rect x=\"20\" y=\"60\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"32\" y=\"60\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"60\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"48\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"36\" width=\"12\" height=\"12\" rx=\"3\"/></g><circle cx=\"74\" cy=\"30\" r=\"7\" fill=\"#ff4d4d\"/><rect x=\"73\" y=\"20\" width=\"2\" height=\"5\" fill=\"#5a3\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#123a12\"/><g fill=\"#7bff5d\"><rect x=\"20\" y=\"60\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"32\" y=\"60\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"60\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"48\" width=\"12\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"36\" width=\"12\" height=\"12\" rx=\"3\"/></g><circle cx=\"74\" cy=\"30\" r=\"7\" fill=\"#ff4d4d\"/><rect x=\"73\" y=\"20\" width=\"2\" height=\"5\" fill=\"#5a3\"/>",
+  "cat": "chat"
  },
  {
   "id": "kingdom-clash",
@@ -357,7 +401,8 @@
   "about": "4 castles, join one, tap to attack the others",
   "tag": "Team battle",
   "path": "../games/kingdom-clash/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a3a5a\"/><g><rect x=\"8\" y=\"20\" width=\"22\" height=\"22\" fill=\"#ff5d2e\"/><rect x=\"70\" y=\"20\" width=\"22\" height=\"22\" fill=\"#5dd5ff\"/><rect x=\"8\" y=\"62\" width=\"22\" height=\"22\" fill=\"#5dd65d\"/><rect x=\"70\" y=\"62\" width=\"22\" height=\"22\" fill=\"#b07bff\"/></g><circle cx=\"50\" cy=\"50\" r=\"6\" fill=\"#ffd25d\"/><path d=\"M30 31 L44 46 M70 31 L56 46\" stroke=\"#ffd25d\" stroke-width=\"2\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a3a5a\"/><g><rect x=\"8\" y=\"20\" width=\"22\" height=\"22\" fill=\"#ff5d2e\"/><rect x=\"70\" y=\"20\" width=\"22\" height=\"22\" fill=\"#5dd5ff\"/><rect x=\"8\" y=\"62\" width=\"22\" height=\"22\" fill=\"#5dd65d\"/><rect x=\"70\" y=\"62\" width=\"22\" height=\"22\" fill=\"#b07bff\"/></g><circle cx=\"50\" cy=\"50\" r=\"6\" fill=\"#ffd25d\"/><path d=\"M30 31 L44 46 M70 31 L56 46\" stroke=\"#ffd25d\" stroke-width=\"2\"/>",
+  "cat": "team"
  },
  {
   "id": "flappy-flock",
@@ -365,7 +410,8 @@
   "about": "Every tap flaps the bird, the crowd flies it through pipes",
   "tag": "Co-op · Arcade",
   "path": "../games/flappy-flock/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#7fd4ff\"/><rect x=\"64\" y=\"0\" width=\"18\" height=\"34\" fill=\"#2bd67b\"/><rect x=\"64\" y=\"62\" width=\"18\" height=\"38\" fill=\"#2bd67b\"/><ellipse cx=\"38\" cy=\"48\" rx=\"13\" ry=\"10\" fill=\"#ffd25d\"/><circle cx=\"43\" cy=\"45\" r=\"3\" fill=\"#fff\"/><circle cx=\"44\" cy=\"45\" r=\"1.5\" fill=\"#222\"/><polygon points=\"50,48 57,50 50,52\" fill=\"#ff8c42\"/><ellipse cx=\"33\" cy=\"50\" rx=\"6\" ry=\"4\" fill=\"#ffb02e\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#7fd4ff\"/><rect x=\"64\" y=\"0\" width=\"18\" height=\"34\" fill=\"#2bd67b\"/><rect x=\"64\" y=\"62\" width=\"18\" height=\"38\" fill=\"#2bd67b\"/><ellipse cx=\"38\" cy=\"48\" rx=\"13\" ry=\"10\" fill=\"#ffd25d\"/><circle cx=\"43\" cy=\"45\" r=\"3\" fill=\"#fff\"/><circle cx=\"44\" cy=\"45\" r=\"1.5\" fill=\"#222\"/><polygon points=\"50,48 57,50 50,52\" fill=\"#ff8c42\"/><ellipse cx=\"33\" cy=\"50\" rx=\"6\" ry=\"4\" fill=\"#ffb02e\"/>",
+  "cat": "chat"
  },
  {
   "id": "mystery-animal",
@@ -373,7 +419,8 @@
   "about": "Clues appear one by one, guess the animal",
   "tag": "Guessing",
   "path": "../games/mystery-animal/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a5a3a\"/><circle cx=\"50\" cy=\"48\" r=\"26\" fill=\"#1a3a2a\"/><text x=\"50\" y=\"60\" font-size=\"32\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee\">?</text><text x=\"20\" y=\"22\" font-size=\"14\">🐾</text><text x=\"72\" y=\"88\" font-size=\"14\">🐾</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a5a3a\"/><circle cx=\"50\" cy=\"48\" r=\"26\" fill=\"#1a3a2a\"/><text x=\"50\" y=\"60\" font-size=\"32\" text-anchor=\"middle\" fill=\"#ffd25d\" font-family=\"Bungee\">?</text><text x=\"20\" y=\"22\" font-size=\"14\">🐾</text><text x=\"72\" y=\"88\" font-size=\"14\">🐾</text>",
+  "cat": "quiz"
  },
  {
   "id": "word-chain",
@@ -381,7 +428,8 @@
   "about": "Next word must start with the last letter, keep the chain going",
   "tag": "Word game",
   "path": "../games/word-chain/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#4a1d5e\"/><rect x=\"8\" y=\"22\" width=\"40\" height=\"18\" rx=\"5\" fill=\"#ffd25d\"/><text x=\"28\" y=\"35\" font-size=\"9\" text-anchor=\"middle\" fill=\"#4a1d5e\" font-family=\"Bungee\">APPLE</text><rect x=\"52\" y=\"44\" width=\"40\" height=\"18\" rx=\"5\" fill=\"#5dd5ff\"/><text x=\"72\" y=\"57\" font-size=\"9\" text-anchor=\"middle\" fill=\"#4a1d5e\" font-family=\"Bungee\">EAGLE</text><rect x=\"20\" y=\"66\" width=\"40\" height=\"18\" rx=\"5\" fill=\"#ff9ec4\"/><text x=\"40\" y=\"79\" font-size=\"9\" text-anchor=\"middle\" fill=\"#4a1d5e\" font-family=\"Bungee\">EARTH</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#4a1d5e\"/><rect x=\"8\" y=\"22\" width=\"40\" height=\"18\" rx=\"5\" fill=\"#ffd25d\"/><text x=\"28\" y=\"35\" font-size=\"9\" text-anchor=\"middle\" fill=\"#4a1d5e\" font-family=\"Bungee\">APPLE</text><rect x=\"52\" y=\"44\" width=\"40\" height=\"18\" rx=\"5\" fill=\"#5dd5ff\"/><text x=\"72\" y=\"57\" font-size=\"9\" text-anchor=\"middle\" fill=\"#4a1d5e\" font-family=\"Bungee\">EAGLE</text><rect x=\"20\" y=\"66\" width=\"40\" height=\"18\" rx=\"5\" fill=\"#ff9ec4\"/><text x=\"40\" y=\"79\" font-size=\"9\" text-anchor=\"middle\" fill=\"#4a1d5e\" font-family=\"Bungee\">EARTH</text>",
+  "cat": "quiz"
  },
  {
   "id": "pixel-canvas",
@@ -389,7 +437,8 @@
   "about": "Paint pixel art together, type a spot and a color",
   "tag": "Creative",
   "path": "../games/pixel-canvas/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#fff\"/><g><rect x=\"20\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"32\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"56\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"68\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"20\" y=\"32\" width=\"60\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"32\" y=\"44\" width=\"36\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"44\" y=\"56\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/></g><rect x=\"10\" y=\"80\" width=\"80\" height=\"10\" fill=\"#3fa9ff\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#fff\"/><g><rect x=\"20\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"32\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"56\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"68\" y=\"20\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"20\" y=\"32\" width=\"60\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"32\" y=\"44\" width=\"36\" height=\"12\" fill=\"#ff4d4d\"/><rect x=\"44\" y=\"56\" width=\"12\" height=\"12\" fill=\"#ff4d4d\"/></g><rect x=\"10\" y=\"80\" width=\"80\" height=\"10\" fill=\"#3fa9ff\"/>",
+  "cat": "fun"
  },
  {
   "id": "rps-royale",
@@ -397,7 +446,8 @@
   "about": "Rock paper scissors vs the boss, last hand standing wins",
   "tag": "Battle",
   "path": "../games/rps-royale/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d6e\"/><text x=\"50\" y=\"45\" font-size=\"34\" text-anchor=\"middle\">✊</text><text x=\"25\" y=\"88\" font-size=\"30\" text-anchor=\"middle\">✋</text><text x=\"75\" y=\"88\" font-size=\"30\" text-anchor=\"middle\">✌️</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d6e\"/><text x=\"50\" y=\"45\" font-size=\"34\" text-anchor=\"middle\">✊</text><text x=\"25\" y=\"88\" font-size=\"30\" text-anchor=\"middle\">✋</text><text x=\"75\" y=\"88\" font-size=\"30\" text-anchor=\"middle\">✌️</text>",
+  "cat": "pvp"
  },
  {
   "id": "word-five",
@@ -405,7 +455,9 @@
   "about": "Guess the secret 5 letter word, colors show how close you are",
   "tag": "Word",
   "path": "../games/word-five/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#14142b\"/><g font-family=\"Bungee\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff\"><rect x=\"6\" y=\"36\" width=\"16\" height=\"16\" fill=\"#2bd67b\"/><text x=\"14\" y=\"49\">W</text><rect x=\"24\" y=\"36\" width=\"16\" height=\"16\" fill=\"#3a3a5a\"/><text x=\"32\" y=\"49\">O</text><rect x=\"42\" y=\"36\" width=\"16\" height=\"16\" fill=\"#e8b923\"/><text x=\"50\" y=\"49\">R</text><rect x=\"60\" y=\"36\" width=\"16\" height=\"16\" fill=\"#2bd67b\"/><text x=\"68\" y=\"49\">D</text><rect x=\"78\" y=\"36\" width=\"16\" height=\"16\" fill=\"#3a3a5a\"/><text x=\"86\" y=\"49\">S</text></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#14142b\"/><g font-family=\"Bungee\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff\"><rect x=\"6\" y=\"36\" width=\"16\" height=\"16\" fill=\"#2bd67b\"/><text x=\"14\" y=\"49\">W</text><rect x=\"24\" y=\"36\" width=\"16\" height=\"16\" fill=\"#3a3a5a\"/><text x=\"32\" y=\"49\">O</text><rect x=\"42\" y=\"36\" width=\"16\" height=\"16\" fill=\"#e8b923\"/><text x=\"50\" y=\"49\">R</text><rect x=\"60\" y=\"36\" width=\"16\" height=\"16\" fill=\"#2bd67b\"/><text x=\"68\" y=\"49\">D</text><rect x=\"78\" y=\"36\" width=\"16\" height=\"16\" fill=\"#3a3a5a\"/><text x=\"86\" y=\"49\">S</text></g>",
+  "cat": "quiz",
+  "new": true
  },
  {
   "id": "sketch-guess",
@@ -413,7 +465,9 @@
   "about": "A picture draws itself line by line, guess it first in chat",
   "tag": "Guessing",
   "path": "../games/sketch-guess/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#fdf6e3\"/><path d=\"M20 50 L50 22 L80 50 M26 46 L26 85 L74 85 L74 46 M44 85 L44 64 L56 64 L56 85\" stroke=\"#222\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"84\" y=\"22\" font-size=\"18\">✏️</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#fdf6e3\"/><path d=\"M20 50 L50 22 L80 50 M26 46 L26 85 L74 85 L74 46 M44 85 L44 64 L56 64 L56 85\" stroke=\"#222\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"84\" y=\"22\" font-size=\"18\">✏️</text>",
+  "cat": "quiz",
+  "new": true
  },
  {
   "id": "band-boom",
@@ -421,7 +475,9 @@
   "about": "Add rubber bands to the melon, whoever pops it wins",
   "tag": "Party",
   "path": "../games/band-boom/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d2a14\"/><ellipse cx=\"50\" cy=\"52\" rx=\"34\" ry=\"30\" fill=\"#3aa845\"/><path d=\"M30 30 Q40 52 30 76 M50 22 Q56 52 50 82 M70 30 Q60 52 70 76\" stroke=\"#1f6e2a\" stroke-width=\"4\" fill=\"none\"/><g stroke-width=\"4\" fill=\"none\"><ellipse cx=\"50\" cy=\"50\" rx=\"33\" ry=\"5\" stroke=\"#ff5d8f\"/><ellipse cx=\"50\" cy=\"56\" rx=\"33\" ry=\"5\" stroke=\"#3fa9ff\"/><ellipse cx=\"50\" cy=\"44\" rx=\"32\" ry=\"5\" stroke=\"#ffd25d\"/></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1d2a14\"/><ellipse cx=\"50\" cy=\"52\" rx=\"34\" ry=\"30\" fill=\"#3aa845\"/><path d=\"M30 30 Q40 52 30 76 M50 22 Q56 52 50 82 M70 30 Q60 52 70 76\" stroke=\"#1f6e2a\" stroke-width=\"4\" fill=\"none\"/><g stroke-width=\"4\" fill=\"none\"><ellipse cx=\"50\" cy=\"50\" rx=\"33\" ry=\"5\" stroke=\"#ff5d8f\"/><ellipse cx=\"50\" cy=\"56\" rx=\"33\" ry=\"5\" stroke=\"#3fa9ff\"/><ellipse cx=\"50\" cy=\"44\" rx=\"32\" ry=\"5\" stroke=\"#ffd25d\"/></g>",
+  "cat": "pvp",
+  "new": true
  },
  {
   "id": "blob-royale",
@@ -429,7 +485,9 @@
   "about": "Join as a blob, eat smaller blobs, be the biggest to win",
   "tag": "Battle royale",
   "path": "../games/blob-royale/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0e2a24\"/><circle cx=\"40\" cy=\"50\" r=\"24\" fill=\"#2bd67b\"/><circle cx=\"74\" cy=\"34\" r=\"12\" fill=\"#ff5d8f\"/><circle cx=\"72\" cy=\"74\" r=\"8\" fill=\"#ffd25d\"/><g fill=\"#fff8\"><circle cx=\"15\" cy=\"20\" r=\"3\"/><circle cx=\"85\" cy=\"55\" r=\"3\"/><circle cx=\"20\" cy=\"85\" r=\"3\"/></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0e2a24\"/><circle cx=\"40\" cy=\"50\" r=\"24\" fill=\"#2bd67b\"/><circle cx=\"74\" cy=\"34\" r=\"12\" fill=\"#ff5d8f\"/><circle cx=\"72\" cy=\"74\" r=\"8\" fill=\"#ffd25d\"/><g fill=\"#fff8\"><circle cx=\"15\" cy=\"20\" r=\"3\"/><circle cx=\"85\" cy=\"55\" r=\"3\"/><circle cx=\"20\" cy=\"85\" r=\"3\"/></g>",
+  "cat": "pvp",
+  "new": true
  },
  {
   "id": "marble-mayhem",
@@ -437,7 +495,9 @@
   "about": "Drop your marble, bounce through the pegs, first to the bottom wins",
   "tag": "Race",
   "path": "../games/marble-mayhem/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#10243a\"/><g fill=\"#5d7a99\"><circle cx=\"20\" cy=\"30\" r=\"4\"/><circle cx=\"50\" cy=\"30\" r=\"4\"/><circle cx=\"80\" cy=\"30\" r=\"4\"/><circle cx=\"35\" cy=\"52\" r=\"4\"/><circle cx=\"65\" cy=\"52\" r=\"4\"/><circle cx=\"20\" cy=\"74\" r=\"4\"/><circle cx=\"50\" cy=\"74\" r=\"4\"/><circle cx=\"80\" cy=\"74\" r=\"4\"/></g><circle cx=\"42\" cy=\"18\" r=\"7\" fill=\"#ff5d8f\"/><circle cx=\"58\" cy=\"40\" r=\"7\" fill=\"#3fa9ff\"/><circle cx=\"28\" cy=\"62\" r=\"7\" fill=\"#ffd25d\"/><rect y=\"90\" width=\"100\" height=\"10\" fill=\"#fff\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#10243a\"/><g fill=\"#5d7a99\"><circle cx=\"20\" cy=\"30\" r=\"4\"/><circle cx=\"50\" cy=\"30\" r=\"4\"/><circle cx=\"80\" cy=\"30\" r=\"4\"/><circle cx=\"35\" cy=\"52\" r=\"4\"/><circle cx=\"65\" cy=\"52\" r=\"4\"/><circle cx=\"20\" cy=\"74\" r=\"4\"/><circle cx=\"50\" cy=\"74\" r=\"4\"/><circle cx=\"80\" cy=\"74\" r=\"4\"/></g><circle cx=\"42\" cy=\"18\" r=\"7\" fill=\"#ff5d8f\"/><circle cx=\"58\" cy=\"40\" r=\"7\" fill=\"#3fa9ff\"/><circle cx=\"28\" cy=\"62\" r=\"7\" fill=\"#ffd25d\"/><rect y=\"90\" width=\"100\" height=\"10\" fill=\"#fff\"/>",
+  "cat": "pvp",
+  "new": true
  },
  {
   "id": "stair-climb",
@@ -445,7 +505,9 @@
   "about": "The whole chat climbs 1000 stairs together before they crumble",
   "tag": "Co-op",
   "path": "../games/stair-climb/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#ff9a5d\"/><path d=\"M0 100 L0 80 L20 80 L20 60 L40 60 L40 40 L60 40 L60 20 L80 20 L80 0 L100 0 L100 100 Z\" fill=\"#5a3a7a\"/><circle cx=\"50\" cy=\"30\" r=\"6\" fill=\"#fff\"/><rect x=\"46\" y=\"34\" width=\"8\" height=\"8\" fill=\"#3fa9ff\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#ff9a5d\"/><path d=\"M0 100 L0 80 L20 80 L20 60 L40 60 L40 40 L60 40 L60 20 L80 20 L80 0 L100 0 L100 100 Z\" fill=\"#5a3a7a\"/><circle cx=\"50\" cy=\"30\" r=\"6\" fill=\"#fff\"/><rect x=\"46\" y=\"34\" width=\"8\" height=\"8\" fill=\"#3fa9ff\"/>",
+  "cat": "chat",
+  "new": true
  },
  {
   "id": "clean-sweep",
@@ -453,7 +515,9 @@
   "about": "Wipe the dirty window together to reveal the picture behind it",
   "tag": "Co-op",
   "path": "../games/clean-sweep/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#5dd5ff\"/><circle cx=\"70\" cy=\"30\" r=\"14\" fill=\"#ffd25d\"/><path d=\"M0 70 Q30 55 60 70 T100 66 L100 100 L0 100Z\" fill=\"#2bd67b\"/><path d=\"M0 0 L100 0 L100 45 Q60 60 40 40 Q20 25 0 50Z\" fill=\"#6b4a2a\" opacity=\".85\"/><text x=\"40\" y=\"85\" font-size=\"20\">🧽</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#5dd5ff\"/><circle cx=\"70\" cy=\"30\" r=\"14\" fill=\"#ffd25d\"/><path d=\"M0 70 Q30 55 60 70 T100 66 L100 100 L0 100Z\" fill=\"#2bd67b\"/><path d=\"M0 0 L100 0 L100 45 Q60 60 40 40 Q20 25 0 50Z\" fill=\"#6b4a2a\" opacity=\".85\"/><text x=\"40\" y=\"85\" font-size=\"20\">🧽</text>",
+  "cat": "chat",
+  "new": true
  },
  {
   "id": "chair-scramble",
@@ -461,7 +525,9 @@
   "about": "Walk round the chairs, when the music stops type SIT fast",
   "tag": "Party",
   "path": "../games/chair-scramble/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d5e\"/><g fill=\"#ffd25d\"><rect x=\"20\" y=\"40\" width=\"14\" height=\"14\"/><rect x=\"66\" y=\"40\" width=\"14\" height=\"14\"/><rect x=\"43\" y=\"20\" width=\"14\" height=\"14\"/><rect x=\"43\" y=\"62\" width=\"14\" height=\"14\"/></g><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#ff5d8f\"/><circle cx=\"74\" cy=\"72\" r=\"7\" fill=\"#3fa9ff\"/><text x=\"70\" y=\"22\" font-size=\"16\">🎵</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a1d5e\"/><g fill=\"#ffd25d\"><rect x=\"20\" y=\"40\" width=\"14\" height=\"14\"/><rect x=\"66\" y=\"40\" width=\"14\" height=\"14\"/><rect x=\"43\" y=\"20\" width=\"14\" height=\"14\"/><rect x=\"43\" y=\"62\" width=\"14\" height=\"14\"/></g><circle cx=\"30\" cy=\"22\" r=\"7\" fill=\"#ff5d8f\"/><circle cx=\"74\" cy=\"72\" r=\"7\" fill=\"#3fa9ff\"/><text x=\"70\" y=\"22\" font-size=\"16\">🎵</text>",
+  "cat": "pvp",
+  "new": true
  },
  {
   "id": "word-search",
@@ -469,7 +535,9 @@
   "about": "Find the hidden words in the letter grid, type them in chat",
   "tag": "Word",
   "path": "../games/word-search/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#f3ead2\"/><g font-family=\"Bungee\" font-size=\"12\" fill=\"#3a2a1a\" text-anchor=\"middle\"><text x=\"20\" y=\"30\">C</text><text x=\"40\" y=\"30\">A</text><text x=\"60\" y=\"30\">T</text><text x=\"80\" y=\"30\">Q</text><text x=\"20\" y=\"55\">X</text><text x=\"40\" y=\"55\">D</text><text x=\"60\" y=\"55\">O</text><text x=\"80\" y=\"55\">G</text><text x=\"20\" y=\"80\">M</text><text x=\"40\" y=\"80\">P</text><text x=\"60\" y=\"80\">L</text><text x=\"80\" y=\"80\">K</text></g><rect x=\"10\" y=\"18\" width=\"60\" height=\"16\" rx=\"8\" fill=\"none\" stroke=\"#ff5d8f\" stroke-width=\"3\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#f3ead2\"/><g font-family=\"Bungee\" font-size=\"12\" fill=\"#3a2a1a\" text-anchor=\"middle\"><text x=\"20\" y=\"30\">C</text><text x=\"40\" y=\"30\">A</text><text x=\"60\" y=\"30\">T</text><text x=\"80\" y=\"30\">Q</text><text x=\"20\" y=\"55\">X</text><text x=\"40\" y=\"55\">D</text><text x=\"60\" y=\"55\">O</text><text x=\"80\" y=\"55\">G</text><text x=\"20\" y=\"80\">M</text><text x=\"40\" y=\"80\">P</text><text x=\"60\" y=\"80\">L</text><text x=\"80\" y=\"80\">K</text></g><rect x=\"10\" y=\"18\" width=\"60\" height=\"16\" rx=\"8\" fill=\"none\" stroke=\"#ff5d8f\" stroke-width=\"3\"/>",
+  "cat": "quiz",
+  "new": true
  },
  {
   "id": "top-answers",
@@ -477,7 +545,9 @@
   "about": "Guess the most popular answers to a survey question",
   "tag": "Quiz",
   "path": "../games/top-answers/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a2a6e\"/><g fill=\"#ffd25d\"><rect x=\"12\" y=\"20\" width=\"76\" height=\"14\" rx=\"4\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"14\" rx=\"4\" fill=\"#3a4a9e\"/><rect x=\"12\" y=\"60\" width=\"76\" height=\"14\" rx=\"4\" fill=\"#3a4a9e\"/></g><text x=\"18\" y=\"31\" font-size=\"10\" font-family=\"Bungee\" fill=\"#1a2a6e\">1 SUN 38</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a2a6e\"/><g fill=\"#ffd25d\"><rect x=\"12\" y=\"20\" width=\"76\" height=\"14\" rx=\"4\"/><rect x=\"12\" y=\"40\" width=\"76\" height=\"14\" rx=\"4\" fill=\"#3a4a9e\"/><rect x=\"12\" y=\"60\" width=\"76\" height=\"14\" rx=\"4\" fill=\"#3a4a9e\"/></g><text x=\"18\" y=\"31\" font-size=\"10\" font-family=\"Bungee\" fill=\"#1a2a6e\">1 SUN 38</text>",
+  "cat": "quiz",
+  "new": true
  },
  {
   "id": "tank-tussle",
@@ -485,7 +555,9 @@
   "about": "Join as a tank, blast the others, last tank rolling wins",
   "tag": "Battle royale",
   "path": "../games/tank-tussle/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a4a2a\"/><rect x=\"22\" y=\"50\" width=\"40\" height=\"24\" rx=\"4\" fill=\"#7bdc3a\"/><circle cx=\"42\" cy=\"52\" r=\"11\" fill=\"#5aa02a\"/><rect x=\"42\" y=\"48\" width=\"34\" height=\"7\" fill=\"#5aa02a\"/><circle cx=\"84\" cy=\"51\" r=\"5\" fill=\"#ffd25d\"/><rect x=\"18\" y=\"72\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#222\"/>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#3a4a2a\"/><rect x=\"22\" y=\"50\" width=\"40\" height=\"24\" rx=\"4\" fill=\"#7bdc3a\"/><circle cx=\"42\" cy=\"52\" r=\"11\" fill=\"#5aa02a\"/><rect x=\"42\" y=\"48\" width=\"34\" height=\"7\" fill=\"#5aa02a\"/><circle cx=\"84\" cy=\"51\" r=\"5\" fill=\"#ffd25d\"/><rect x=\"18\" y=\"72\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#222\"/>",
+  "cat": "pvp",
+  "new": true
  },
  {
   "id": "sleepy-giant",
@@ -493,7 +565,9 @@
   "about": "Make enough noise together to wake the snoring giant",
   "tag": "Co-op",
   "path": "../games/sleepy-giant/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a2a4a\"/><ellipse cx=\"50\" cy=\"70\" rx=\"40\" ry=\"24\" fill=\"#7bdc3a\"/><circle cx=\"34\" cy=\"56\" r=\"14\" fill=\"#7bdc3a\"/><path d=\"M26 56 L34 58 M38 56 L44 58\" stroke=\"#1a3a1a\" stroke-width=\"3\"/><text x=\"60\" y=\"34\" font-size=\"18\" fill=\"#fff\" font-family=\"Bungee\">Zz</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#1a2a4a\"/><ellipse cx=\"50\" cy=\"70\" rx=\"40\" ry=\"24\" fill=\"#7bdc3a\"/><circle cx=\"34\" cy=\"56\" r=\"14\" fill=\"#7bdc3a\"/><path d=\"M26 56 L34 58 M38 56 L44 58\" stroke=\"#1a3a1a\" stroke-width=\"3\"/><text x=\"60\" y=\"34\" font-size=\"18\" fill=\"#fff\" font-family=\"Bungee\">Zz</text>",
+  "cat": "chat",
+  "new": true
  },
  {
   "id": "fortune-orb",
@@ -501,7 +575,9 @@
   "about": "Type FORTUNE and the crystal ball tells your silly future",
   "tag": "Just for fun",
   "path": "../games/fortune-orb/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1452\"/><circle cx=\"50\" cy=\"44\" r=\"28\" fill=\"#b07bff\"/><circle cx=\"42\" cy=\"36\" r=\"8\" fill=\"#fff8\"/><path d=\"M28 72 L72 72 L64 84 L36 84Z\" fill=\"#c98a1a\"/><text x=\"78\" y=\"22\" font-size=\"14\">✨</text>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1452\"/><circle cx=\"50\" cy=\"44\" r=\"28\" fill=\"#b07bff\"/><circle cx=\"42\" cy=\"36\" r=\"8\" fill=\"#fff8\"/><path d=\"M28 72 L72 72 L64 84 L36 84Z\" fill=\"#c98a1a\"/><text x=\"78\" y=\"22\" font-size=\"14\">✨</text>",
+  "cat": "fun",
+  "new": true
  },
  {
   "id": "gap-words",
@@ -509,7 +585,9 @@
   "about": "Letters are missing, type the full word first to win",
   "tag": "Word",
   "path": "../games/gap-words/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#0e3a3a\"/><g font-family=\"Bungee\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"16\" y=\"58\">B</text><text x=\"32\" y=\"58\" fill=\"#5dffb0\">_</text><text x=\"48\" y=\"58\">N</text><text x=\"64\" y=\"58\" fill=\"#5dffb0\">_</text><text x=\"80\" y=\"58\">N</text></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#0e3a3a\"/><g font-family=\"Bungee\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"16\" y=\"58\">B</text><text x=\"32\" y=\"58\" fill=\"#5dffb0\">_</text><text x=\"48\" y=\"58\">N</text><text x=\"64\" y=\"58\" fill=\"#5dffb0\">_</text><text x=\"80\" y=\"58\">N</text></g>",
+  "cat": "quiz",
+  "new": true
  },
  {
   "id": "stick-brawl",
@@ -517,6 +595,8 @@
   "about": "Join the line, beat the champion, stay king of the ring",
   "tag": "Battle",
   "path": "../games/stick-brawl/",
-  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1a1a\"/><g stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><g stroke=\"#ff5d5d\"><circle cx=\"30\" cy=\"30\" r=\"8\"/><path d=\"M30 38 L30 62 L22 82 M30 62 L38 82 M30 46 L48 42\"/></g><g stroke=\"#3fa9ff\"><circle cx=\"70\" cy=\"30\" r=\"8\"/><path d=\"M70 38 L70 62 L62 82 M70 62 L78 82 M70 46 L54 50\"/></g></g>"
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1a1a\"/><g stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><g stroke=\"#ff5d5d\"><circle cx=\"30\" cy=\"30\" r=\"8\"/><path d=\"M30 38 L30 62 L22 82 M30 62 L38 82 M30 46 L48 42\"/></g><g stroke=\"#3fa9ff\"><circle cx=\"70\" cy=\"30\" r=\"8\"/><path d=\"M70 38 L70 62 L62 82 M70 62 L78 82 M70 46 L54 50\"/></g></g>",
+  "cat": "pvp",
+  "new": true
  }
 ]

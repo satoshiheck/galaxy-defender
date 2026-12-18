@@ -41,6 +41,15 @@ TPL = """<!DOCTYPE html>
 </body>
 </html>
 """
+# hub categories (tabs in the hub)
+CATS = {
+ "pvp":"crown-grab sumo-ring rps-royale blob-royale marble-mayhem tank-tussle stick-brawl chair-scramble hot-potato turbo-lanes critter-derby fast-fingers quick-draw ghost-hunt band-boom",
+ "team":"bvg color-wars arm-wrestle snowball-fight hoop-duel four-in-a-row rocket-race kingdom-clash penalty-kings",
+ "chat":"galaxy titan-raid rocket-hype zombie-siege bubble-pop lava-rise tower-stack treasure-dig count-up maze-run tic-tac-chat star-catcher hype-train snake-vote flappy-flock clean-sweep sleepy-giant stair-climb",
+ "quiz":"brain-blitz math-sprint word-rush higher-lower color-trap emoji-memory odd-one-out secret-number emoji-riddle true-false geo-quiz mystery-animal word-chain word-five sketch-guess word-search top-answers gap-words",
+ "fun":"pet-pal fishing-frenzy pixel-canvas fortune-orb this-or-that"}
+CAT_OF = {g:c for c,ids in CATS.items() for g in ids.split()}
+NEW = set("word-five marble-mayhem blob-royale sketch-guess band-boom top-answers stair-climb clean-sweep chair-scramble word-search tank-tussle sleepy-giant fortune-orb gap-words stick-brawl".split())
 games = list(FIXED)
 for f in sorted((ROOT/"src").glob("*.js"), key=lambda p: p.stat().st_mtime):
     src = f.read_text()
@@ -50,5 +59,8 @@ for f in sorted((ROOT/"src").glob("*.js"), key=lambda p: p.stat().st_mtime):
     out.mkdir(parents=True, exist_ok=True)
     (out/"index.html").write_text(TPL.format(title=html.escape(meta["title"]), search=html.escape(meta.get("search", meta["about"])), id=gid, code=src))
     games.append({"id":gid,"name":meta["title"],"about":meta["about"],"tag":meta.get("tag","Game"),"path":f"../games/{gid}/","art":meta.get("art","")})
+for g in games:
+    g["cat"] = CAT_OF.get(g["id"], "fun")
+    if g["id"] in NEW: g["new"] = True
 (ROOT/"games.json").write_text(json.dumps(games, ensure_ascii=False, indent=1))
 print(len(games), "games")
