@@ -32,3 +32,12 @@ Team battle game. Viewers type BOYS or GIRLS to join, taps push the bar, ⚡ pow
 - Streamer chat switch: add `?host=yourusername` to the hub link, then type `!game 1`, `!game 2` or `!game menu` in your LIVE chat.
 - Music and sound effects are made in code (`sfx.js`), original, no copyrighted songs. Press S to mute. Options: `?vol=50`, `?music=off`, `?sfx=off`.
 - 🤖 CPU players play when nobody has played for 45 seconds. They are clearly labelled, never send power-ups, never show on leaderboards and leave when real viewers play. `?bots=off` turns them off.
+
+## 📱 Phone mode (go LIVE from your cellphone, no PC)
+
+1. Open https://satoshiheck.github.io/galaxy-defender/phone/ on your phone.
+2. Make a free account at eulerstream.com, create an API key, and paste it with your TikTok username. It is saved on that phone only (never in this repo).
+3. In Chrome tap ⋮ → **Add to Home screen**, so the games open full screen with no address bar.
+4. Start a TikTok LIVE that shares your screen, open Stream Arcade, and pick a game. Tap the faint ☰ Menu (bottom left) or type `!game 5` in your own chat to switch.
+
+How it works: `lib/cloud.js` sees the saved key and reads your LIVE from Euler Stream's cloud instead of the PC helper. On a PC with no key saved, nothing changes. Add `?cloud=off` to any link to ignore the saved key.

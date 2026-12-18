@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boys vs Girls</title>
+<script src="../lib/cloud.js"></script>
 <script src="../sfx.js"></script>
 <meta name="claude:search" content="Boys vs Girls is a portrait team battle game for a TikTok LIVE stream. Viewers type BOYS or GIRLS in chat to join a team, taps push the power bar toward their side and lightning power-ups give pushes, freezes and turbo boosts. Rounds last 90 seconds with a running score and team MVPs. A tug of war style live stream overlay with a test panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +179,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(b.dataset.t==='auto'){auto=!auto;autoBtn.textContent='🤖 Fake viewers: '+(auto?'on':'off');autoBtn.classList.toggle('on',auto)}
   else TEST[b.dataset.t]()});
 addEventListener('keydown',e=>{if(e.key==='t'||e.key==='T')panel.classList.toggle('show')});
-if(P.get('test')!=='0')setTimeout(()=>{if(!connected||P.has('test'))panel.classList.add('show')},2500);
+if(P.get('test')!=='0')setTimeout(()=>{if((!connected&&!window.CLOUD_MODE)||P.has('test'))panel.classList.add('show')},2500);
 function autoTick(dt){
   if(!auto)return;autoT-=dt;if(autoT>0)return;autoT=rand(.2,.7);
   const r=Math.random();

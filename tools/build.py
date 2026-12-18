@@ -27,6 +27,7 @@ TPL = """<!DOCTYPE html>
 <meta name="claude:search" content="{search}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="../../lib/cloud.js"></script>
 <script src="../../sfx.js"></script>
 <script src="../../lib/arcade.js"></script>
 </head>

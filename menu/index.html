@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stream Arcade</title>
+<link rel="manifest" href="../phone/manifest.json">
+<script src="../lib/cloud.js"></script>
 <script src="../sfx.js"></script>
 <meta name="claude:search" content="A game menu for a TikTok LIVE stream that lets the streamer pick which interactive game to show, such as Galaxy Defender or Boys vs Girls. It runs as one link in LIVE Studio and can switch games by click or by a chat command from the streamer. A portrait game launcher overlay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +37,9 @@ footer{margin-top:2.4vh;color:#8f86c4;font-weight:700;font-size:clamp(11px,1.4vh
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:transparent}
 #back{position:absolute;left:2%;top:1%;z-index:2;display:none;font:700 13px Rubik,sans-serif;color:#fff;background:#000a;border:1px solid #ffffff44;border-radius:99px;padding:8px 14px;cursor:pointer;opacity:0;transition:opacity .3s}
 #wrap:hover #back{opacity:1}
+@media (hover:none){#back{opacity:.45;font-size:15px;padding:10px 16px;top:auto;bottom:calc(1% + env(safe-area-inset-bottom))}}
+@media (max-width:700px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 4%}.meta{flex-wrap:wrap}}
+footer a{color:#5dd5ff}
 </style>
 </head>
 <body>
@@ -43,7 +48,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;ba
     <header><h1>STREAM <em>ARCADE</em></h1><span class="pill" id="count"></span></header>
     <h2>🔥 Pick a game to play LIVE</h2>
     <div id="list"></div>
-    <footer>Press M in any game to come back here · Streamer can type !game 1, !game 2 in chat</footer>
+    <footer>Press M in any game to come back here · Streamer can type !game 1, !game 2 in chat · <a href="../phone/">📱 Phone mode</a></footer>
   </div>
   <iframe id="frame" title="Game" allow="autoplay"></iframe>
   <button id="back">☰ Menu</button>
@@ -76,7 +81,7 @@ fetch('../games.json',{cache:'no-store'}).then(r=>r.json()).then(g=>{GAMES=g;ren
 }).catch(()=>{list.textContent='Could not load the game list. Refresh the page.'});
 
 // Switch games from chat: only the streamer (?host=yourusername) can use !game 1, !game 2, !game menu
-const HOST=(P.get('host')||'').replace(/^@/,'').toLowerCase();
+const HOST=(P.get('host')||(window.CLOUD_MODE&&CLOUD_MODE.user)||'').replace(/^@/,'').toLowerCase();
 if(HOST){
   const URLS=/^(localhost|127\.0\.0\.1)(:|$)/.test(location.host)?['ws://'+location.host+'/']:['ws://localhost:21214/','ws://localhost:21213/'];
   let ti=0;

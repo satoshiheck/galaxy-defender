@@ -1,0 +1,2 @@
+{"name":"Stream Arcade","short_name":"Arcade","start_url":"../menu/","scope":"../","display":"fullscreen","orientation":"portrait","background_color":"#100b2b","theme_color":"#100b2b",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}

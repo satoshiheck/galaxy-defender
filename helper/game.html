@@ -225,7 +225,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(b.dataset.t==='auto'){auto=!auto;autoBtn.textContent='🤖 Fake viewers: '+(auto?'on':'off');autoBtn.classList.toggle('on',auto)}
   else TEST[b.dataset.t]()});
 addEventListener('keydown',e=>{if(e.key==='t'||e.key==='T')panel.classList.toggle('show')});
-if(P.get('test')!=='0')setTimeout(()=>{if(!connected||P.has('test'))panel.classList.add('show')},2500);
+if(P.get('test')!=='0')setTimeout(()=>{if((!connected&&!window.CLOUD_MODE)||P.has('test'))panel.classList.add('show')},2500);
 function autoTick(dt){
   if(!auto)return;autoT-=dt;if(autoT>0)return;autoT=rand(.25,.9);
   const r=Math.random();

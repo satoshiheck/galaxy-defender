@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stream Arcade · Phone setup</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#100b2b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,#5d3bff55,transparent 45%),radial-gradient(circle at 100% 70%,#ff5fae33,transparent 45%),#100b2b;color:#fff;font:17px/1.45 Rubik,system-ui,sans-serif;padding:24px 18px 60px}
+main{max-width:520px;margin:0 auto}
+h1{font:400 34px Bungee,sans-serif;margin:0 0 4px;letter-spacing:1px}h1 em{color:#ffd25d;font-style:normal}
+.sub{color:#c9b8ff;margin:0 0 22px;font-weight:700}
+.card{background:#1d1645;border-radius:20px;padding:18px;margin:14px 0;border:2px solid #ffffff14}
+.card h2{font:400 18px Bungee,sans-serif;margin:0 0 10px;color:#ffd25d}
+label{display:block;font-weight:800;margin:12px 0 6px}
+input{width:100%;font:700 18px Rubik,sans-serif;padding:14px;border-radius:14px;border:2px solid #ffffff30;background:#0b0628;color:#fff}
+input:focus{outline:none;border-color:#ffd25d}
+button,.btn{display:block;width:100%;text-align:center;text-decoration:none;font:800 19px Rubik,sans-serif;border:0;border-radius:16px;padding:16px;margin-top:12px;cursor:pointer;color:#0b2a17;background:#2bd67b}
+.alt{background:#ffffff1f;color:#fff}.warn{background:#ff5d5d33;color:#ffb3b3}
+#msg{margin-top:12px;font-weight:800;min-height:1.4em}
+.ok{color:#5dffb0}.bad{color:#ff8d8d}.wait{color:#ffd25d}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+a{color:#5dd5ff}
+small{color:#c9b8ff}
+</style>
+</head>
+<body>
+<main>
+  <h1>📱 PHONE <em>MODE</em></h1>
+  <p class="sub">Play every Stream Arcade game when you go LIVE from your phone. No PC needed.</p>
+
+  <div class="card">
+    <h2>1 · Get a free key</h2>
+    <ol>
+      <li>Open <a href="https://www.eulerstream.com" target="_blank" rel="noopener">eulerstream.com</a> and make a free account.</li>
+      <li>Create an API key and copy it.</li>
+    </ol>
+    <small>This key lets the games read your LIVE chat, taps and ⚡ from the cloud. It stays saved on this phone only.</small>
+  </div>
+
+  <div class="card">
+    <h2>2 · Save it on this phone</h2>
+    <label for="user">Your TikTok username</label>
+    <input id="user" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="key">Your key</label>
+    <input id="key" placeholder="paste your key" autocomplete="off" autocapitalize="off" spellcheck="false" type="password">
+    <button id="save">💾 Save</button>
+    <button id="test" class="alt">🔌 Test connection (go LIVE first)</button>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Go LIVE and play</h2>
+    <a class="btn" href="../menu/">▶ Open the games</a>
+    <ol style="margin-top:14px">
+      <li>Tip: in Chrome tap ⋮ then <b>Add to Home screen</b>. Opening it from there runs full screen, so no address bar shows on stream.</li>
+      <li>In TikTok, start a LIVE that <b>shares your screen</b> (the mobile gaming / screen share option).</li>
+      <li>Switch to the Stream Arcade app and pick a game. Tap the faint <b>☰ Menu</b> button at the bottom left to switch games.</li>
+      <li>You can also type <b>!game 5</b> or <b>!game menu</b> in your own LIVE chat to switch.</li>
+    </ol>
+    <small>Screen share in LIVE depends on what TikTok allows your account. If you don't see it, go LIVE from LIVE Studio on a PC instead.</small>
+  </div>
+
+  <button id="clear" class="warn">Remove my key from this phone</button>
+</main>
+<script>
+const $=id=>document.getElementById(id),msg=(t,c)=>{$('msg').textContent=t;$('msg').className=c||''};
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+$('user').value=get('cloud_user')?'@'+get('cloud_user'):'';$('key').value=get('cloud_key');
+if(get('cloud_user')&&get('cloud_key'))msg('Saved for @'+get('cloud_user')+' ✓','ok');
+function save(){
+  const u=$('user').value.trim().replace(/^@/,''),k=$('key').value.trim();
+  if(!/^[a-z0-9._]{1,24}$/i.test(u))return msg('Type your TikTok username, like @yourname','bad'),false;
+  if(k.length<8)return msg('Paste your key from eulerstream.com','bad'),false;
+  localStorage.setItem('cloud_user',u);localStorage.setItem('cloud_key',k);msg('Saved for @'+u+' ✓','ok');return true}
+$('save').onclick=save;
+$('test').onclick=()=>{if(!save())return;msg('Connecting…','wait');
+  const u=get('cloud_user'),ws=new WebSocket('wss://ws.eulerstream.com/?uniqueId='+encodeURIComponent(u)+'&apiKey='+encodeURIComponent(get('cloud_key'))+'&schemaVersion=v2');
+  let done=false;const end=(t,c)=>{if(done)return;done=true;msg(t,c);try{ws.close()}catch(e){}};
+  ws.onopen=()=>end('Connected to @'+u+' ✓ the games will work','ok');
+  ws.onclose=e=>end(({4400:'Check your username and key',4401:'That key was not accepted',4403:'This key cannot read that LIVE',4404:'@'+u+' is not LIVE right now. Go LIVE, then test again',4429:'Too many connections open. Close other game tabs and try again'})[e.code]||'Could not connect. Check your internet and try again','bad');
+  setTimeout(()=>end('No answer yet. Check your internet and try again','bad'),15000)};
+$('clear').onclick=()=>{localStorage.removeItem('cloud_user');localStorage.removeItem('cloud_key');$('user').value='';$('key').value='';msg('Removed from this phone','wait')};
+</script>
+</body>
+</html>
