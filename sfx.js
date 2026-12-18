@@ -1,6 +1,6 @@
 // Stream Arcade sound: original music and sound effects made in code (no recordings, no copyrighted audio).
 // Use: SFX.music('space'|'battle'|'menu'), SFX.phase(0|1|2), SFX.stopMusic(), SFX.play('shoot'|'boom'|'big'|'power'|'join'|'win'|'lose'|'click'|'tick'|'freeze')
-// Link options: ?vol=0-100  ?music=off  ?sfx=off     Key S = mute / unmute
+// Link options: ?vol=0-100  ?music=off  ?sfx=off  ?icon=gift|bolt     Key S = mute / unmute, Key G = ⚡ or 🎁 icons
 (function(){
   const P=new URLSearchParams(location.search);
   let ctx=null,master,musicGain,sfxGain,noiseBuf,muted=false;
@@ -67,7 +67,7 @@
   const STYLES={
     space:{bpm:130,key:50,bass:[0,0,-2,-4], riff:[0,null,3,null,7,null,5,3, 0,null,-2,null,0,null,null,null, 0,null,3,null,7,null,10,7, 5,null,3,null,2,null,null,null]},
     battle:{bpm:145,key:52,bass:[0,-4,-2,-5],riff:[0,0,null,3,null,0,7,null, 5,null,3,null,0,null,-2,null, 0,0,null,3,null,0,10,null, 8,null,7,null,5,null,3,null]},
-    menu:{bpm:120,key:48,bass:[0,-3,-5,-2],riff:[7,null,5,null,3,null,0,null, 3,null,null,null,null,null,null,null, 7,null,10,null,7,null,5,null, 3,null,null,null,0,null,null,null],calmOnly:true},
+    menu:{bpm:120,key:48,bass:[0,-3,-5,-2],riff:[7,null,5,null,3,null,0,null, 3,null,null,null,null,null,null,null, 7,null,10,null,7,null,5,null, 3,null,null,null,0,null,null,null],fixedPhase:1},
   };
   let song=null,step=0,nextT=0,timer=null,phase=0,shaper=null,filt=null;
   function curve(k){const c=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}return c}
@@ -82,7 +82,7 @@
     song=STYLES[style]||STYLES.menu;step=0;
     if(!timer)timer=setInterval(schedule,40);
   }
-  function setPhase(n){phase=Math.max(0,Math.min(2,n|0));if(filt&&ctx)filt.frequency.setTargetAtTime(phase===0?900:phase===1?3500:9000,ctx.currentTime,.4)}
+  function setPhase(n){phase=Math.max(0,Math.min(2,n|0));const ph=song&&song.fixedPhase!=null?song.fixedPhase:phase;if(filt&&ctx)filt.frequency.setTargetAtTime(ph===0?900:ph===1?3500:9000,ctx.currentTime,.4)}
   function stopMusic(){song=null;clearInterval(timer);timer=null}
   function cowbell(f,t,vol,out){ // two detuned squares through a band filter
     const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.6;bp.Q.value=3;
@@ -100,7 +100,7 @@
   function schedule(){
     if(!song||!ctx||ctx.state!=='running')return;
     chain();
-    const ph=song.calmOnly?0:phase,s16=60/song.bpm/4; // sixteenth note
+    const ph=song.fixedPhase??(song.calmOnly?0:phase),s16=60/song.bpm/4; // sixteenth note
     if(nextT<ctx.currentTime)nextT=ctx.currentTime+.05;
     while(nextT<ctx.currentTime+.2){
       const i=step%16,bar=Math.floor(step/16),t=nextT,root=song.key+song.bass[bar%4];
@@ -127,14 +127,30 @@
   function setMuted(m){muted=m;try{localStorage.setItem('arcadeMuted',m?'1':'0')}catch(e){}
     if(master)master.gain.value=m?0:VOL;if(btn)btn.textContent=m?'🔇':'🔊'}
   addEventListener('keydown',e=>{if(e.key==='s'||e.key==='S')setMuted(!muted)});
-  let btn=null;
+  // ---------- power-up icon: ⚡ (default) or 🎁 ----------
+  let gift=P.get('icon')?P.get('icon')==='gift':false;
+  if(!P.get('icon'))try{gift=localStorage.getItem('arcadeIcon')==='gift'}catch(e){}
+  const swap=t=>gift&&typeof t==='string'&&t.indexOf('⚡')>=0?t.split('⚡').join('🎁'):t;
+  const C2=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2)for(const f of ['fillText','strokeText','measureText']){const o=C2[f];C2[f]=function(t,...a){return o.call(this,swap(t),...a)}}
+  function setIcon(g){gift=g;try{localStorage.setItem('arcadeIcon',g?'gift':'bolt')}catch(e){}if(ibtn)ibtn.textContent=g?'🎁':'⚡'}
+  addEventListener('storage',e=>{if(e.key==='arcadeIcon')setIcon(e.newValue==='gift');if(e.key==='arcadeMuted')setMuted(e.newValue==='1')});
+  addEventListener('keydown',e=>{if(e.key==='g'||e.key==='G')setIcon(!gift)});
+
+  // ---------- buttons (show when the mouse moves) + start-music hint ----------
+  let btn=null,ibtn=null,hint=null;
   addEventListener('DOMContentLoaded',()=>{
-    btn=document.createElement('button');btn.textContent=muted?'🔇':'🔊';btn.title='Sound on/off (S)';
-    btn.style.cssText='position:fixed;left:10px;bottom:10px;z-index:9;font-size:20px;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;cursor:pointer;opacity:0;transition:opacity .3s';
-    btn.onclick=()=>setMuted(!muted);
-    addEventListener('mousemove',()=>{btn.style.opacity=1;clearTimeout(btn.t);btn.t=setTimeout(()=>btn.style.opacity=0,2500)});
-    document.body.appendChild(btn);
+    const css='position:fixed;bottom:10px;z-index:9;font-size:20px;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s';
+    btn=document.createElement('button');btn.textContent=muted?'🔇':'🔊';btn.title='Sound on/off (S)';btn.style.cssText=css+';left:10px';btn.onclick=()=>setMuted(!muted);
+    ibtn=document.createElement('button');ibtn.textContent=gift?'🎁':'⚡';ibtn.title='Power-up icon: ⚡ or 🎁 (G)';ibtn.style.cssText=css+';left:62px';ibtn.onclick=()=>setIcon(!gift);
+    const show=()=>{for(const b of [btn,ibtn]){b.style.opacity=1;b.style.pointerEvents='auto';clearTimeout(b.t);b.t=setTimeout(()=>{b.style.opacity=0;b.style.pointerEvents='none'},3000)}};
+    addEventListener('mousemove',show);addEventListener('touchstart',show,{passive:true});
+    document.body.appendChild(btn);document.body.appendChild(ibtn);
+    if(MUSIC_ON){hint=document.createElement('div');hint.textContent='🎵 Click once to start the music';
+      hint.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:9;font:800 16px Rubik,system-ui,sans-serif;color:#fff;background:#000c;border:1px solid #ffd25d88;border-radius:99px;padding:10px 18px;display:none;pointer-events:none;white-space:nowrap';
+      document.body.appendChild(hint);
+      setInterval(()=>{const stuck=!muted&&song&&(!ctx||ctx.state!=='running');hint.style.display=stuck?'block':'none'},1000)}
   });
 
-  window.SFX={play,music,stopMusic,setMuted,phase:setPhase};
+  window.SFX={play,music,stopMusic,setMuted,setIcon,phase:setPhase};
 })();

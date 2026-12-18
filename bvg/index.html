@@ -70,7 +70,7 @@ function setPhase(n){if(n!==curPhase){curPhase=n;window.SFX&&SFX.phase(n)}}
 // ---------- state ----------
 const team=new Map(),names=new Map(),wins={b:0,g:0};
 let R;
-function newRound(){R={pos:0,shown:0,t:ROUND,score:new Map(),freeze:{b:0,g:0},turbo:{b:0,g:0},over:0,winner:null,pops:[],banners:R?R.banners:[],start:3}}
+function newRound(){R={pos:0,shown:0,t:ROUND,score:new Map(),freeze:{b:0,g:0},turbo:{b:0,g:0},over:0,winner:null,pops:[],banners:R?R.banners:[],start:3,kick:{b:0,g:0},ring:null}}
 newRound();
 function otherOf(t){return t==='b'?'g':'b'}
 function count(t){let n=0;for(const v of team.values())if(v===t)n++;return n}
@@ -89,11 +89,11 @@ function push(t,amt,u){
   if(R.over||R.start>0)return;
   if(R.freeze[t]>0)return;
   if(R.turbo[t]>0)amt*=2;
-  R.pos=clamp(R.pos+(t==='b'?-amt:amt),-100,100);
+  R.pos=clamp(R.pos+(t==='b'?-amt:amt),-100,100);if(amt>0)kick(t,Math.min(.25,amt*.04));
   if(u)R.score.set(u.id,(R.score.get(u.id)||0)+amt);
   if(R.pos<=-100)endRound('b');else if(R.pos>=100)endRound('g');
 }
-function pop(t,text){if(R.pops.length<40)R.pops.push({t,text,x:t==='b'?rand(120,460):rand(620,960),y:rand(1060,1140),life:1.4})}
+function pop(t,text){if(R.pops.length<40)R.pops.push({t,text,x:t==='g'?rand(120,460):rand(620,960),y:rand(1060,1140),life:1.4})}
 
 // ---------- events ----------
 const JOIN_B=/\b(boys?|b|1|team ?b(oys?)?|guys?|men|bro)\b|💙|👦|🙋‍♂️/i,JOIN_G=/\b(girls?|g|2|team ?g(irls?)?|gals?|ladies|sis)\b|💗|👧|🙋‍♀️/i;
@@ -119,7 +119,7 @@ function onPower(u,coins,count){
     push(t,Math.min(MAXPUSH,2*total),u);
     banner(`⚡ ${u.name}: PUSH for ${c.name}!`,c.col);
   }
-  pop(t,'⚡');
+  pop(t,'⚡');kick(t,total>=100?1.4:1);burst(t,total>=1000?120:total>=100?70:30);
 }
 function endRound(w){
   if(R.over)return;
@@ -198,6 +198,8 @@ function update(dt){
   setPhase(R.over||R.start>0?0:(R.t<15||Math.abs(R.pos)>70)?2:1);
   for(const h of hearts){h.y-=dt*40*h.s;if(h.y<-20){h.y=H+20;h.x=rand(0,W)}}
   R.shown+=(R.pos-R.shown)*Math.min(1,dt*8);
+  for(const k of ['b','g'])R.kick[k]=Math.max(0,R.kick[k]-dt*1.1);if(R.ring){R.ring.t-=dt;if(R.ring.t<=0)R.ring=null}
+  for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=900*dt;p.life-=dt}for(let i=sparks.length-1;i>=0;i--)if(sparks[i].life<=0)sparks.splice(i,1);
   for(const p of R.pops){p.y-=dt*90;p.life-=dt}R.pops=R.pops.filter(p=>p.life>0);
   for(const b of R.banners)b.t-=dt;R.banners=R.banners.filter(b=>b.t>0);
   if(R.over){R.over-=dt;if(R.over<=0)newRound();return}
@@ -213,68 +215,168 @@ function txt(t,x,y,size,col,align='center',font='Rubik',weight=800){
 }
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 function top(t){return[...R.score.entries()].filter(([id])=>team.get(id)===t).sort((a,b)=>b[1]-a[1]).slice(0,5)}
+// ---------- the arena look: pink GIRLS on the left, blue BOYS on the right ----------
+const SIDE={L:'g',R:'b'};
+const crowd=[0,1,2].flatMap(row=>Array.from({length:16},(_,i)=>({x:i*72+rand(-14,14)+(row%2)*36,y:720+row*70+rand(-8,8),r:rand(26,34)-row*2,ph:rand(0,6.3)})));
+const sparks=[];
+function kick(t,amt){R.kick[t]=Math.min(1.4,(R.kick[t]||0)+amt)}
+function burst(t,n){const x=meetX(),y=1110-300;for(let i=0;i<n&&sparks.length<140;i++){const a=rand(0,6.3),v=rand(200,700);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:rand(.4,1),col:Math.random()<.5?'#fff':T[t].col})}R.ring={t:.6,col:T[t].col}}
+function meetX(){return clamp(W/2+R.shown/100*(W/2)*.85,385,W-385)}
+function bolt(x,y,s,col,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);ctx.scale(s,s);ctx.beginPath();
+  [[8,-40],[-14,4],[2,4],[-8,40],[16,-6],[0,-6],[10,-40]].forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();
+  ctx.shadowColor=col;ctx.shadowBlur=20;ctx.fillStyle=col;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();ctx.restore()}
+function line(x1,y1,x2,y2,w,col){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.lineCap='round';ctx.stroke()}
+function circ(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=col;ctx.fill()}
+function ell(x,y,rx,ry,col,rot){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,7);ctx.fillStyle=col;ctx.fill()}
+// one cartoon kid, drawn facing right with feet at (0,0); dir=-1 mirrors it
+function kid(x,y,dir,k,lean,effort,frozen,time){
+  const girl=k==='g',skin='#ffd2b0',hood=girl?'#ff3d8f':'#1f6dff',hoodD=girl?'#c21a64':'#0f3fb0',pants='#23203a',
+    hair=girl?'#b3471e':'#18a6ff',hairD=girl?'#7a2a0e':'#0a5fc0',band=girl?'#ff4fa0':'#0b3d9a',iris=girl?'#6b3a1a':'#1a6cff';
+  ctx.save();ctx.translate(x,y);ctx.scale(dir*.95,.95);
+  ctx.save();ctx.scale(1,.25);circ(0,0,150,'#0006');ctx.restore(); // shadow
+  ctx.rotate(lean);
+  const bob=Math.sin(time*(8+effort*10))*(3+effort*5);
+  // legs: back leg straight out behind, front leg bent
+  line(-12,-170,-120,-14,44,pants);line(18,-170,82,-96,46,pants);line(82,-96,96,-14,42,pants);
+  for(const [fx,fy] of [[-128,-10],[100,-10]]){ctx.fillStyle='#fff';rr(fx-34,fy-26,82,36,16);ctx.fill();ctx.fillStyle='#d9d9e6';ctx.fillRect(fx-34,fy+2,82,8)}
+  // body (hoodie)
+  ctx.fillStyle=hood;rr(-60,-310+bob,124,160,40);ctx.fill();ctx.fillStyle=hoodD;rr(-60,-200+bob,124,50,20);ctx.fill();
+  ctx.fillStyle='#ffffff55';rr(-8,-290+bob,10,60,5);ctx.fill();
+  // arms reaching forward to push
+  const reach=150+effort*14;
+  line(10,-280+bob,reach,-262+bob,36,hoodD);line(20,-262+bob,reach+6,-236+bob,38,hood);
+  circ(reach+16,-258+bob,22,skin);circ(reach+22,-232+bob,23,skin);
+  // head
+  const hy=-388+bob;
+  if(girl){circ(-58,hy-60,40,hair);circ(40,hy-82,38,hair);} // buns
+  else{ctx.beginPath();ctx.moveTo(-90,hy+10);[[-140,hy-40],[-82,hy-50],[-120,hy-110],[-48,hy-88],[-40,hy-150],[6,hy-96],[40,hy-138],[48,hy-84],[104,hy-100],[70,hy-40]].forEach(([a,b])=>ctx.lineTo(a,b));ctx.closePath();ctx.fillStyle=hair;ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=hairD;ctx.stroke()}
+  circ(8,hy,78,skin);
+  // hair cap + bangs
+  ctx.beginPath();ctx.arc(4,hy-6,82,Math.PI*1.02,Math.PI*1.98);ctx.lineTo(70,hy-30);ctx.quadraticCurveTo(40,hy-48,20,hy-26);ctx.quadraticCurveTo(0,hy-50,-30,hy-20);ctx.quadraticCurveTo(-60,hy-30,-78,hy+10);ctx.closePath();ctx.fillStyle=hair;ctx.fill();
+  if(girl){circ(-70,hy+30,22,hair);line(-74,hy+20,-84,hy+90,26,hair)}
+  // headband
+  ctx.beginPath();ctx.arc(4,hy-6,84,Math.PI*1.08,Math.PI*1.9);ctx.lineWidth=16;ctx.strokeStyle=band;ctx.stroke();
+  if(!girl){line(-78,hy-30,-128,hy-14+Math.sin(time*14)*8,12,band);line(-78,hy-24,-122,hy+8+Math.sin(time*14+1)*8,10,band)}
+  // ear
+  circ(-46,hy+8,16,'#f3b892');
+  // eyes: big, determined
+  const squint=effort>.6;
+  for(const [ex,s] of [[30,.85],[64,1]]){
+    if(squint){line(ex-14*s,hy-4,ex+12*s,hy+4,7,'#2a1a1a');line(ex-14*s,hy+12,ex+12*s,hy+4,7,'#2a1a1a')}
+    else{ell(ex,hy+2,15*s,20*s,'#fff');circ(ex+4,hy+5,12*s,iris);circ(ex+5,hy+6,6*s,'#111');circ(ex+1,hy-2,4*s,'#fff')}
+    line(ex-16*s,hy-24-(s<1?2:0),ex+14*s,hy-16,7,hairD)} // brows angled down = focused
+  if(girl){ell(22,hy+30,14,8,'#ff7aa866');ell(78,hy+30,10,7,'#ff7aa866')}
+  // mouth: gritted grin, wider when pushing hard
+  ctx.beginPath();ctx.ellipse(56,hy+44,18+effort*6,9+effort*7,0,0,Math.PI);ctx.fillStyle='#7a1d2a';ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(40,hy+44,32+effort*8,6);
+  // sweat when straining
+  if(effort>.3){ctx.globalAlpha=Math.min(1,effort);ctx.beginPath();ctx.moveTo(-20,hy-70);ctx.quadraticCurveTo(-34,hy-40,-20,hy-36);ctx.quadraticCurveTo(-6,hy-40,-20,hy-70);ctx.fillStyle='#8fe3ff';ctx.fill();ctx.globalAlpha=1}
+  // frozen: ice block
+  if(frozen){ctx.fillStyle='#bfefffaa';rr(-160,-500,340,500,30);ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#e8fbff';ctx.stroke();line(-120,-440,-60,-380,5,'#ffffffaa');line(90,-120,140,-60,5,'#ffffffaa')}
+  ctx.restore();
+}
+function pill(x,y,w,h,col,label,num,numLeft){
+  ctx.save();ctx.shadowColor=col;ctx.shadowBlur=30;ctx.fillStyle=col;rr(x,y,w,h,h/2);ctx.fill();ctx.restore();
+  ctx.lineWidth=4;ctx.strokeStyle='#ffffffaa';rr(x,y,w,h,h/2);ctx.stroke();
+  const nx=numLeft?x+h/2+14:x+w-h/2-14;ctx.fillStyle='#120a2a';rr(nx-44,y+12,88,h-24,(h-24)/2);ctx.fill();
+  txt(String(num),nx,y+h/2+2,40,'#fff','center','Bungee',400);
+  txt(label,numLeft?x+w-36:x+36,y+h/2+2,36,'#fff',numLeft?'right':'left','Bungee',400);
+}
+function logo(time){
+  const y=330,s=1+Math.sin(time*3)*.015;ctx.save();ctx.translate(W/2,y);ctx.scale(s,s);ctx.rotate(-.05);
+  const word=(t,yy,size,c1,c2)=>{ctx.font=`400 ${size}px Bungee,Rubik,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const g=ctx.createLinearGradient(0,yy-size/2,0,yy+size/2);g.addColorStop(0,c1);g.addColorStop(1,c2);
+    ctx.lineJoin='round';ctx.lineWidth=size*.32;ctx.strokeStyle='#0b0620';ctx.strokeText(t,0,yy);ctx.lineWidth=size*.14;ctx.strokeStyle='#fff';ctx.strokeText(t,0,yy);
+    ctx.save();ctx.shadowColor=c1;ctx.shadowBlur=30;ctx.fillStyle=g;ctx.fillText(t,0,yy);ctx.restore()};
+  word('BOYS',-110,124,'#7fd0ff','#1f6dff');
+  bolt(-150,0,1.1,'#ffb02e',-.5);bolt(150,0,1.1,'#ff3d8f',.5);
+  word('VS',0,96,'#ffffff','#ffd25d');
+  word('GIRLS',112,124,'#ffb3d6','#ff2f86');
+  ctx.restore();
+}
 function draw(){
+  const time=performance.now()/1000,mx=meetX();
   if(CLEAR)ctx.clearRect(0,0,W,H);
   else{
-    const split=W/2-R.shown/100*W/2*0.9;
-    let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b3d73');g.addColorStop(1,'#061a33');ctx.fillStyle=g;ctx.fillRect(0,0,split,H);
-    g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7a1450');g.addColorStop(1,'#33061f');ctx.fillStyle=g;ctx.fillRect(split,0,W-split,H);
-    for(const h of hearts){ctx.globalAlpha=.18*h.s;txt(h.side?'💙':'💗',h.x,h.y,40*h.s,'#fff');}ctx.globalAlpha=1;
+    // split arena: pink left, blue right, the dividing line follows who is winning
+    let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5c0a3c');g.addColorStop(.5,'#3a0628');g.addColorStop(1,'#16030f');ctx.fillStyle=g;ctx.fillRect(0,0,mx,H);
+    g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a2a6e');g.addColorStop(.5,'#061a48');g.addColorStop(1,'#030a1c');ctx.fillStyle=g;ctx.fillRect(mx,0,W-mx,H);
+    // spotlights
+    for(const [sx,col] of [[60,'#ff3d8f'],[W-60,'#1f8bff']]){ctx.save();ctx.globalAlpha=.22+Math.sin(time*2+sx)*.06;const sg=ctx.createLinearGradient(sx,0,W/2,1100);sg.addColorStop(0,col);sg.addColorStop(1,'transparent');
+      ctx.fillStyle=sg;ctx.beginPath();ctx.moveTo(sx-30,0);ctx.lineTo(sx+30,0);ctx.lineTo(W/2+(sx<W/2?60:-60)+Math.sin(time*.7)*120,1150);ctx.lineTo(W/2+(sx<W/2?-260:260)+Math.sin(time*.7)*120,1150);ctx.closePath();ctx.fill();ctx.restore()}
+    // crowd silhouettes bouncing with the hype
+    const hype=curPhase===2?1:curPhase===1?.6:.25;
+    for(const c of crowd){const cy=c.y-Math.abs(Math.sin(time*5*hype+c.ph))*14*hype;ctx.fillStyle=c.x<mx?'#2a0419':'#04102e';ctx.globalAlpha=.85;circ(c.x,cy,c.r,ctx.fillStyle);ell(c.x,cy+c.r+30,c.r*1.5,c.r*1.1,ctx.fillStyle);ctx.globalAlpha=1}
+    // stage floor
+    g=ctx.createLinearGradient(0,1040,0,1200);g.addColorStop(0,'#00000000');g.addColorStop(1,'#000000aa');ctx.fillStyle=g;ctx.fillRect(0,1040,W,160);
+    ctx.save();ctx.globalAlpha=.5;ell(mx-200,1112,230,26,'#ff3d8f');ell(mx+200,1112,230,26,'#1f8bff');ctx.restore();
+    // lightning seam
+    ctx.save();ctx.shadowColor='#fff';ctx.shadowBlur=24;ctx.beginPath();let yy=0;ctx.moveTo(mx,0);while(yy<H){yy+=60;ctx.lineTo(mx+rand(-14,14),yy)}ctx.lineWidth=5;ctx.strokeStyle='#ffffffcc';ctx.stroke();ctx.restore();
   }
-  // title
-  txt('BOYS',W/2-36,92,60,T.b.col,'right','Bungee',400);txt('vs',W/2,96,36,'#fff','center','Bungee',400);txt('GIRLS',W/2+36,92,60,T.g.col,'left','Bungee',400);
-  txt(`${wins.b}`,110,90,72,'#fff','center','Bungee',400);txt(`${wins.g}`,W-110,90,72,'#fff','center','Bungee',400);
-  txt('wins',110,145,24,'#ffffffbb','center','Rubik',700);txt('wins',W-110,145,24,'#ffffffbb','center','Rubik',700);
-  // how to play
-  ctx.fillStyle='#000a';rr(50,190,W-100,96,26);ctx.fill();
-  txt('Type BOYS or GIRLS to join   ❤️ Tap = push   ⚡ = power-ups',W/2,238,30,'#fff','center','Rubik',700);
-  // timer
+  // top: team pills with wins, timer in the middle
+  pill(30,40,330,96,'#ff2f86','TEAM G',wins.g,false);pill(W-360,40,330,96,'#1f6dff','TEAM B',wins.b,true);
   const m=Math.floor(R.t/60),s=String(Math.floor(R.t%60)).padStart(2,'0');
-  txt(R.start>0?'GET READY':`${m}:${s}`,W/2,360,R.start>0?60:84,R.t<10&&!R.start?'#ffd25d':'#fff','center','Bungee',400);
-  // team counts
-  txt(`${T.b.emoji} ${count('b')} players`,70,470,32,'#fff','left');txt(`${count('g')} players ${T.g.emoji}`,W-70,470,32,'#fff','right');
+  txt(R.start>0?'READY':`${m}:${s}`,W/2,92,R.start>0?44:62,R.t<10&&!R.start?'#ffd25d':'#fff','center','Bungee',400);
+  txt(`💗 ${count('g')} players`,60,170,28,'#ffd0e6','left','Rubik',700);txt(`${count('b')} players 💙`,W-60,170,28,'#cfe3ff','right','Rubik',700);
+  // cheer pill: who's leading
+  const lead=R.shown>3?'g':R.shown<-3?'b':null,cheer=lead?`LET'S GO ${T[lead].name} ${T[lead].emoji}`:'WHO WILL WIN? ⚡';
+  ctx.font='800 30px Rubik';const cw=ctx.measureText(cheer).width+60;ctx.fillStyle='#0b0620cc';rr(W/2-cw/2,148,cw,52,26);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=lead?T[lead].col:'#ffffff55';ctx.stroke();txt(cheer,W/2,175,30,'#fff');
+  logo(time);
+  // how to play
+  ctx.fillStyle='#000a';rr(60,500,W-120,70,35);ctx.fill();
+  txt('Type BOYS or GIRLS to join · ❤️ tap = push · ⚡ = power-ups',W/2,536,28,'#fff','center','Rubik',700);
+  // the two kids pushing; they shove harder on power-ups and taps
+  const kg=R.kick.g||0,kb=R.kick.b||0,winning=R.shown/100; // + means girls ahead
+  const shake=t=>(R.kick[t]||0)>.5?rand(-6,6):0;
+  const effG=clamp(.35+kg*.6-Math.max(0,-winning)*.3,0,1),effB=clamp(.35+kb*.6-Math.max(0,winning)*.3,0,1);
+  if(kg>.2)for(let i=0;i<4;i++)line(mx-460-i*10,700+i*80,mx-560-kg*80,700+i*80,6,'#ffb3d6aa');
+  if(kb>.2)for(let i=0;i<4;i++)line(mx+460+i*10,700+i*80,mx+560+kb*80,700+i*80,6,'#9fd3ffaa');
+  kid(mx-250+shake('g')-kg*-14,1112,1,'g',.16+kg*.14-Math.max(0,-winning)*.12,effG,R.freeze.g>0,time);
+  kid(mx+250+shake('b')+kb*-14,1112,-1,'b',.16+kb*.14-Math.max(0,winning)*.12,effB,R.freeze.b>0,time+1.3);
+  if(R.ring){ctx.save();ctx.globalAlpha=R.ring.t/.6;ctx.beginPath();ctx.arc(mx,830,(0.6-R.ring.t)*500+40,0,7);ctx.lineWidth=14;ctx.strokeStyle=R.ring.col;ctx.stroke();ctx.restore()}
+  for(const p of sparks){ctx.globalAlpha=clamp(p.life*1.5,0,1);circ(p.x,p.y,6,p.col)}ctx.globalAlpha=1;
+  if(kg>.5)txt('PUSH!',mx-300,630,54,'#ff7ab8','center','Bungee',400);
+  if(kb>.5)txt('PUSH!',mx+300,630,54,'#7fc4ff','center','Bungee',400);
+  // pops
+  for(const p of R.pops){ctx.globalAlpha=clamp(p.life,0,1);txt(p.text,p.x,p.y-445,40,T[p.t].col);}ctx.globalAlpha=1;
   // power bar
-  const bx=60,bw=W-120,by=540,bh=120,mid=bx+bw/2-R.shown/100*bw/2;
-  ctx.fillStyle='#000a';rr(bx-8,by-8,bw+16,bh+16,40);ctx.fill();
-  ctx.save();rr(bx,by,bw,bh,32);ctx.clip();
-  ctx.fillStyle=T.b.col;ctx.fillRect(bx,by,mid-bx,bh);ctx.fillStyle=T.g.col;ctx.fillRect(mid,by,bx+bw-mid,bh);
+  const bx=60,bw=W-120,by=1150,bh=84,mid=bx+bw/2+R.shown/100*bw/2;
+  ctx.fillStyle='#000c';rr(bx-8,by-8,bw+16,bh+16,34);ctx.fill();
+  ctx.save();rr(bx,by,bw,bh,28);ctx.clip();
+  ctx.fillStyle=T.g.col;ctx.fillRect(bx,by,mid-bx,bh);ctx.fillStyle=T.b.col;ctx.fillRect(mid,by,bx+bw-mid,bh);
   ctx.fillStyle='#ffffff30';ctx.fillRect(bx,by,bw,bh/2.6);
-  if(R.freeze.b>0){ctx.fillStyle='#d8f6ffaa';ctx.fillRect(bx,by,mid-bx,bh)}
-  if(R.freeze.g>0){ctx.fillStyle='#d8f6ffaa';ctx.fillRect(mid,by,bx+bw-mid,bh)}
+  if(R.freeze.g>0){ctx.fillStyle='#d8f6ffaa';ctx.fillRect(bx,by,mid-bx,bh)}
+  if(R.freeze.b>0){ctx.fillStyle='#d8f6ffaa';ctx.fillRect(mid,by,bx+bw-mid,bh)}
   ctx.restore();
-  ctx.fillStyle='#fff';rr(mid-10,by-24,20,bh+48,10);ctx.fill();
-  txt('⚡',mid,by+bh/2,64,'#ffd25d');
-  const pb=Math.round(50-R.shown/2);txt(`${pb}%`,bx+40,by+bh/2,46,'#fff','left','Bungee',400);txt(`${100-pb}%`,bx+bw-40,by+bh/2,46,'#fff','right','Bungee',400);
+  ctx.fillStyle='#fff';rr(mid-9,by-18,18,bh+36,9);ctx.fill();txt('⚡',mid,by+bh/2,52,'#ffd25d');
+  const pg=Math.round(50+R.shown/2);txt(`${pg}%`,bx+30,by+bh/2,40,'#fff','left','Bungee',400);txt(`${100-pg}%`,bx+bw-30,by+bh/2,40,'#fff','right','Bungee',400);
   // status chips
   const chips=[];
-  for(const k of ['b','g']){if(R.turbo[k]>0)chips.push([k,`🔥 ${T[k].name} TURBO ${Math.ceil(R.turbo[k])}s`]);if(R.freeze[k]>0)chips.push([k,`🧊 ${T[k].name} FROZEN ${Math.ceil(R.freeze[k])}s`])}
-  chips.forEach(([k,t],i)=>txt(t,k==='b'?bx:bx+bw,by+bh+50+i*44,32,k==='b'?T.b.col:T.g.col,k==='b'?'left':'right'));
-  // pops
-  for(const p of R.pops){ctx.globalAlpha=clamp(p.life,0,1);txt(p.text,p.x,p.y-300,40,T[p.t].col);}ctx.globalAlpha=1;
-  if(botMode()&&!R.over)txt('WARM-UP ROUND · type BOYS or GIRLS to join!',W/2,850,28,'#e6e0ff','center','Rubik',700);
+  for(const k of ['g','b']){if(R.turbo[k]>0)chips.push([k,`🔥 ${T[k].name} TURBO ${Math.ceil(R.turbo[k])}s`]);if(R.freeze[k]>0)chips.push([k,`🧊 ${T[k].name} FROZEN ${Math.ceil(R.freeze[k])}s`])}
+  chips.forEach(([k,t],i)=>txt(t,k==='g'?bx:bx+bw,by+bh+40+i*40,30,T[k].col,k==='g'?'left':'right'));
+  if(botMode()&&!R.over)txt('WARM-UP ROUND · type BOYS or GIRLS to join!',W/2,by+bh+40+chips.length*40,26,'#e6e0ff','center','Rubik',700);
   // banners
-  R.banners.forEach((b,i)=>{const y=930+i*74;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000b';rr(60,y-32,W-120,64,32);ctx.fill();txt(b.text,W/2,y,31,b.col);ctx.globalAlpha=1});
+  R.banners.forEach((b,i)=>{const y=1355+i*66;ctx.globalAlpha=clamp(b.t*2,0,1);ctx.fillStyle='#000c';rr(60,y-29,W-120,58,29);ctx.fill();txt(b.text,W/2,y,29,b.col);ctx.globalAlpha=1});
   // top players
-  for(const k of ['b','g']){
-    const x=k==='b'?60:W/2+15,w=W/2-75,list=top(k);
-    ctx.fillStyle='#000a';rr(x,1180,w,330,28);ctx.fill();
-    txt(`🏆 TOP ${T[k].name}`,x+w/2,1225,32,T[k].col);
-    if(!list.length)txt(`Type ${T[k].name} to join!`,x+w/2,1340,28,'#ffffffaa','center','Rubik',700);
-    list.forEach(([id,sc],i)=>{txt(`${i+1}. ${names.get(id)||id}`,x+24,1285+i*48,28,'#fff','left','Rubik',700);txt(String(Math.round(sc)),x+w-24,1285+i*48,28,'#ffd25d','right')});
+  for(const k of ['g','b']){
+    const x=k==='g'?60:W/2+15,w=W/2-75,list=top(k).slice(0,4);
+    ctx.fillStyle='#000b';rr(x,1555,w,250,28);ctx.fill();
+    txt(`🏆 TOP ${T[k].name}`,x+w/2,1595,30,T[k].col);
+    if(!list.length)txt(`Type ${T[k].name} to join!`,x+w/2,1690,26,'#ffffffaa','center','Rubik',700);
+    list.forEach(([id,sc],i)=>{txt(`${i+1}. ${names.get(id)||id}`,x+24,1645+i*42,27,'#fff','left','Rubik',700);txt(String(Math.round(sc)),x+w-24,1645+i*42,27,'#ffd25d','right')});
   }
   // power-up legend: readable, shows 10s every 40s (or ?legend=always / off)
   const lt=(performance.now()/1000)%40,la=P.get('legend')==='always'?1:P.get('legend')==='off'?0:clamp(Math.min(lt,10-lt)*2,0,1);
-  if(la>0){ctx.globalAlpha=la;ctx.fillStyle='#000c';rr(60,1540,W-120,230,28);ctx.fill();
-    txt('⚡ POWER-UPS',W/2,1580,32,'#ffd25d');
+  if(la>0){ctx.globalAlpha=la;ctx.fillStyle='#0b0620f2';rr(60,1555,W-120,250,28);ctx.fill();
+    txt('⚡ POWER-UPS',W/2,1595,32,'#ffd25d');
     [['⚡ 1+','PUSH','your team moves forward'],['⚡ 10+','FREEZE','other team frozen 5s'],['⚡ 100+','TURBO','your taps count x2'],['⚡ 1000+','MEGA PUSH','big push + turbo']]
-      .forEach(([a,b,c],i)=>{const y=1630+i*36;txt(a,100,y,28,'#ffd25d','left');txt(b,290,y,28,'#fff','left');txt(c,W-100,y,24,'#ffffffcc','right','Rubik',700)});
+      .forEach(([a,b,c],i)=>{const y=1645+i*40;txt(a,100,y,28,'#ffd25d','left');txt(b,290,y,28,'#fff','left');txt(c,W-100,y,24,'#ffffffcc','right','Rubik',700)});
     ctx.globalAlpha=1}
   // round over
-  if(R.over){ctx.fillStyle='#000c';ctx.fillRect(0,760,W,420);
-    if(R.winner){const w=T[R.winner];txt(`${w.name} WIN!`,W/2,860,110,w.col,'center','Bungee',400);
-      const mvp=top(R.winner)[0];if(mvp)txt(`MVP: ${names.get(mvp[0])}`,W/2,980,50,'#ffd25d')}
-    else txt("IT'S A TIE!",W/2,880,100,'#fff','center','Bungee',400);
-    txt(`Next round in ${Math.ceil(R.over)}…`,W/2,1080,34,'#fff','center','Rubik',700)}
+  if(R.over){ctx.fillStyle='#000c';ctx.fillRect(0,600,W,460);
+    if(R.winner){const w=T[R.winner];txt(`${w.name} WIN!`,W/2,740,110,w.col,'center','Bungee',400);
+      const mvp=top(R.winner)[0];if(mvp)txt(`MVP: ${names.get(mvp[0])}`,W/2,860,50,'#ffd25d')}
+    else txt("IT'S A TIE!",W/2,760,100,'#fff','center','Bungee',400);
+    txt(`Next round in ${Math.ceil(R.over)}…`,W/2,960,34,'#fff','center','Rubik',700)}
 }
 
 let last=performance.now();
