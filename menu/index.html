@@ -83,10 +83,10 @@ function open(g){
   frame.src=g.path+extra;frame.style.display='block';menu.style.display='none';back.style.display='block';
   try{localStorage.setItem('lastGame',g.id)}catch(e){}
 }
-function showMenu(){window.SFX&&SFX.music('menu');frame.src='about:blank';frame.style.display='none';menu.style.display='flex';back.style.display='none'}
+function showMenu(){window.SFX&&SFX.music('menu');frame.src='about:blank';frame.style.display='none';menu.style.display='';back.style.display='none'}
 back.onclick=showMenu;
 addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')showMenu()});
-frame.addEventListener('load',()=>{try{frame.contentWindow.addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')showMenu()})}catch(e){}});
+frame.addEventListener('load',()=>{try{if(frame.style.display==='block')frame.contentWindow.focus();frame.contentWindow.addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')showMenu()})}catch(e){}});
 // The game list lives in games.json (made by tools/build.py)
 fetch('../games.json',{cache:'no-store'}).then(r=>r.json()).then(g=>{GAMES=g;render();
   const start=GAMES.find(x=>x.id===P.get('game'));if(start)open(start);else window.SFX&&SFX.music('menu');

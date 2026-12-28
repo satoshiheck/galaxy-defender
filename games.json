@@ -598,5 +598,15 @@
   "art": "<rect width=\"100\" height=\"100\" fill=\"#2a1a1a\"/><g stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><g stroke=\"#ff5d5d\"><circle cx=\"30\" cy=\"30\" r=\"8\"/><path d=\"M30 38 L30 62 L22 82 M30 62 L38 82 M30 46 L48 42\"/></g><g stroke=\"#3fa9ff\"><circle cx=\"70\" cy=\"30\" r=\"8\"/><path d=\"M70 38 L70 62 L62 82 M70 62 L78 82 M70 46 L54 50\"/></g></g>",
   "cat": "pvp",
   "new": true
+ },
+ {
+  "id": "slime-escape",
+  "name": "Slime Escape",
+  "about": "You climb, viewers HELP or TROLL you while the slime rises",
+  "tag": "You vs Slime · Platformer",
+  "path": "../games/slime-escape/",
+  "art": "<rect width=\"100\" height=\"100\" fill=\"#2b2a6e\"/><circle cx=\"78\" cy=\"18\" r=\"9\" fill=\"#ffe27a\"/><rect x=\"10\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#ff9d3d\"/><rect x=\"54\" y=\"42\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#ff5fae\"/><rect x=\"14\" y=\"24\" width=\"28\" height=\"8\" rx=\"4\" fill=\"#5dd5ff\"/><rect x=\"50\" y=\"22\" width=\"16\" height=\"13\" rx=\"5\" fill=\"#ff4d4d\"/><rect x=\"52\" y=\"10\" width=\"13\" height=\"13\" rx=\"4\" fill=\"#ffd2b0\"/><path d=\"M50 13 Q58 3 66 13 L71 14 L50 15Z\" fill=\"#2f6dff\"/><path d=\"M0 80 Q12 70 25 80 T50 80 T75 80 T100 80 V100 H0Z\" fill=\"#54e04a\"/><circle cx=\"36\" cy=\"88\" r=\"4\" fill=\"#fff\"/><circle cx=\"52\" cy=\"88\" r=\"4\" fill=\"#fff\"/><circle cx=\"37\" cy=\"88\" r=\"2\" fill=\"#123\"/><circle cx=\"53\" cy=\"88\" r=\"2\" fill=\"#123\"/>",
+  "cat": "chat",
+  "new": true
  }
 ]

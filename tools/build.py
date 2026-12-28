@@ -45,13 +45,16 @@ TPL = """<!DOCTYPE html>
 CATS = {
  "pvp":"crown-grab sumo-ring rps-royale blob-royale marble-mayhem tank-tussle stick-brawl chair-scramble hot-potato turbo-lanes critter-derby fast-fingers quick-draw ghost-hunt band-boom",
  "team":"bvg color-wars arm-wrestle snowball-fight hoop-duel four-in-a-row rocket-race kingdom-clash penalty-kings",
- "chat":"galaxy titan-raid rocket-hype zombie-siege bubble-pop lava-rise tower-stack treasure-dig count-up maze-run tic-tac-chat star-catcher hype-train snake-vote flappy-flock clean-sweep sleepy-giant stair-climb",
+ "chat":"slime-escape galaxy titan-raid rocket-hype zombie-siege bubble-pop lava-rise tower-stack treasure-dig count-up maze-run tic-tac-chat star-catcher hype-train snake-vote flappy-flock clean-sweep sleepy-giant stair-climb",
  "quiz":"brain-blitz math-sprint word-rush higher-lower color-trap emoji-memory odd-one-out secret-number emoji-riddle true-false geo-quiz mystery-animal word-chain word-five sketch-guess word-search top-answers gap-words",
  "fun":"pet-pal fishing-frenzy pixel-canvas fortune-orb this-or-that"}
 CAT_OF = {g:c for c,ids in CATS.items() for g in ids.split()}
-NEW = set("word-five marble-mayhem blob-royale sketch-guess band-boom top-answers stair-climb clean-sweep chair-scramble word-search tank-tussle sleepy-giant fortune-orb gap-words stick-brawl".split())
+NEW = set("slime-escape word-five marble-mayhem blob-royale sketch-guess band-boom top-answers stair-climb clean-sweep chair-scramble word-search tank-tussle sleepy-giant fortune-orb gap-words stick-brawl".split())
 games = list(FIXED)
-for f in sorted((ROOT/"src").glob("*.js"), key=lambda p: p.stat().st_mtime):
+# keep the hub order (the !game numbers) from the last build; new games go at the end
+try: ORDER = {g["id"]:i for i,g in enumerate(json.loads((ROOT/"games.json").read_text()))}
+except FileNotFoundError: ORDER = {}
+for f in sorted((ROOT/"src").glob("*.js"), key=lambda p: (ORDER.get(p.stem, 9999), p.stem)):
     src = f.read_text()
     meta = dict(re.findall(r"^// (\w+): (.*)$", src, re.M))
     gid = f.stem

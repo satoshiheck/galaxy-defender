@@ -26,9 +26,16 @@ Team battle game. Viewers type BOYS or GIRLS to join, taps push the bar, ⚡ pow
 - Options: `?time=60` for shorter rounds, `?bg=clear` for a see-through background, `?legend=always` or `?legend=off`.
 - No single power-up can win a round by itself (max push is capped).
 
+## Slime Escape (you play, viewers help or troll)
+
+- **Link:** https://satoshiheck.github.io/galaxy-defender/games/slime-escape/  ·  add `?test` for test buttons.
+- Open it in Chrome (it needs your keyboard) and capture that window in LIVE Studio. Keep START.bat running.
+- Arrow keys or A/D run, Space jumps, Space again double jumps, C changes your look.
+- Viewers type HELP or TROLL, tap to charge their team, and ⚡ sends that team's power-up. ⚡ sent between rounds is saved for the next one.
+
 ## Game hub, sound and CPU players
 
-- **Game hub (65 games in 5 categories, pick one):** https://satoshiheck.github.io/galaxy-defender/menu/  ·  to add a game, put a file in `src/` and run `python3 tools/build.py`.
+- **Game hub (66 games in 5 categories, pick one):** https://satoshiheck.github.io/galaxy-defender/menu/  ·  to add a game, put a file in `src/` and run `python3 tools/build.py`.
 - Streamer chat switch: add `?host=yourusername` to the hub link, then type `!game 1`, `!game 2` or `!game menu` in your LIVE chat.
 - Music and sound effects are made in code (`sfx.js`), original, no copyrighted songs. Press S to mute. Options: `?vol=50`, `?music=off`, `?sfx=off`.
 - 🤖 CPU players play when nobody has played for 45 seconds. They are clearly labelled, never send power-ups, never show on leaderboards and leave when real viewers play. `?bots=off` turns them off.
