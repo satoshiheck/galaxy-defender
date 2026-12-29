@@ -48,29 +48,32 @@ server.on('error', e => {
 });
 
 // ---------- turn TikTok events into simple game events ----------
+// first picture address inside a TikTok image (the field name differs between library versions)
+const firstUrl = i => (i?.urlList || i?.url_list || i?.urls || i?.url || [])[0] || '';
 function who(d) {
   const u = d.user || d;
   return {
-    uniqueId: u.uniqueId || String(u.userId || 'viewer'),
-    nickname: u.nickname || u.uniqueId || 'viewer',
-    profilePictureUrl: u.profilePicture?.urls?.[0] || u.profilePictureUrl || '',
+    uniqueId: u.displayId || u.uniqueId || String(u.id || u.userId || 'viewer'),
+    nickname: u.nickname || u.displayId || u.uniqueId || 'viewer',
+    profilePictureUrl: firstUrl(u.avatarThumb) || firstUrl(u.avatarMedium) || firstUrl(u.profilePicture) || u.profilePictureUrl || '',
   };
 }
 function hookEvents(conn) {
-  conn.on(WebcastEvent.CHAT, d => send({ event: 'chat', data: { ...who(d), comment: d.comment || '' } }));
-  conn.on(WebcastEvent.LIKE, d => send({ event: 'like', data: { ...who(d), likeCount: d.likeCount || 1 } }));
+  conn.on(WebcastEvent.CHAT, d => send({ event: 'chat', data: { ...who(d), comment: d.content || d.comment || '' } }));
+  conn.on(WebcastEvent.LIKE, d => send({ event: 'like', data: { ...who(d), likeCount: d.count || d.likeCount || 1 } }));
   conn.on(WebcastEvent.FOLLOW, d => send({ event: 'follow', data: who(d) }));
   conn.on(WebcastEvent.SHARE, d => send({ event: 'share', data: who(d) }));
   conn.on(WebcastEvent.GIFT, d => {
     const g = d.giftDetails || d.gift || {};
     const x = d.extendedGiftInfo || {};
-    const giftType = g.giftType ?? d.giftType ?? x.type;
+    const giftType = g.type ?? g.giftType ?? d.giftType ?? x.type;
     const repeatEnd = !!(d.repeatEnd ?? g.repeatEnd);
     if (giftType === 1 && !repeatEnd) return; // combo still going, wait for the end
     send({ event: 'gift', data: {
       ...who(d),
-      giftName: g.giftName || x.name || d.giftName || 'Gift',
+      giftName: g.name || g.giftName || x.name || d.giftName || 'Gift',
       diamondCount: g.diamondCount || x.diamond_count || d.diamondCount || 1,
+      giftPictureUrl: firstUrl(g.image) || firstUrl(g.giftImage) || firstUrl(x.image) || firstUrl(g.icon),
       repeatCount: d.repeatCount || 1,
       repeatEnd: true,
       giftType: 2, // already finished here, so the game counts it right away

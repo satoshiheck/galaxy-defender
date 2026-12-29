@@ -44,11 +44,22 @@ const more=(k,n,max)=>{fx[k]=Math.min(max,fx[k]+n)};
 // ---------- gifts pop in, show who sent what, then fly out into the walker ----------
 const ICONS=[[/rose|flower|bouquet/i,'🌹'],[/heart|love|amor/i,'💖'],[/dough?nut|donut/i,'🍩'],[/ice cream/i,'🍦'],[/cake|birthday/i,'🎂'],[/coffee/i,'☕'],[/perfume/i,'🧴'],[/cap|hat/i,'🧢'],[/crown|king|queen/i,'👑'],[/lion/i,'🦁'],[/whale/i,'🐳'],[/dragon/i,'🐉'],[/panda/i,'🐼'],[/corgi|dog|puppy/i,'🐶'],[/cat|kitten/i,'🐱'],[/bear/i,'🧸'],[/swan|bird/i,'🦢'],[/unicorn/i,'🦄'],[/rocket|galaxy|planet|universe/i,'🚀'],[/car|drift|racing/i,'🏎️'],[/yacht|ship|boat/i,'🛥️'],[/plane|jet|flight/i,'✈️'],[/castle/i,'🏰'],[/firework/i,'🎆'],[/confetti|party/i,'🎉'],[/money|cash|coin/i,'💰'],[/diamond|gem|ring/i,'💎'],[/star/i,'⭐'],[/fire|flame/i,'🔥'],[/hand|high five/i,'🙌'],[/glasses/i,'😎'],[/gg|game/i,'🎮'],[/mic|music|song/i,'🎤'],[/ball/i,'⚽'],[/mishka/i,'🧸']];
 const icon=g=>(ICONS.find(([q])=>q.test((g&&g.name)||''))||[0,'🎁'])[1];
+// real gift pictures: the address comes with the gift, or from lib/gifts.json by gift name. They load straight from TikTok; emoji is the backup.
+let giftBook=null;const giftPics=new Map();
+const TIER_GIFTS=['rose','finger heart','watermelon','doughnut','confetti','anniversary cake','galaxy'];
+const picOf=n=>{const k=giftBook&&giftBook.gifts[String(n||'').trim().toLowerCase()];return k?giftBook.base+k+giftBook.end:''};
+function giftPic(g){const u=(/^https:\/\//.test((g&&g.pic)||'')&&g.pic)||picOf(g&&g.name);if(!u)return null;let im=giftPics.get(u);if(!im){if(giftPics.size>200)giftPics.delete(giftPics.keys().next().value);im=new Image();im.onerror=()=>{im.bad=true};im.src=u;giftPics.set(u,im)}return im}
+const picReady=im=>im&&!im.bad&&im.complete&&im.naturalWidth>0;
+function drawGift(c,im,emoji,sz){ // centred on 0,0
+  if(picReady(im)){const k=sz*1.25/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;c.drawImage(im,-w/2,-h/2,w,h);return}
+  c.font=`${Math.round(sz)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(emoji,0,0)}
+fetch('../../lib/gifts.json').then(r=>r.json()).then(j=>{giftBook=j;TIER_GIFTS.forEach(name=>giftPic({name}))}).catch(()=>{});
 const popQ={help:[],troll:[]};
-function giftPop(s,name,id,label,g){const q=popQ[s];if(q.length<12)q.push({name,id,label,icon:icon(g),gift:g&&g.name&&g.name!=='Gift'?g.name:'Gift',n:(g&&g.count)||1,t:0})}
+function giftPop(s,name,id,label,g){const q=popQ[s];if(q.length<12)q.push({name,id,label,icon:icon(g),pic:giftPic(g),wait:0,gift:g&&g.name&&g.name!=='Gift'?g.name:'Gift',n:(g&&g.count)||1,t:0})}
 function giftPops(c,dt){
   for(const s of ['help','troll']){
     const q=popQ[s],e=q[0];if(!e||(cine.length&&cine[0].t>0&&!e.t))continue; // wait while a big entrance is on screen
+    if(!e.t&&e.pic&&!e.pic.bad&&!picReady(e.pic)&&e.wait<1.2){e.wait+=dt;continue} // give the picture a moment to load
     if(!e.t)A.sfx('join');e.t+=dt;const hold=q.length>3?.7:q.length>1?1.1:1.9,a=clamp(e.t/.4,0,1),o=clamp((e.t-.4-hold)/.4,0,1);if(o>=1){q.shift();continue}
     const d=s==='help'?-1:1,back=1+2.7*Math.pow(a-1,3)+1.7*Math.pow(a-1,2),oe=o*o,col=d<0?'#12966a':'#c81e45',cx=W/2+d*292,cy=640,ox=d*((1-back)*560+oe*620);
     c.save();c.translate(cx+ox,cy);c.scale(.6+.4*back,.6+.4*back);
@@ -57,7 +68,7 @@ function giftPops(c,dt){
     if(has)facePic(c,e.id,188,-62,34,'#fff');c.restore();
     // the gift itself: drops in with a bounce, then shoots into the walker
     const sz=118*(a<1?back:1+Math.sin(e.t*7)*.05)*(1-oe*.65),ix=cx-150+(d*(1-back)*560),iy=cy-(1-a)*260,fx1=ix+(W/2-ix)*oe,fy=iy+(1010-iy)*oe-Math.sin(o*Math.PI)*90;
-    if(sz>4){c.save();c.translate(fx1,fy);c.rotate(Math.sin(e.t*5)*.12+(1-a)*2.5+oe*5);c.font=`${Math.round(sz)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(e.icon,0,0);c.restore()}
+    if(sz>4){c.save();c.translate(fx1,fy);c.rotate(Math.sin(e.t*5)*.12+(1-a)*2.5+oe*5);drawGift(c,e.pic,e.icon,sz);c.restore()}
   }
 }
 function act(s,lv,name,n=1,id,g){
@@ -78,7 +89,7 @@ function act(s,lv,name,n=1,id,g){
     else if(lv===5){more('quake',9,16);A.sfx('big')}
     else{jetT=-1.5;for(let i=0;i<3;i++)push.push({d:i%2?-low:low,a:3,t:-2.4-i*1.25,len:1});setTimeout(()=>sound('jet'),1100)}
   }
-  if(lv>=4){if(cine.length<6)cine.push({s,name,id,label,t:0,icon:id&&icon(g)});A.sfx('big')}
+  if(lv>=4){if(cine.length<6)cine.push({s,name,id,label,t:0,icon:id&&icon(g),pic:id&&giftPic(g)});A.sfx('big')}
   else if(id)giftPop(s,name,id,label+(!help&&!lv&&n>1?' x'+Math.min(3,n):''),g);
   else A.banner(`⚡ ${name}: ${label}${!help&&!lv&&n>1?' x'+Math.min(3,n):''}!`,help?'#5dffb0':'#ff7a9c');
 }
@@ -396,11 +407,11 @@ function hud(c){
 function entrance(c){
   const e=cine[0];if(!e||e.t<=0)return;const x=(e.t<.25?(e.t/.25-1):e.t>2.1?(e.t-2.1)/.3:0)*W*1.2,col=e.s==='help'?'#12966a':'#c81e45',Y=690;
   c.save();c.translate(x,Y-740);c.fillStyle='#120a2e';c.fillRect(-60,618,W+120,244);c.fillStyle=col;c.beginPath();c.moveTo(-60,640);c.lineTo(W+60,618);c.lineTo(W+60,842);c.lineTo(-60,862);c.fill();
-  const has=facePic(c,e.id,150,740,92,'#fff'),mid=has?W/2+120:W/2,w=has?W-330:W-90;txt(e.name,mid,690,A.fit(e.name,w,56),'#fff');if(e.icon){const b=e.t<.6?1+Math.sin(e.t/.6*Math.PI)*.7:1+Math.sin(e.t*7)*.05;c.save();c.translate(W-105,628);c.rotate(Math.sin(e.t*5)*.14);c.font=`${Math.round(130*b)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(e.icon,0,0);c.restore()}let z=92;c.font=`400 ${z}px Bungee`;while(z>30&&c.measureText(e.label).width>w)c.font=`400 ${z-=4}px Bungee`;txt(e.label,mid,780,z*(1+Math.max(0,.45-e.t)*.8),'#ffe27a','center','Bungee',400);c.restore();
+  const has=facePic(c,e.id,150,740,92,'#fff'),mid=has?W/2+120:W/2,w=has?W-330:W-90;txt(e.name,mid,690,A.fit(e.name,w,56),'#fff');if(e.icon){const b=e.t<.6?1+Math.sin(e.t/.6*Math.PI)*.7:1+Math.sin(e.t*7)*.05;c.save();c.translate(W-105,628);c.rotate(Math.sin(e.t*5)*.14);drawGift(c,e.pic,e.icon,150*b);c.restore()}let z=92;c.font=`400 ${z}px Bungee`;while(z>30&&c.measureText(e.label).width>w)c.font=`400 ${z-=4}px Bungee`;txt(e.label,mid,780,z*(1+Math.max(0,.45-e.t)*.8),'#ffe27a','center','Bungee',400);c.restore();
 }
 // ⚡ list: 10 seconds out of every 40, like the other games
 function legend(c){const o=A.P.get('legend');if(o==='off'||mode==='hang')return;const lt=clock%40,la=o==='always'||mode==='title'||mode==='over'?1:clamp(Math.min(lt,10-lt)*2,0,1);if(la<=0)return;
-  c.globalAlpha=la;panel(60,1510,W-120,344,'#000c');txt('😇 HELP',330,1544,30,'#5dffb0','left');txt('😈 TROLL',W-100,1544,30,'#ff9db1','right');TIERS.forEach((q,i)=>{const y=1586+i*39;txt(`⚡ ${q}+`,100,y,28,'#ffd25d','left');txt(HELP[i],330,y,28,'#fff','left');txt(TROLL[i],W-100,y,28,'#fff','right')});c.globalAlpha=1}
+  c.globalAlpha=la;panel(60,1510,W-120,344,'#000c');txt('😇 HELP',330,1544,30,'#5dffb0','left');txt('😈 TROLL',W-100,1544,30,'#ff9db1','right');TIERS.forEach((q,i)=>{const y=1586+i*39;const im=giftPic({name:TIER_GIFTS[i]});if(picReady(im)){c.save();c.translate(112,y-2);drawGift(c,im,'',30);c.restore();txt(`${q}+`,142,y,28,'#ffd25d','left')}else txt(`⚡ ${q}+`,100,y,28,'#ffd25d','left');txt(HELP[i],330,y,28,'#fff','left');txt(TROLL[i],W-100,y,28,'#fff','right')});c.globalAlpha=1}
 function draw(c){
   c.clearRect(0,0,W,H);
   if(!T3){A.title('HIGH WIRE');txt(failed||'Loading the city…',W/2,H/2,failed?34:46,'#fff');return}
@@ -426,5 +437,5 @@ A.start({
   onChat(u,x){if(/troll|😈/i.test(x))join(u,'troll',true);else if(/help|😇/i.test(x))join(u,'help',true);else if(!side.has(u.id))return;tap(u,2)},
   onLike:tap,onJoin(u){if(!side.has(u.id))join(u,'help',true);tap(u,15)},onPower:power
 });
-for(const n of [5,30,300]){const b=document.createElement('button');b.textContent='⚡ '+n;b.onclick=e=>{e.stopPropagation();b.blur();const who=pick(['NovaKid','LunaBee','MoonMax','CosmoJay']);power({id:who.toLowerCase(),name:who},n,0,{name:pick(['Rose','Doughnut','Rocket','Lion','Confetti']),count:1})};document.getElementById('panel').insertBefore(b,document.getElementById('autoBtn'))}
+for(const n of [5,30,300]){const b=document.createElement('button');b.textContent='⚡ '+n;b.onclick=e=>{e.stopPropagation();b.blur();const who=pick(['NovaKid','LunaBee','MoonMax','CosmoJay']);power({id:who.toLowerCase(),name:who},n,0,{name:pick({5:['Finger Heart'],30:['Doughnut'],300:['Anniversary Cake']}[n]),count:1})};document.getElementById('panel').insertBefore(b,document.getElementById('autoBtn'))}
 import('../../lib/three/three.module.min.js').then(m=>{T3=m;try{build()}catch(e){T3=null;throw e}}).catch(e=>{console.error(e);failed='3D could not start. Turn on graphics acceleration in Chrome settings.'});
