@@ -107,8 +107,10 @@ function press(){
 }
 const typing=e=>/INPUT|TEXTAREA/.test(e.target.tagName||'');
 const KEYS={arrowleft:'l',a:'l',arrowright:'r',d:'r',arrowup:'up',w:'up',arrowdown:'dn'};
-addEventListener('keydown',e=>{if(typing(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
-  if(KEYS[k])key[KEYS[k]]=1;else if(k===' '||k==='enter'){if(!e.repeat)press()}else if(k==='c'){if(!e.repeat)cam=(cam+1)%3}else return;e.preventDefault()});
+// If the test chat box is selected but empty, game keys still work: leave the box and play.
+addEventListener('keydown',e=>{const t=e.target;if(t.id==='tchat'&&!t.value&&(e.key===' '||/^Arrow/.test(e.key)))t.blur()},true);
+addEventListener('keydown',e=>{if((typing(e)&&document.activeElement===e.target)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(KEYS[k]){key[KEYS[k]]=1;if(!e.repeat&&mode==='title')press()}else if(k===' '||k==='enter'){if(!e.repeat)press()}else if(k==='c'){if(!e.repeat)cam=(cam+1)%3}else return;e.preventDefault()});
 addEventListener('keyup',e=>{const k=KEYS[e.key.toLowerCase()];if(k)key[k]=0});
 addEventListener('blur',()=>{key.l=key.r=key.up=key.dn=0;drag=null});
 addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,input,#panel'))return;if(e.pointerType==='touch')touch=true;drag={x:e.clientX,id:e.pointerId,v:0};press()});
@@ -421,7 +423,7 @@ function draw(c){
   for(const q of conf){q.y+=q.v/60;c.save();c.translate(q.x+Math.sin(q.y/60+q.r)*24,q.y);c.rotate(q.y/70+q.r);c.fillStyle=q.col;c.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);c.restore()}conf=conf.filter(q=>q.y<H);
   if(mode==='title'){
     txt('HIGH WIRE',W/2,300,140,'#fff','center','Bungee',400);txt('Walk between skyscrapers. Don\'t look down.',W/2,404,40,'#fff');txt('Chat keeps you steady 😇 or tips you over 😈',W/2,462,36,'#ffe27a');
-    panel(80,1300,W-160,176,'#000b');txt(touch?'Drag left / right to balance':'◀ ▶ balance    ▲ run    ▼ crouch',W/2,1346,36,'#fff');if(Math.floor(clock*2)%2)txt(touch?'TAP TO START':'PRESS SPACE TO START',W/2,1420,56,'#5dffb0','center','Bungee',400);
+    panel(80,1300,W-160,176,'#000b');txt(touch?'Drag left / right to balance':'◀ ▶ balance    ▲ run    ▼ crouch',W/2,1346,36,'#fff');txt(touch?'TAP TO START':'CLICK OR PRESS SPACE',W/2,1420,56,Math.floor(clock*2)%2?'#5dffb0':'#ffe27a','center','Bungee',400);
   }
   if(mode==='hang'){const f=clamp(hang.up/hang.need,0,1);panel(80,1400,W-160,290,'#000c');txt(touch?'TAP TAP TAP!':'MASH SPACE!',W/2,1462,84,Math.floor(clock*8)%2?'#ffe27a':'#fff','center','Bungee',400);txt('Helpers: tap to pull them up!',W/2,1540,40,'#5dffb0');c.fillStyle='#ffffff26';rr(130,1580,W-260,46,23);c.fill();c.fillStyle='#35c27a';if(f>.05){rr(130,1580,(W-260)*f,46,23);c.fill()}txt(`${Math.ceil(Math.max(0,hang.left))}s before the grip slips`,W/2,1658,32,'#ffb3c2')}
   if(mode==='over'){const a=A.topOf(pts.help)[0],b=A.topOf(pts.troll)[0];panel(70,560,W-140,640,'#120a2eee');
