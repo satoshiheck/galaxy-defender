@@ -31,6 +31,8 @@ Team battle game. Viewers type BOYS or GIRLS to join, taps push the bar, ⚡ pow
 - **Link:** https://satoshiheck.github.io/galaxy-defender/games/slime-escape/  ·  add `?test` for test buttons.
 - Open it in Chrome (it needs your keyboard) and capture that window in LIVE Studio. Keep START.bat running.
 - Arrow keys or A/D run, Space jumps, Space again double jumps, C changes your look.
+- Each round has a goal height. Reach it and the helpers win (+50m next time), miss it and the trolls win (-25m).
+- 14 effects at ⚡ 1, 5, 10, 30, 100, 300 and 1000+, one for each team. Chat, taps and ⚡ also fill a HYPE bar.
 - Viewers type HELP or TROLL, tap to charge their team, and ⚡ sends that team's power-up. ⚡ sent between rounds is saved for the next one.
 
 ## Game hub, sound and CPU players
