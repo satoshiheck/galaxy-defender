@@ -450,7 +450,7 @@ let failed='',popClock=0;
 reset();
 if(A.P.has('test'))window.WIRE={get s(){return{mode,th,om,dist,seg,level,fx,loads:loads.length,saves,hang,quality,pend:pend.length,wins,u,torque:loadTorque(),gust,wob,noise,jet:jet&&jet.visible&&jet.position.x>-14}},key,press,jump(d){dist=d},jet(v){jetT=v},power,look:applyLook,get gl(){return gl}};
 A.start({
-  title:'High Wire',music:'space',chatWords:['help','troll','HELP 😇','TROLL 😈'],cpuPace:2.2,cpuCount:5,bannerY:1300,update,draw,
+  title:'High Wire',clean:true,music:'space',chatWords:['help','troll','HELP 😇','TROLL 😈'],cpuPace:2.2,cpuCount:5,bannerY:1300,update,draw,
   onChat(u,x){if(/troll|😈/i.test(x))join(u,'troll',true);else if(/help|😇/i.test(x))join(u,'help',true);else if(!side.has(u.id))return;tap(u,2)},
   onLike:tap,onJoin(u){if(!side.has(u.id))join(u,'help',true);tap(u,15)},onPower:power
 });
