@@ -152,5 +152,5 @@
       setInterval(()=>{const stuck=!muted&&song&&(!ctx||ctx.state!=='running');hint.style.display=stuck?'block':'none'},1000)}
   });
 
-  window.SFX={play,music,stopMusic,setMuted,setIcon,phase:setPhase};
+  window.SFX={out:()=>init()?{ctx,out:sfxGain,noise:noiseBuf}:null,play,music,stopMusic,setMuted,setIcon,phase:setPhase};
 })();
